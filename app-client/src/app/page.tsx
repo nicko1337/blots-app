@@ -50,6 +50,11 @@ export default function Home() {
       .catch(err => alert(err + "\nfrom client.signIn"));
   }
 
+  function onLogOutButtonClickEvent(event: React.MouseEvent) {
+    loginResult!.result!.session.signOut()
+      .then(() => setLoginResult({ result: undefined }));
+  }
+
   return (
     <main>
       { !loginResult ? (
@@ -61,6 +66,9 @@ export default function Home() {
             <>
               <h2>Session</h2>
               <div>Logged in as: {loginResult.result.session.did}</div>
+              <div>
+                <button onClick={onLogOutButtonClickEvent}>Log out</button>
+              </div>
             </>
           )}
           <>

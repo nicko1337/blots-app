@@ -9,4 +9,8 @@
   h2 {
     @apply text-3xl font-bold
   }
+
+  button, input[type="submit"] {
+    @apply items-center px-4 py-2 rounded-md border
+  }
 }
