@@ -6,9 +6,13 @@
     "dev": "next dev -p 80",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lex:install": "npx lex install",
+    "lex:update": "npx lex install --update",
+    "lex:build": "npx lex build --clear"
   },
   "dependencies": {
+    "@atproto/lex": "^0.3.11",
     "@atproto/oauth-client-browser": "^0.5.7",
     "@tailwindcss/forms": "^0.5.11",
     "next": "16.3.4",

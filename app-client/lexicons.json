@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "lexicons": [
+    "com.atproto.sync.getLatestCommit"
+  ],
+  "resolutions": {
+    "com.atproto.sync.getLatestCommit": {
+      "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.sync.getLatestCommit",
+      "cid": "bafyreifewzvfus7z6rnmtv74lpulhldvikqmhzepwqdlaqmhllgyg4oejq"
+    }
+  }
+}
