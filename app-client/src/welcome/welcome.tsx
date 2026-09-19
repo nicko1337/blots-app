@@ -1,18 +1,16 @@
-"use client";
-
 import {
   AtprotoDohHandleResolver,
   BrowserOAuthClient
 } from "@atproto/oauth-client-browser";
 import { Client as LexClient } from "@atproto/lex";
-import * as com from "../lexicons/com.js";
+import * as com from "../lexicons/com";
 import React, { useEffect, useRef, useState } from "react";
 
 type LoginResult = {
   result: Awaited<ReturnType<typeof BrowserOAuthClient.prototype.init>>
 } | undefined;
 
-export default function Home() {
+export function Welcome() {
   const [ oauthClient, setOauthClient ] = useState<BrowserOAuthClient | null>(null);
   const [ loginResult, setLoginResult ] = useState<LoginResult>(undefined);
 
