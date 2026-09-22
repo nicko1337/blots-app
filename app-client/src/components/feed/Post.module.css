@@ -1,20 +1,24 @@
 .post {
-  --bg-color: red;
   display: flex;
   flex-direction: row;
   width: 100%;
 }
 
-.post:nth-child(even) {
-  --bg-color: blue;
+.post .artwork {
+  background-color: red;
+  border-color: yellow;
+}
+
+.post:nth-child(even) .artwork {
+  background-color: blue;
+  border-color: green;
 }
 
 .artwork {
-  border: 5px green dashed;
+  border: 5px dashed;
   display: inline-block;
   width: 100%;
   aspect-ratio: 1/1;
-  background-color: var(--bg-color);
 }
 
 .menu {

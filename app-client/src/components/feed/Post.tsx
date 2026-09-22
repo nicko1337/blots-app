@@ -1,5 +1,4 @@
 import AvatarButton from "./buttons/AvatarButton";
-import Button from "./buttons/Button";
 import ReactionsButton from "./buttons/ReactionsButton";
 import ThirdButton from "./buttons/ThirdButton";
 import styles from "./Post.module.css";
