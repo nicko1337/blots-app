@@ -1,0 +1,18 @@
+/* TODO fix the sizing of posts for thin displays */
+
+:root {
+  background-color: black;
+}
+
+.scrollable {
+  position: relative;
+  width: min(100dvw, 600px);
+  height: 100dvh;
+}
+
+@media (width > 600px) {
+  .scrollable {
+    width: 600px;
+    left: calc(round(nearest, (100dvw - 600px) * 0.5, 1px));
+  }
+}

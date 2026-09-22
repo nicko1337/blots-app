@@ -1,6 +1,6 @@
 import {
   AtprotoDohHandleResolver,
-  BrowserOAuthClient
+  BrowserOAuthClient,
 } from "@atproto/oauth-client-browser";
 import { Client as LexClient } from "@atproto/lex";
 import * as com from "../lexicons/com";
