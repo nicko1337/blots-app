@@ -1,18 +1,19 @@
-/* TODO fix the sizing of posts for thin displays */
+/* TODO test for large displays; currently only tested up to 1200p */
 
 :root {
   background-color: black;
+  scrollbar-gutter: stable;
 }
 
 .scrollable {
   position: relative;
-  width: min(100dvw, 600px);
+  width: 100dvw;
+  max-width: 600px;
   height: 100dvh;
 }
 
 @media (width > 600px) {
   .scrollable {
-    width: 600px;
     left: calc(round(nearest, (100dvw - 600px) * 0.5, 1px));
   }
 }
