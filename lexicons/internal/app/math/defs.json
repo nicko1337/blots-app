@@ -1,0 +1,21 @@
+{
+  "lexicon": 1,
+  "id": "internal.app.math.defs",
+  "defs": {
+    "float": {
+      "type": "object",
+      "description": "A representation of a floating-point number, akin to scientific notation.",
+      "required": [ "z", "p" ],
+      "properties": {
+        "z": {
+          "type": "integer",
+          "description": "The integer representation of the number, without scaling applied."
+        },
+        "p": {
+          "type": "integer",
+          "description": "The exponent in the power of two to scale by."
+        }
+      }
+    }
+  }
+}
