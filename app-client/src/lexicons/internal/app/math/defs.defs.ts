@@ -10,30 +10,30 @@ type $nsid = typeof $nsid
 
 export { $nsid }
 
-/** A representation of a floating-point number, akin to scientific notation. */
+/** A representation of a floating-point number c*2^e, akin to scientific notation. For compatibility, the number should be representable in 32-bit format, without use of subnormals or special values (other than zero). */
 type Float$0 = {
   $type?: 'internal.app.math.defs#float'
 
   /**
-   * The integer representation of the number, without scaling applied.
+   * The integer coefficient of the number, which will be multiplied by a power of two.
    */
-  z: number
+  c: number
 
   /**
    * The exponent in the power of two to scale by.
    */
-  p: number
+  e: number
 }
 
 export type { Float$0 as Float }
 
-/** A representation of a floating-point number, akin to scientific notation. */
+/** A representation of a floating-point number c*2^e, akin to scientific notation. For compatibility, the number should be representable in 32-bit format, without use of subnormals or special values (other than zero). */
 const float$0 = /*#__PURE__*/ l.typedObject<Float$0>(
   $nsid,
   'float',
   /*#__PURE__*/ l.object({
-    z: /*#__PURE__*/ l.integer(),
-    p: /*#__PURE__*/ l.integer(),
+    c: /*#__PURE__*/ l.integer(),
+    e: /*#__PURE__*/ l.integer(),
   }),
 )
 
