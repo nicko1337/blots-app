@@ -64,7 +64,10 @@ export function createKeyEventListener(
   actionName: KeyEventAction['type'],
   dispatch: (action: Action) => void
 ): EventListener {
-  return ((event: KeyboardEvent) => dispatch({ type: actionName, event })) as ((event: Event) => void);
+  return (function(event: KeyboardEvent) {
+    event.preventDefault();
+    dispatch({ type: actionName, event });
+  }) as ((event: Event) => void);
 };
 
 export function createKeyEventListenerRecord(
@@ -102,7 +105,10 @@ export function createPointerEventListener(
   actionName: PointerEventAction['type'],
   dispatch: (action: Action) => void
 ): EventListener {
-  return ((event: PointerEvent) => dispatch({ type: actionName, event })) as ((event: Event) => void);
+  return (function(event: PointerEvent) {
+    event.preventDefault();
+    dispatch({ type: actionName, event });
+  }) as ((event: Event) => void);
 };
 
 export function createPointerEventListenerRecord(

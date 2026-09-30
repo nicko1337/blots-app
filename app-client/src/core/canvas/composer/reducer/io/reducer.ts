@@ -17,15 +17,11 @@ export function reduce(state: State<Unit>, action: actions.Action) {
     case "key-up":
       switch(action.event.key) {
         case "Delete":
-          action.event.preventDefault();
           return superReduce(state, { type: "remove-current-shape" });
         case "Escape":
-          action.event.preventDefault();
           return superReduce(state, { type: "deselect-all" });
         // TODO why do arrow events still scroll?
         case "ArrowDown":
-          action.event.preventDefault();
-
           if(state.sel.touchStartPoint) {
             let currShapeIdx =
               state.sel.primaryShape ?
@@ -52,8 +48,6 @@ export function reduce(state: State<Unit>, action: actions.Action) {
 
           return state;
         case "ArrowUp":
-          action.event.preventDefault();
-
           if(state.sel.touchStartPoint) {
             let currShapeIdx =
               state.sel.primaryShape ?
@@ -85,8 +79,6 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       }
 
     case "touch-start":
-      action.event.preventDefault();
-
       try {
         // Doesn't need to be released when the pointer events end or cancel
         state.pipeline!.mutCtx.canvas.setPointerCapture(action.event.pointerId);
@@ -125,8 +117,6 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       }
 
     case "touch-move":
-      action.event.preventDefault();
-
       if(state.sel.primaryShape) {
         let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
         let dist = getDistanceFromPoints(state.sel.primaryShape.shape.point, pt);
@@ -146,12 +136,9 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       return state;
 
     case "touch-cancel":
-      action.event.preventDefault();
       return superReduce(state, { type: "deselect-all" });
 
     case "touch-end":
-      action.event.preventDefault();
-
       if(state.sel.touchStartPoint && state.sel.primaryShape) {
         if(!state.sel.primaryShape.isActivated) {
           // Select shape at point
