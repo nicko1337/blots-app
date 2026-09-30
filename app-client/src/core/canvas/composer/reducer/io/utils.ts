@@ -13,7 +13,7 @@ export function getVisualPointFromPointerEvent(tf: Transform, event: PointerEven
 };
 
 export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEvent) {
-  return tf.transformGlobalToLocal(getVisualPointFromPointerEvent(tf, event));
+  return tf.transformGlobalPointToLocal(getVisualPointFromPointerEvent(tf, event));
 };
 
 

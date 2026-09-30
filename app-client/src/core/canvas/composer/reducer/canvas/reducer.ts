@@ -3,7 +3,7 @@ import * as actions from "./actions";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import Circle from "~/core/data/immutable/art/Circle";
 import Pipeline from "~/core/data/immutable/composer/Pipeline";
-import RectangleTransform from "~/core/data/immutable/art/RectangleTransform";
+import ZoomTransform from "~/core/data/immutable/art/ZoomTransform";
 
 export function reduce(state: State, action: actions.Action): State {
   switch(action.type) {
@@ -58,7 +58,7 @@ export function reduce(state: State, action: actions.Action): State {
       let bcr = action.mutCtx.canvas.getBoundingClientRect();
       return state.withPipeline(new Pipeline(
         action.mutCtx,
-        new RectangleTransform(bcr.width, bcr.height),
+        new ZoomTransform(bcr.width),
       ));
 
     case "transform-current-shape":

@@ -1,7 +1,11 @@
 import type Point from "./Point";
 
 export default interface Transform {
-  transformGlobalToLocal(pt: Point): Point;
+  transformGlobalPointToLocal(pt: Point): Point;
 
-  transformLocalToGlobal(pt: Point): Point;
+  transformLocalPointToGlobal(pt: Point): Point;
+
+  transformGlobalLengthToLocal(length: number): number;
+
+  transformLocalLengthToGlobal(length: number): number;
 };
