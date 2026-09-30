@@ -1,4 +1,4 @@
-import { type RefObject } from "react";
+import styles from "./PostCanvas.module.css";
 
 type PostCanvasProps = {
   drawSize: number,
@@ -12,7 +12,7 @@ export default function PostCanvas({
   ref,
 }: PostCanvasProps) {
   const content = (
-    <canvas ref={ref} style={{ width: cssSize, height: cssSize, touchAction: "none" }} width={drawSize} height={drawSize}></canvas>
+    <canvas ref={ref} className={styles.canvas} style={{ width: cssSize }} width={drawSize * devicePixelRatio} height={drawSize * devicePixelRatio}></canvas>
   );
 
   return content;
