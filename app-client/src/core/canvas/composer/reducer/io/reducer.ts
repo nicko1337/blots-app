@@ -20,7 +20,6 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           return superReduce(state, { type: "remove-current-shape" });
         case "Escape":
           return superReduce(state, { type: "deselect-all" });
-        // TODO why do arrow events still scroll?
         case "ArrowDown":
           if(state.sel.touchStartPoint) {
             let currShapeIdx =
@@ -60,7 +59,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
               currShapeIdx // Can be -1
             );
 
-            if(nextShapeIdx === -1) {
+            if(nextShapeIdx === state.canvas.shapes.length) {
               return superReduce(state, { type: "deselect-current-shape" });
             } else {
               return superReduce(state, {
