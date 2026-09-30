@@ -88,32 +88,34 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
       state = state.withSel(state.sel.withTouchStartPoint(pt));
 
-      if(!state.sel.primaryShape) {
-        const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
-        let shape = new Circle(
-          pt.clone(),
-          state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
-          new Color(TEMP_COLORS[state.canvas.shapes.length % TEMP_COLORS.length]),
-        );
-
-        return superReduce(state, {
-          type: "select-shape",
-          shape,
-          offset: new Point(0, 0),
-          mode: "size",
-        });
-      } else {
+      if(state.sel.primaryShape) {
         let { shape } = state.sel.primaryShape;
         let dist = getDistanceFromPoints(pt, shape.point);
-          let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ);
+        let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ);
 
-        return superReduce(state, {
-          type: "select-shape",
-          shape,
-          offset: new Point(pt.x - shape.point.x, pt.y - shape.point.y),
-          mode: (dist >= shape.radius - fuzz) ? "size" : "translate",
-        });
+        if(dist <= shape.radius + fuzz) {
+          return superReduce(state, {
+            type: "select-shape",
+            shape,
+            offset: new Point(pt.x - shape.point.x, pt.y - shape.point.y),
+            mode: (dist >= shape.radius - fuzz) ? "size" : "translate",
+          });
+        }
       }
+
+      const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
+      let shape = new Circle(
+        pt.clone(),
+        state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
+        new Color(TEMP_COLORS[state.canvas.shapes.length % TEMP_COLORS.length]),
+      );
+
+      return superReduce(state, {
+        type: "select-shape",
+        shape,
+        offset: new Point(0, 0),
+        mode: "size",
+      });
 
     case "touch-move":
       if(state.sel.primaryShape) {
