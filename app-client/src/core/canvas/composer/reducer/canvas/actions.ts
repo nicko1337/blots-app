@@ -2,9 +2,13 @@ import type Circle from "~/core/data/immutable/art/Circle";
 import type Color from "~/core/data/immutable/art/Color";
 import type Point from "~/core/data/immutable/art/Point";
 
-export type AddShapeAction = {
-  type: "add-shape",
+export type SelectShapeAction = {
+  type: "select-shape",
   shape: Circle,
+};
+
+export type ActivateCurrentShapeAction = {
+  type: "activate-current-shape",
 };
 
 export type TransformCurrentShapeAction = {
@@ -22,8 +26,14 @@ export type RemoveCurrentShapeAction = {
   type: "remove-current-shape",
 };
 
+export type DeselectAllAction = {
+  type: "deselect-all",
+};
+
 export type Action =
-  AddShapeAction |
+  SelectShapeAction |
+  ActivateCurrentShapeAction |
   TransformCurrentShapeAction |
   RecolorCurrentShapeAction |
-  RemoveCurrentShapeAction;
+  RemoveCurrentShapeAction |
+  DeselectAllAction;

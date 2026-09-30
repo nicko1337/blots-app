@@ -2,7 +2,7 @@ import State from "~/core/data/immutable/composer/State";
 import * as actions from "./actions";
 import Circle from "~/core/data/immutable/art/Circle";
 import Color from "~/core/data/immutable/art/Color";
-import { withPushed, withReplaced } from "~/core/data/utils/arrayUtils";
+import { reduce as superReduce } from "../canvas/reducer";
 import { getNormalPointFromPointerEvent } from "./utils";
 import { ACTIVATION_RADIUS, MIN_RADIUS_NORM, MIN_RADIUS_PX, type Unit } from "./lengths";
 import Pipeline from "~/core/data/immutable/composer/Pipeline";
@@ -15,16 +15,10 @@ export function reduce(state: State<Unit>, action: actions.Action) {
     case "key-up":
       switch(action.event.key) {
         case "Escape":
-          if(state.sel.touchStartPoint) {
-            return state.withSel(
-              state.sel
-                .withTouchStartPoint(null)
-                .withShape(null)
-            )
-          }
+          return superReduce(state, { type: "deselect-all" });
+        default:
+          return state;
       }
-
-      return state;
     case "touch-start":
       let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
       const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
@@ -35,11 +29,9 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       );
 
       action.event.preventDefault();
-      return state.withSel(
-        state.sel
-          .withTouchStartPoint(pt.clone())
-          .withIsActivated(false)
-          .withShape(shape)
+      return superReduce(
+        state.withSel(state.sel.withTouchStartPoint(pt)),
+        { type: "select-shape", shape }
       );
     case "touch-move":
       action.event.preventDefault();
@@ -50,13 +42,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
 
         if(!state.sel.isActivated) {
           if(distSq >= state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS)**2) {
-            return state
-              .withSel(state.sel.withIsActivated(true))
-              .withCanvas(
-                state.canvas.withShapes(
-                  withPushed(state.canvas.shapes, state.sel.shape)
-                )
-              );
+            return superReduce(state, { type: "activate-current-shape" });
           }
         } else {
           let newRadius = Math.max(
@@ -64,17 +50,12 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             state.metrics.transformGlobalLengthToLocal(MIN_RADIUS_PX),
             Math.sqrt(distSq)
           );
-          let newShape = state.sel.shape.withRadius(newRadius);
 
-          return state
-            .withCanvas(
-              state.canvas.withShapes(
-                withReplaced(state.canvas.shapes, state.sel.shape, newShape)
-              )
-            )
-            .withSel(
-              state.sel.withShape(newShape)
-            )
+          return superReduce(state, {
+            type: "transform-current-shape",
+            radius: newRadius,
+            point: state.sel.shape.point,
+          });
         }
       }
 
@@ -93,9 +74,6 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           .withTouchStartPoint(null)
           .withShape(null)
       );
-    case "key-down":
-    case "key-press":
-      return state;
     case "set-mut-ctx":
       if(!action.mutCtx) {
         return state.withPipeline(null);
@@ -112,6 +90,10 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           plTf,
         ))
         .withMetrics(Metrics.fromTransforms(mTfs));
+    // Unimplemented
+    case "key-down":
+    case "key-press":
+      return state;
     default:
       // Ensure all actions have cases
       let _: never = action; // Type checker
