@@ -6,5 +6,7 @@ import {
 
 export default [
   index("routes/home.tsx"),
+
+  route("composer-test", "routes/composer.tsx"),
   route("feed-test", "routes/feed.tsx"),
 ] satisfies RouteConfig;

@@ -67,12 +67,12 @@ export class FloatConverter implements FieldConverter<number, Float> {
       throw new Error("Coefficient is too large!");
     }
 
-    let zBitlen = 32 - Math.clz32(c); // Includes msb
-    let shift = 24 - zBitlen;
+    let cBitlen = 32 - Math.clz32(c); // Includes msb
+    let shift = 24 - cBitlen;
     n |= (c << shift) & 0x007f_ffff; // Remove msb
 
     // Exponent
-    e += zBitlen - 1;
+    e += cBitlen - 1;
     let biasedE = e + 127;
 
     if(biasedE <= 0 || biasedE >= 255) {

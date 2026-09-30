@@ -1,0 +1,78 @@
+import State from "~/core/data/immutable/composer/State";
+import * as actions from "./actions";
+import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
+import Circle from "~/core/data/immutable/art/Circle";
+
+export function reduce(state: State, action: actions.Action): State {
+  switch(action.type) {
+    case "add-shape":
+      return new State(
+        state.canvas.withShapes(
+          withPushed(
+            state.canvas.shapes,
+            action.shape
+          )
+        ),
+        state.sel.withShape(action.shape),
+        state.mutCtx,
+      );
+
+    case "recolor-current-shape":
+      if(!state.sel.shape) {
+        return state;
+      }
+
+      return state.withCanvas(
+        state.canvas.withShapes(
+          withReplaced(
+            state.canvas.shapes,
+            state.sel.shape,
+            state.sel.shape.withColor(action.color)
+          )
+        )
+      );
+
+    case "remove-current-shape":
+      if(!state.sel.shape) {
+        return state;
+      }
+
+      return new State(
+        state.canvas.withShapes(
+          withRemoved(
+            state.canvas.shapes,
+            state.sel.shape
+          )
+        ),
+        state.sel.withShape(null),
+        state.mutCtx,
+      );
+
+    case "set-mut-ctx":
+      return state.withMutCtx(action.mutCtx);
+
+    case "transform-current-shape":
+      if(!state.sel.shape) {
+        return state;
+      }
+
+      return state.withCanvas(
+        state.canvas.withShapes(
+          withReplaced(
+            state.canvas.shapes,
+            state.sel.shape,
+            new Circle(
+              action.point,
+              action.radius,
+              state.sel.shape.color,
+            )
+          )
+        )
+      );
+
+    default:
+      // Ensure all actions have cases
+      let _: never = action; // Type checker
+      throw new Error("Unreachable"); // Runtime
+  }
+};

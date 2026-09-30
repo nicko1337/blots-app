@@ -28,6 +28,10 @@ export default class Field<Rep, Canon> {
     this.updateIsInvalidated();
   }
 
+  withRep(x: Rep): Field<Rep, Canon> {
+    return Field.fromRep(this._converter, x);
+  }
+
   finalize(): Canon {
     if(this.isInvalidated) {
       this._canon = this._converter.convertRepExpensive(this._rep);
