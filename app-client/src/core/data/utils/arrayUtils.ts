@@ -13,7 +13,9 @@ export function withReplaced<T>(arr: T[], oldX: T, newX: T): T[] {
     return arr;
   }
 
-  return arr.slice().splice(idx, 1, newX);
+  arr = arr.slice();
+  arr.splice(idx, 1, newX);
+  return arr;
 };
 
 export function withSwapped<T>(arr: T[], a: T, b: T): T[] {
@@ -37,5 +39,7 @@ export function withRemoved<T>(arr: T[], x: T): T[] {
     return arr;
   }
 
-  return arr.slice().splice(idx, 1);
+  arr = arr.slice();
+  arr.splice(idx, 1);
+  return arr;
 };
