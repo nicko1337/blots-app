@@ -6,6 +6,12 @@ import { render } from "~/core/canvas/composer/render";
 import { getDrawingContext } from "~/core/canvas/composer/utils";
 import State from "~/core/data/immutable/composer/State";
 
+type RenderStatus<Unit> = {
+  requestId: number,
+  isAwaitingRender: boolean,
+  state: State<Unit>,
+};
+
 export default function Composer() {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
 
@@ -17,6 +23,11 @@ export default function Composer() {
   );
 
   const [ state, dispatch ] = useReducer(reduce, new State());
+  const renderStatus = useRef<RenderStatus<any>>({
+    requestId: 0,
+    isAwaitingRender: false,
+    state,
+  });
 
   useEffect(() => {
     // Set up canvas
@@ -25,6 +36,7 @@ export default function Composer() {
       return;
     }
 
+    // Set up event listeners
     const keyRec = createKeyEventListenerRecord(
       {
         "keydown": "key-down",
@@ -46,6 +58,10 @@ export default function Composer() {
     addKeyEventListenerRecord(window, keyRec);
     addPointerEventListenerRecord(canvas, pointerRec);
 
+    // Set up render loop
+    requestNextRender();
+
+    // Dispatch to reducer
     dispatch({
       type: "set-mut-ctx",
       mutCtx: getDrawingContext(canvas),
@@ -57,12 +73,25 @@ export default function Composer() {
         removePointerEventListenerRecord(canvas, pointerRec);
       }
     };
+
+    function requestNextRender() {
+      renderStatus.current.requestId = requestAnimationFrame(onAnimationFrame);
+    }
+
+    function onAnimationFrame(now: number) {
+      requestNextRender();
+      const { isAwaitingRender, state } = renderStatus.current;
+
+      if(isAwaitingRender && state.pipeline) {
+        render(state);
+        renderStatus.current.isAwaitingRender = false;
+      }
+    }
   }, [ canvas ]);
 
   useEffect(() => {
-    if(state.pipeline) {
-      render(state)
-    }
+    renderStatus.current.isAwaitingRender = true;
+    renderStatus.current.state = state;
   }, [ state ]);
 
   return elem;
