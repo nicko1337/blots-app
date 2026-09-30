@@ -1,6 +1,8 @@
 import Point from "~/core/data/immutable/art/Point";
 import type { Action, KeyEventAction, PointerEventAction } from "./actions";
 import type Transform from "~/core/data/immutable/art/Transform";
+import type Canvas from "~/core/data/immutable/art/Canvas";
+import { getDistanceFromPoints } from "../../utils";
 
 
 // Points
@@ -14,6 +16,42 @@ export function getVisualPointFromPointerEvent(tf: Transform, event: PointerEven
 
 export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEvent) {
   return tf.transformGlobalPointToLocal(getVisualPointFromPointerEvent(tf, event));
+};
+
+export function getNextShapeIndexBelow(
+  shapes: typeof Canvas['prototype']['shapes'],
+  pt: Point,
+  fuzzLength: number = 0.0,
+  currIdx: number = shapes.length,
+): number {
+  for(let i = currIdx - 1; i >= 0; i--) {
+    let origin = shapes[i].point;
+    let dist = getDistanceFromPoints(origin, pt);
+
+    if(dist <= shapes[i].radius + fuzzLength) {
+      return i;
+    }
+  }
+
+  return -1;
+};
+
+export function getNextShapeIndexAbove(
+  shapes: typeof Canvas['prototype']['shapes'],
+  pt: Point,
+  fuzzLength: number = 0.0,
+  currIdx: number = -1,
+): number {
+  for(let i = currIdx + 1; i < shapes.length; i++) {
+    let origin = shapes[i].point;
+    let dist = getDistanceFromPoints(origin, pt);
+
+    if(dist <= shapes[i].radius + fuzzLength) {
+      return i;
+    }
+  }
+
+  return -1;
 };
 
 

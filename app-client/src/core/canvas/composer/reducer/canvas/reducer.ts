@@ -2,21 +2,28 @@ import State from "~/core/data/immutable/composer/State";
 import * as actions from "./actions";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import type Circle from "~/core/data/immutable/art/Circle";
+import PrimaryShapeSelection from "~/core/data/immutable/composer/PrimaryShapeSelection";
+import Point from "~/core/data/immutable/art/Point";
+import { getDistanceFromPoints } from "../../utils";
 
 export function reduce(state: State<any>, action: actions.Action): State<any> {
   let newShape: Circle; // Used by multiple cases
 
   switch(action.type) {
     case "activate-current-shape":
-      if(state.sel.isActivated || !state.sel.shape) {
+      if(!state.sel.primaryShape || state.sel.primaryShape.isActivated) {
         return state;
       }
 
       return state
-        .withSel(state.sel.withIsActivated(true))
+        .withSel(
+          state.sel.withPrimaryShape(
+            state.sel.primaryShape.withIsActivated(true)
+          )
+        )
         .withCanvas(
           state.canvas.withShapes(
-            withPushed(state.canvas.shapes, state.sel.shape)
+            withPushed(state.canvas.shapes, state.sel.primaryShape.shape)
           )
         );
 
@@ -24,30 +31,34 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
       return state.withSel(
         state.sel
           .withTouchStartPoint(null)
-          .withShape(null)
+          .withPrimaryShape(null)
       );
 
     case "recolor-current-shape":
-      if(!state.sel.shape) {
+      if(!state.sel.primaryShape) {
         return state;
       }
 
-      newShape = state.sel.shape.withColor(action.color);
+      newShape = state.sel.primaryShape.shape.withColor(action.color);
 
       return state
         .withCanvas(
           state.canvas.withShapes(
             withReplaced(
               state.canvas.shapes,
-              state.sel.shape,
+              state.sel.primaryShape.shape,
               newShape
             )
           )
         )
-        .withSel(state.sel.withShape(newShape));
+        .withSel(
+          state.sel.withPrimaryShape(
+            state.sel.primaryShape.withShape(newShape)
+          )
+        );
 
     case "remove-current-shape":
-      if(!state.sel.shape) {
+      if(!state.sel.primaryShape) {
         return state;
       }
 
@@ -56,40 +67,62 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           state.canvas.withShapes(
             withRemoved(
               state.canvas.shapes,
-              state.sel.shape
+              state.sel.primaryShape.shape
             )
           )
         )
-        .withSel(state.sel.withShape(null));
+        .withSel(state.sel.withPrimaryShape(null));
 
     case "select-shape":
       return state.withSel(
-        state.sel
-          .withIsActivated(state.canvas.shapes.includes(action.shape))
-          .withShape(action.shape)
+        state.sel.withPrimaryShape(
+          new PrimaryShapeSelection(
+            action.offset,
+            action.mode,
+            action.shape,
+            state.canvas.shapes.includes(action.shape)
+          )
+        )
       );
 
     case "transform-current-shape":
-      if(!state.sel.shape) {
+      if(!state.sel.primaryShape) {
         return state;
       }
 
-      newShape = state.sel.shape
-        .withPoint(action.point)
-        .withRadius(action.radius);
+      let { shape, offset } = state.sel.primaryShape;
+
+      switch(state.sel.primaryShape.mode) {
+        case "idle":
+          return state;
+        case "size":
+          // TODO accommodate for offset so radius doesnt snap
+          {
+            let dist = getDistanceFromPoints(action.point, shape.point);
+            shape = shape.withRadius(dist);
+          }
+          break;
+        case "translate":
+          shape = shape.withPoint(new Point(
+            action.point.x - offset.x,
+            action.point.y - offset.y
+          ));
+      }
 
       return state
         .withCanvas(
           state.canvas.withShapes(
             withReplaced(
               state.canvas.shapes,
-              state.sel.shape,
-              newShape
+              state.sel.primaryShape.shape,
+              shape
             )
           )
         )
         .withSel(
-          state.sel.withShape(newShape)
+          state.sel.withPrimaryShape(
+            state.sel.primaryShape.withShape(shape)
+          )
         );
 
     default:

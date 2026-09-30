@@ -25,10 +25,10 @@ export function render(state: State<any>): void {
   }
 
   // Draw outline (may not have shape in shapes array)
-  if(state.sel.shape) {
+  if(state.sel.primaryShape) {
     ctx.save();
 
-    const { shape } = state.sel;
+    const { shape } = state.sel.primaryShape;
     ctx.globalCompositeOperation = "difference"; // Always visible
     ctx.strokeStyle = "#ffffff";
     ctx.lineWidth = state.metrics.transformGlobalLengthToLocal(OUTLINE_WIDTH);

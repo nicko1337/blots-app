@@ -1,11 +1,10 @@
-import type Circle from "../art/Circle";
 import type Point from "../art/Point";
+import type PrimaryShapeSelection from "./PrimaryShapeSelection";
 
 export default class Selection {
   constructor(
     public readonly touchStartPoint: Point|null = null,
-    public readonly shape: Circle|null = null,
-    public readonly isActivated: boolean = false,
+    public readonly primaryShape: PrimaryShapeSelection|null = null,
   ) {
     // Empty
   }
@@ -13,32 +12,21 @@ export default class Selection {
   withTouchStartPoint(touchStartPoint: Point|null): Selection {
     return new Selection(
       touchStartPoint,
-      this.shape,
-      this.isActivated
+      this.primaryShape,
     );
   }
 
-  withShape(shape: Circle|null): Selection {
+  withPrimaryShape(primaryShape: PrimaryShapeSelection|null): Selection {
     return new Selection(
       this.touchStartPoint,
-      shape,
-      this.isActivated,
-    );
-  }
-
-  withIsActivated(isActivated: boolean): Selection {
-    return new Selection(
-      this.touchStartPoint,
-      this.shape,
-      isActivated,
+      primaryShape,
     );
   }
 
   clone(): Selection {
     return new Selection(
       this.touchStartPoint,
-      this.shape,
-      this.isActivated,
+      this.primaryShape,
     );
   }
 };
