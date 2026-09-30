@@ -1,40 +1,19 @@
 import Point from "~/core/data/immutable/art/Point";
-import type { DrawingContext } from "../../types";
 import type { Action, KeyEventAction, PointerEventAction } from "./actions";
+import type Transform from "~/core/data/immutable/art/Transform";
 
 
 // Points
 
-export function convertNormalPointToVisual(ctx: DrawingContext, pt: Point) {
-  let bcr = ctx.canvas.getBoundingClientRect();
-
-  return new Point(
-    pt.x * bcr.width,
-    pt.y * bcr.height,
-  );
-};
-
-export function convertVisualPointToNormal(ctx: DrawingContext, pt: Point) {
-  let bcr = ctx.canvas.getBoundingClientRect();
-
-  return new Point(
-    pt.x / bcr.width,
-    pt.y / bcr.height,
-  );
-};
-
-export function getVisualPointFromPointerEvent(ctx: DrawingContext, event: PointerEvent) {
+export function getVisualPointFromPointerEvent(tf: Transform, event: PointerEvent) {
   return new Point(
     event.offsetX,
     event.offsetY,
   );
 };
 
-export function getNormalPointFromPointerEvent(ctx: DrawingContext, event: PointerEvent) {
-  return convertVisualPointToNormal(
-    ctx,
-    getVisualPointFromPointerEvent(ctx, event)
-  );
+export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEvent) {
+  return tf.transformGlobalToLocal(getVisualPointFromPointerEvent(tf, event));
 };
 
 

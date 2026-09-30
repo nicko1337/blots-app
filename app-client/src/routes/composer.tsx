@@ -60,7 +60,7 @@ export default function Composer() {
   }, [ canvas ]);
 
   useEffect(() => {
-    if(state.mutCtx) {
+    if(state.pipeline) {
       render(state)
     }
   }, [ state ]);

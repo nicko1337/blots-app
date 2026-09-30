@@ -1,13 +1,13 @@
 import type { DrawingContext } from "~/core/canvas/composer/types";
 import Canvas from "../art/Canvas";
 import Selection from "./Selection";
+import type Pipeline from "./Pipeline";
 
 export default class State {
   constructor(
     public canvas: Canvas = new Canvas(),
     public sel: Selection = new Selection(),
-    // Only the reference is immutable, not the contents!
-    public mutCtx: DrawingContext|null = null,
+    public pipeline: Pipeline|null = null,
   ) {
     // Empty
   }
@@ -16,7 +16,7 @@ export default class State {
     return new State(
       canvas,
       this.sel,
-      this.mutCtx,
+      this.pipeline,
     );
   }
 
@@ -24,15 +24,15 @@ export default class State {
     return new State(
       this.canvas,
       sel,
-      this.mutCtx,
+      this.pipeline,
     );
   }
 
-  withMutCtx(mutCtx: DrawingContext|null): State {
+  withPipeline(pipeline: Pipeline|null): State {
     return new State(
       this.canvas,
       this.sel,
-      mutCtx,
+      pipeline,
     );
   }
 
@@ -40,7 +40,7 @@ export default class State {
     return new State(
       this.canvas,
       this.sel,
-      this.mutCtx,
+      this.pipeline,
     );
   }
 };

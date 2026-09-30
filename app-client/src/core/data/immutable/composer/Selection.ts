@@ -3,30 +3,42 @@ import type Point from "../art/Point";
 
 export default class Selection {
   constructor(
-    public point: Point|null = null,
+    public touchStartPoint: Point|null = null,
     public shape: Circle|null = null,
+    public isActivated: boolean = false,
   ) {
     // Empty
   }
 
-  withPoint(point: Point|null): Selection {
+  withTouchStartPoint(touchStartPoint: Point|null): Selection {
     return new Selection(
-      point,
+      touchStartPoint,
       this.shape,
+      this.isActivated
     );
   }
 
   withShape(shape: Circle|null): Selection {
     return new Selection(
-      this.point,
+      this.touchStartPoint,
       shape,
+      this.isActivated,
+    );
+  }
+
+  withIsActivated(isActivated: boolean): Selection {
+    return new Selection(
+      this.touchStartPoint,
+      this.shape,
+      isActivated,
     );
   }
 
   clone(): Selection {
     return new Selection(
-      this.point,
+      this.touchStartPoint,
       this.shape,
+      this.isActivated,
     );
   }
 };

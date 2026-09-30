@@ -2,6 +2,8 @@ import State from "~/core/data/immutable/composer/State";
 import * as actions from "./actions";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import Circle from "~/core/data/immutable/art/Circle";
+import Pipeline from "~/core/data/immutable/composer/Pipeline";
+import RectangleTransform from "~/core/data/immutable/art/RectangleTransform";
 
 export function reduce(state: State, action: actions.Action): State {
   switch(action.type) {
@@ -14,7 +16,7 @@ export function reduce(state: State, action: actions.Action): State {
           )
         ),
         state.sel.withShape(action.shape),
-        state.mutCtx,
+        state.pipeline,
       );
 
     case "recolor-current-shape":
@@ -45,11 +47,19 @@ export function reduce(state: State, action: actions.Action): State {
           )
         ),
         state.sel.withShape(null),
-        state.mutCtx,
+        state.pipeline,
       );
 
     case "set-mut-ctx":
-      return state.withMutCtx(action.mutCtx);
+      if(!action.mutCtx) {
+        return state.withPipeline(null);
+      }
+
+      let bcr = action.mutCtx.canvas.getBoundingClientRect();
+      return state.withPipeline(new Pipeline(
+        action.mutCtx,
+        new RectangleTransform(bcr.width, bcr.height),
+      ));
 
     case "transform-current-shape":
       if(!state.sel.shape) {
