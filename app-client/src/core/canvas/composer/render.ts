@@ -1,6 +1,7 @@
 import type State from "~/core/data/immutable/composer/State";
+import { OUTLINE_WIDTH } from "./reducer/io/lengths";
 
-export function render(state: State): void {
+export function render(state: State<any>): void {
   const ctx = state.pipeline!.mutCtx;
   const { canvas } = state;
 
@@ -24,14 +25,13 @@ export function render(state: State): void {
   }
 
   // Draw outline (may not have shape in shapes array)
-  // TODO use value in ./io/constants (and maybe move it out of there?)
   if(state.sel.shape) {
     ctx.save();
 
     const { shape } = state.sel;
     ctx.globalCompositeOperation = "difference"; // Always visible
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2.0 / ctx.canvas.width;
+    ctx.lineWidth = state.metrics.transformGlobalLengthToLocal(OUTLINE_WIDTH);
     ctx.beginPath();
     ctx.arc(shape.point.x, shape.point.y, shape.radius - ctx.lineWidth * 0.5, 0, Math.PI * 2);
     ctx.stroke();

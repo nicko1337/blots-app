@@ -1,6 +1,6 @@
-import * as superActions from "../canvas/actions";
-
 // Key events
+
+import type { DrawingContext } from "../../types";
 
 type KeyEventActionBase = {
   event: KeyboardEvent,
@@ -58,8 +58,16 @@ export type PointerEventAction =
 export type EventAction = KeyEventAction | PointerEventAction;
 
 
+// Non-event actions
+
+export type SetMutCtxAction = {
+  type: "set-mut-ctx",
+  mutCtx: DrawingContext,
+};
+
+
 // All actions
 
 export type Action =
   EventAction |
-  superActions.Action;
+  SetMutCtxAction;

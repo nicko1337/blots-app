@@ -2,10 +2,8 @@ import State from "~/core/data/immutable/composer/State";
 import * as actions from "./actions";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import Circle from "~/core/data/immutable/art/Circle";
-import Pipeline from "~/core/data/immutable/composer/Pipeline";
-import ZoomTransform from "~/core/data/immutable/art/ZoomTransform";
 
-export function reduce(state: State, action: actions.Action): State {
+export function reduce(state: State<any>, action: actions.Action): State<any> {
   switch(action.type) {
     case "add-shape":
       return new State(
@@ -49,17 +47,6 @@ export function reduce(state: State, action: actions.Action): State {
         state.sel.withShape(null),
         state.pipeline,
       );
-
-    case "set-mut-ctx":
-      if(!action.mutCtx) {
-        return state.withPipeline(null);
-      }
-
-      let bcr = action.mutCtx.canvas.getBoundingClientRect();
-      return state.withPipeline(new Pipeline(
-        action.mutCtx,
-        new ZoomTransform(bcr.width),
-      ));
 
     case "transform-current-shape":
       if(!state.sel.shape) {

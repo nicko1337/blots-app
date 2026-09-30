@@ -1,12 +1,6 @@
 import type Circle from "~/core/data/immutable/art/Circle";
 import type Color from "~/core/data/immutable/art/Color";
 import type Point from "~/core/data/immutable/art/Point";
-import type { DrawingContext } from "../../types";
-
-export type SetMutCtxAction = {
-  type: "set-mut-ctx",
-  mutCtx: DrawingContext|null,
-};
 
 export type AddShapeAction = {
   type: "add-shape",
@@ -29,7 +23,6 @@ export type RemoveCurrentShapeAction = {
 };
 
 export type Action =
-  SetMutCtxAction |
   AddShapeAction |
   TransformCurrentShapeAction |
   RecolorCurrentShapeAction |
