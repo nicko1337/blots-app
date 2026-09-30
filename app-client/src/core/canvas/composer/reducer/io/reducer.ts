@@ -3,7 +3,7 @@ import * as actions from "./actions";
 import Circle from "~/core/data/immutable/art/Circle";
 import Color from "~/core/data/immutable/art/Color";
 import { reduce as superReduce } from "../canvas/reducer";
-import { getNextShapeIndexBelow, getNormalPointFromPointerEvent } from "./utils";
+import { getNextShapeIndexAbove, getNextShapeIndexBelow, getNormalPointFromPointerEvent } from "./utils";
 import { ACTIVATION_RADIUS, MIN_RADIUS_NORM, MIN_RADIUS_PX, SELECTION_FUZZ, type Unit } from "./lengths";
 import Pipeline from "~/core/data/immutable/composer/Pipeline";
 import ZoomTransform from "~/core/data/immutable/art/ZoomTransform";
@@ -16,9 +16,71 @@ export function reduce(state: State<Unit>, action: actions.Action) {
   switch(action.type) {
     case "key-up":
       switch(action.event.key) {
+        case "Delete":
+          action.event.preventDefault();
+          return superReduce(state, { type: "remove-current-shape" });
         case "Escape":
+          action.event.preventDefault();
           return superReduce(state, { type: "deselect-all" });
+        // TODO why do arrow events still scroll?
+        case "ArrowDown":
+          action.event.preventDefault();
+
+          if(state.sel.touchStartPoint) {
+            let currShapeIdx =
+              state.sel.primaryShape ?
+                state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
+                -1; // To loop back around
+            let nextShapeIdx = getNextShapeIndexBelow(
+              state.canvas.shapes,
+              state.sel.touchStartPoint,
+              0,
+              currShapeIdx === -1 ? state.canvas.shapes.length : currShapeIdx
+            );
+
+            if(nextShapeIdx === -1) {
+              return superReduce(state, { type: "deselect-current-shape" });
+            } else {
+              return superReduce(state, {
+                type: "select-shape",
+                shape: state.canvas.shapes[nextShapeIdx],
+                offset: new Point(0, 0),
+                mode: "idle",
+              });
+            }
+          }
+
+          return state;
+        case "ArrowUp":
+          action.event.preventDefault();
+
+          if(state.sel.touchStartPoint) {
+            let currShapeIdx =
+              state.sel.primaryShape ?
+                state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
+                -1; // To loop back around
+            let nextShapeIdx = getNextShapeIndexAbove(
+              state.canvas.shapes,
+              state.sel.touchStartPoint,
+              0,
+              currShapeIdx // Can be -1
+            );
+
+            if(nextShapeIdx === -1) {
+              return superReduce(state, { type: "deselect-current-shape" });
+            } else {
+              return superReduce(state, {
+                type: "select-shape",
+                shape: state.canvas.shapes[nextShapeIdx],
+                offset: new Point(0, 0),
+                mode: "idle",
+              });
+            }
+          }
+
+          return state;
         default:
+          // console.log(action.event.key);
           return state;
       }
 

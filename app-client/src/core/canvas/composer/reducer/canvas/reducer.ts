@@ -34,6 +34,9 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           .withPrimaryShape(null)
       );
 
+    case "deselect-current-shape":
+      return state.withSel(state.sel.withPrimaryShape(null));
+
     case "recolor-current-shape":
       if(!state.sel.primaryShape) {
         return state;

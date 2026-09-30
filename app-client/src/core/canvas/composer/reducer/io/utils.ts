@@ -51,7 +51,7 @@ export function getNextShapeIndexAbove(
     }
   }
 
-  return -1;
+  return shapes.length;
 };
 
 

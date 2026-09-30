@@ -10,6 +10,10 @@ export type SelectShapeAction = {
   mode: typeof PrimaryShapeSelection['prototype']['mode'],
 };
 
+export type DeselectCurrentShapeAction = {
+  type: "deselect-current-shape",
+};
+
 export type ActivateCurrentShapeAction = {
   type: "activate-current-shape",
 };
@@ -34,6 +38,7 @@ export type DeselectAllAction = {
 
 export type Action =
   SelectShapeAction |
+  DeselectCurrentShapeAction |
   ActivateCurrentShapeAction |
   TransformCurrentShapeAction |
   RecolorCurrentShapeAction |
