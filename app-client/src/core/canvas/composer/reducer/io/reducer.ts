@@ -29,7 +29,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             let nextShapeIdx = getNextShapeIndexBelow(
               state.canvas.shapes,
               state.sel.touchStartPoint,
-              0,
+              state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
               currShapeIdx === -1 ? state.canvas.shapes.length : currShapeIdx
             );
 
@@ -55,7 +55,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             let nextShapeIdx = getNextShapeIndexAbove(
               state.canvas.shapes,
               state.sel.touchStartPoint,
-              0,
+              state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
               currShapeIdx // Can be -1
             );
 
@@ -142,7 +142,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         if(!state.sel.primaryShape.isActivated) {
           // Select shape at point
           let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
-          let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ);
+          let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ); // Make sure this matches arrow key handlers
           let selShapeIdx = getNextShapeIndexBelow(state.canvas.shapes, pt, fuzz);
 
           if(selShapeIdx !== -1) {
