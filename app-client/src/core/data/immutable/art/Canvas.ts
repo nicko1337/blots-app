@@ -3,8 +3,8 @@ import Color from "./Color";
 
 export default class Canvas {
   constructor(
-    public bgColor: Color = new Color("#000000"),
-    public shapes: Circle[] = [ ],
+    public readonly bgColor: Color = new Color("#000000"),
+    public readonly shapes: Circle[] = [ ],
   ) {
     // Empty
   }

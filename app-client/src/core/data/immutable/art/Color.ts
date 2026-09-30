@@ -2,7 +2,7 @@
 
 export default class Color {
   constructor(
-    public htmlCode: string, // e.g. #ff007f
+    public readonly htmlCode: string, // e.g. #ff007f
   ) {
     // Empty
   }

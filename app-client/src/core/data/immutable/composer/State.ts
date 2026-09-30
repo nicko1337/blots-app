@@ -5,9 +5,9 @@ import type Pipeline from "./Pipeline";
 
 export default class State {
   constructor(
-    public canvas: Canvas = new Canvas(),
-    public sel: Selection = new Selection(),
-    public pipeline: Pipeline|null = null,
+    public readonly canvas: Canvas = new Canvas(),
+    public readonly sel: Selection = new Selection(),
+    public readonly pipeline: Pipeline|null = null,
   ) {
     // Empty
   }

@@ -3,9 +3,9 @@ import type Point from "../art/Point";
 
 export default class Selection {
   constructor(
-    public touchStartPoint: Point|null = null,
-    public shape: Circle|null = null,
-    public isActivated: boolean = false,
+    public readonly touchStartPoint: Point|null = null,
+    public readonly shape: Circle|null = null,
+    public readonly isActivated: boolean = false,
   ) {
     // Empty
   }

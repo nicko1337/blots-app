@@ -3,9 +3,9 @@ import type Point from "./Point";
 
 export default class Circle {
   constructor(
-    public point: Point,
-    public radius: number,
-    public color: Color,
+    public readonly point: Point,
+    public readonly radius: number,
+    public readonly color: Color,
   ) {
     // Empty
   }

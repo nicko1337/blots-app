@@ -4,8 +4,8 @@ import type Transform from "../art/Transform";
 export default class Pipeline {
   constructor(
     // Only the reference is immutable, not the contents!
-    public mutCtx: DrawingContext,
-    public vizTransform: Transform,
+    public readonly mutCtx: DrawingContext,
+    public readonly vizTransform: Transform,
   ) {
     // Empty
   }
