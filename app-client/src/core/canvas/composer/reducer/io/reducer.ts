@@ -182,11 +182,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         return state.withPipeline(null);
       }
 
-      let bcr = action.mutCtx.canvas.getBoundingClientRect();
-      let plTf = new ZoomTransform(bcr.width);
+      let vizSize = action.mutCtx.canvas.getBoundingClientRect().width;
+      let drawSize = vizSize * devicePixelRatio;
+      let plTf = new ZoomTransform(vizSize);
       let mTfs = new Map<Unit, Transform>();
       mTfs.set("px", plTf);
       mTfs.set("normalized", new ZoomTransform(1));
+      action.mutCtx.canvas.width = drawSize;
+      action.mutCtx.canvas.height = drawSize;
       return state
         .withPipeline(new Pipeline(
           action.mutCtx,

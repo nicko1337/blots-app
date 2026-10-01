@@ -12,7 +12,7 @@ export default function PostCanvas({
   ref,
 }: PostCanvasProps) {
   const content = (
-    <canvas ref={ref} className={styles.canvas} style={{ width: cssSize }} width={drawSize * devicePixelRatio} height={drawSize * devicePixelRatio}></canvas>
+    <canvas ref={ref} className={styles.canvas} style={{ width: cssSize }}></canvas>
   );
 
   return content;

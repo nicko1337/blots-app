@@ -62,10 +62,11 @@ export default function Composer() {
     requestNextRender();
 
     // Dispatch to reducer
-    dispatch({
-      type: "set-mut-ctx",
-      mutCtx: getDrawingContext(canvas),
-    });
+    setMutCtx();
+
+    // Set up resize observer
+    const resizeObserver = new ResizeObserver(setMutCtx);
+    resizeObserver.observe(canvas);
 
     return () => {
       if(canvas) {
@@ -73,6 +74,17 @@ export default function Composer() {
         removePointerEventListenerRecord(canvas, pointerRec);
       }
     };
+
+    function setMutCtx() {
+      if(!canvas) {
+        return;
+      }
+
+      dispatch({
+        type: "set-mut-ctx",
+        mutCtx: getDrawingContext(canvas),
+      });
+    }
 
     function requestNextRender() {
       renderStatus.current.requestId = requestAnimationFrame(onAnimationFrame);
