@@ -19,6 +19,10 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         case "Delete":
           return superReduce(state, { type: "remove-current-shape" });
         case "Escape":
+          if(state.sel.primaryShape?.seniority === "fresh") {
+            state = superReduce(state, { type: "remove-current-shape" });
+          }
+
           return superReduce(state, { type: "deselect-all" });
         case "ArrowDown":
           if(state.sel.touchEndPoint) {
