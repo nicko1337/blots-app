@@ -47,10 +47,10 @@ export default function Composer() {
     );
     const pointerRec = createPointerEventListenerRecord(
       {
-        "pointerdown": "touch-start",
-        "pointermove": "touch-move",
-        "pointercancel": "touch-cancel",
-        "pointerup": "touch-end",
+        "pointerdown": "pointer-down",
+        "pointermove": "pointer-move",
+        "pointercancel": "pointer-cancel",
+        "pointerup": "pointer-up",
       },
       dispatch
     );

@@ -31,19 +31,19 @@ type PointerEventActionBase = {
 };
 
 export type PointerDownEventAction = PointerEventActionBase & {
-  type: "touch-start",
+  type: "pointer-down",
 };
 
 export type PointerMoveEventAction = PointerEventActionBase & {
-  type: "touch-move",
+  type: "pointer-move",
 };
 
 export type PointerUpEventAction = PointerEventActionBase & {
-  type: "touch-end",
+  type: "pointer-up",
 };
 
 export type PointerCancelEventAction = PointerEventActionBase & {
-  type: "touch-cancel",
+  type: "pointer-cancel",
 };
 
 export type PointerEventAction =
