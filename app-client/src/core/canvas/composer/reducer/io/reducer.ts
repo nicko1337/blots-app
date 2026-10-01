@@ -21,14 +21,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         case "Escape":
           return superReduce(state, { type: "deselect-all" });
         case "ArrowDown":
-          if(state.sel.touchStartPoint) {
+          if(state.sel.touchEndPoint) {
             let currShapeIdx =
               state.sel.primaryShape ?
                 state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
                 -1; // To loop back around
             let nextShapeIdx = getNextShapeIndexBelow(
               state.canvas.shapes,
-              state.sel.touchStartPoint,
+              state.sel.touchEndPoint,
               state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
               currShapeIdx === -1 ? state.canvas.shapes.length : currShapeIdx
             );
@@ -47,14 +47,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
 
           return state;
         case "ArrowUp":
-          if(state.sel.touchStartPoint) {
+          if(state.sel.touchEndPoint) {
             let currShapeIdx =
               state.sel.primaryShape ?
                 state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
                 -1; // To loop back around
             let nextShapeIdx = getNextShapeIndexAbove(
               state.canvas.shapes,
-              state.sel.touchStartPoint,
+              state.sel.touchEndPoint,
               state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
               currShapeIdx // Can be -1
             );
@@ -120,9 +120,10 @@ export function reduce(state: State<Unit>, action: actions.Action) {
     case "pointer-move":
       if(state.sel.primaryShape) {
         let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
-        let dist = getDistanceFromPoints(state.sel.primaryShape.shape.point, pt);
 
-        if(!state.sel.primaryShape.isActivated) {
+        if(state.sel.primaryShape.seniority === "pending") {
+          let dist = getDistanceFromPoints(state.sel.primaryShape.shape.point, pt);
+
           if(dist >= state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS)) {
             return superReduce(state, { type: "activate-current-shape" });
           }
@@ -140,27 +141,37 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       return superReduce(state, { type: "deselect-all" });
 
     case "pointer-up":
-      if(state.sel.touchStartPoint && state.sel.primaryShape) {
-        if(!state.sel.primaryShape.isActivated) {
-          // Select shape at point
-          let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
-          let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ); // Make sure this matches arrow key handlers
-          let selShapeIdx = getNextShapeIndexBelow(state.canvas.shapes, pt, fuzz);
+      if(!state.sel.touchStartPoint) {
+        return state;
+      } else {
+        let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
+        state = state.withSel(
+          state.sel
+            .withTouchStartPoint(null)
+            .withTouchEndPoint(pt)
+        );
 
-          if(selShapeIdx !== -1) {
-            let selShape = state.canvas.shapes[selShapeIdx];
+        if(state.sel.primaryShape) {
+          if(state.sel.primaryShape.seniority === "pending") {
+            // Select shape at point
+            let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ); // Make sure this matches arrow key handlers
+            let selShapeIdx = getNextShapeIndexBelow(state.canvas.shapes, pt, fuzz);
 
-            return superReduce(state, {
-              type: "select-shape",
-              shape: selShape,
-              offset: new Point(pt.x - selShape.point.x, pt.y - selShape.point.y),
-              mode: "idle",
-            });
+            if(selShapeIdx !== -1) {
+              let selShape = state.canvas.shapes[selShapeIdx];
+
+              return superReduce(state, {
+                type: "select-shape",
+                shape: selShape,
+                offset: new Point(pt.x - selShape.point.x, pt.y - selShape.point.y),
+                mode: "idle",
+              });
+            }
           }
         }
-      }
 
-      return superReduce(state, { type: "deselect-all" });
+        return superReduce(state, { type: "deselect-all" });
+      }
 
     case "set-mut-ctx":
       if(!action.mutCtx) {

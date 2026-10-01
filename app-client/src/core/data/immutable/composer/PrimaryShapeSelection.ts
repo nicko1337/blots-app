@@ -3,12 +3,14 @@ import type Point from "../art/Point";
 
 type Mode = "idle" | "size" | "translate";
 
+type Seniority = "pending" | "fresh" | "historic";
+
 export default class PrimaryShapeSelection {
   constructor(
     public readonly offset: Point,
     public readonly mode: Mode,
     public readonly shape: Circle,
-    public readonly isActivated: boolean = false,
+    public readonly seniority: Seniority,
   ) {
     // Empty
   }
@@ -18,7 +20,7 @@ export default class PrimaryShapeSelection {
       offset,
       this.mode,
       this.shape,
-      this.isActivated,
+      this.seniority,
     );
   }
 
@@ -27,7 +29,7 @@ export default class PrimaryShapeSelection {
       this.offset,
       mode,
       this.shape,
-      this.isActivated,
+      this.seniority,
     );
   }
 
@@ -36,16 +38,16 @@ export default class PrimaryShapeSelection {
       this.offset,
       this.mode,
       shape,
-      this.isActivated,
+      this.seniority,
     );
   }
 
-  withIsActivated(isActivated: boolean): PrimaryShapeSelection {
+  withSeniority(seniority: Seniority): PrimaryShapeSelection {
     return new PrimaryShapeSelection(
       this.offset,
       this.mode,
       this.shape,
-      isActivated,
+      seniority,
     );
   }
 
@@ -54,7 +56,7 @@ export default class PrimaryShapeSelection {
       this.offset,
       this.mode,
       this.shape,
-      this.isActivated,
+      this.seniority,
     );
   }
 };

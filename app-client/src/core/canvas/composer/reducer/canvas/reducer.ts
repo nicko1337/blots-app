@@ -11,14 +11,14 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
 
   switch(action.type) {
     case "activate-current-shape":
-      if(!state.sel.primaryShape || state.sel.primaryShape.isActivated) {
+      if(!state.sel.primaryShape || state.sel.primaryShape.seniority !== "pending") {
         return state;
       }
 
       return state
         .withSel(
           state.sel.withPrimaryShape(
-            state.sel.primaryShape.withIsActivated(true)
+            state.sel.primaryShape.withSeniority("fresh")
           )
         )
         .withCanvas(
@@ -31,6 +31,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
       return state.withSel(
         state.sel
           .withTouchStartPoint(null)
+          .withTouchEndPoint(null)
           .withPrimaryShape(null)
       );
 
@@ -83,7 +84,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
             action.offset,
             action.mode,
             action.shape,
-            state.canvas.shapes.includes(action.shape)
+            state.canvas.shapes.includes(action.shape) ? "historic" : "pending"
           )
         )
       );
