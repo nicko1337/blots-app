@@ -1,5 +1,5 @@
 import type FieldConverter from "../field/FieldConverter";
-import type { Float } from "~/lexicons/internal/app/math/defs";
+import type { Main as Float } from "~/lexicons/internal/app/math/float";
 
 export class FloatConverter implements FieldConverter<number, Float> {
   convertRepCheap(x: number): null {

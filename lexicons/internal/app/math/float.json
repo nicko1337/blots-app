@@ -1,8 +1,8 @@
 {
   "lexicon": 1,
-  "id": "internal.app.math.defs",
+  "id": "internal.app.math.float",
   "defs": {
-    "float": {
+    "main": {
       "type": "object",
       "description": "A representation of a floating-point number c*2^e, akin to scientific notation. For compatibility, the number should be representable in 32-bit format, without use of subnormals or special values (other than zero).",
       "required": [ "c", "e" ],
