@@ -1,5 +1,5 @@
 import type { Main as Float } from "~/lexicons/internal/app/math/float";
-import Field from "../../field/Field";
+import Field from "../Field";
 import type Color from "./Color";
 import type Point from "./Point";
 

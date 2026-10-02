@@ -1,5 +1,5 @@
 import type { Main as Float } from "~/lexicons/internal/app/math/float.defs"
-import Field from "../../field/Field"
+import Field from "../Field"
 
 export default class Point {
   constructor(

@@ -1,15 +1,9 @@
 export default class Field<Rep, Canon> {
-  private _isInvalidated: boolean = true;
-
   constructor(
     private _rep: Rep,
     private _canon: Canon|null,
   ) {
-    this.updateIsInvalidated();
-  }
-
-  get isInvalidated(): boolean {
-    return this._isInvalidated;
+    // Empty
   }
 
   get rep(): Rep {
@@ -20,18 +14,19 @@ export default class Field<Rep, Canon> {
     return this._canon;
   }
 
-  setRep(x: Rep): void {
-    this._rep = x;
-    this._canon = null;
-    this.updateIsInvalidated();
+  get isInvalidated(): boolean {
+    return this._canon === null;
   }
 
   withRep(x: Rep): Field<Rep, Canon> {
     return Field.fromRep(x);
   }
 
-  private updateIsInvalidated(): void {
-    this._isInvalidated = (this.canon === null);
+  clone(): Field<Rep, Canon> {
+    return new Field(
+      this.rep,
+      this.canon,
+    );
   }
 
   static fromRep<Rep, Canon>(rep: Rep): Field<Rep, Canon> {

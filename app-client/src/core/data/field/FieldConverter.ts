@@ -1,7 +1,11 @@
-export default interface FieldConverter<Rep, Canon> {
-  convertRepCheap(x: Rep): Canon|null;
+import Field from "../immutable/Field";
 
-  convertRepExpensive(x: Rep): Canon;
+export default abstract class FieldConverter<Rep, Canon> {
+  abstract convertRep(x: Rep): Canon;
 
-  convertCanon(x: Canon): Rep;
+  abstract convertCanon(x: Canon): Rep;
+
+  finalizeField(x: Field<Rep, Canon>): Field<Rep, Canon> {
+    return x.isInvalidated ? new Field(x.rep, this.convertRep(x.rep)) : x;
+  }
 };

@@ -1,12 +1,8 @@
-import type FieldConverter from "../field/FieldConverter";
 import type { Main as Float } from "~/lexicons/internal/app/math/float";
+import FieldConverter from "../FieldConverter";
 
-export class FloatConverter implements FieldConverter<number, Float> {
-  convertRepCheap(x: number): null {
-    return null;
-  }
-
-  convertRepExpensive(x: number): Float {
+export class FloatConverter extends FieldConverter<number, Float> {
+  convertRep(x: number): Float {
     let view = new DataView(new ArrayBuffer(4));
     view.setFloat32(0, x);
 
