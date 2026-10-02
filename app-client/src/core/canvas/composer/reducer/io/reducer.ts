@@ -84,6 +84,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
     case "pointer-down":
       try {
         // Doesn't need to be released when the pointer events end or cancel
+        // TODO this is not pure
         state.pipeline!.mutCtx.canvas.setPointerCapture(action.event.pointerId);
       } catch(err) {
         // Empty
@@ -178,6 +179,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       }
 
     case "set-mut-ctx":
+      // TODO this is not pure
       if(!action.mutCtx) {
         return state.withPipeline(null);
       }
