@@ -85,7 +85,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       try {
         // Doesn't need to be released when the pointer events end or cancel
         state.pipeline!.mutCtx.canvas.setPointerCapture(action.event.pointerId);
-      } finally {
+      } catch(err) {
         // Empty
       }
 
