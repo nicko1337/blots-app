@@ -8,7 +8,7 @@ import { getDistanceFromPoints } from "../../utils";
 // Points
 
 export function getVisualPointFromPointerEvent(tf: Transform, event: PointerEvent) {
-  return new Point(
+  return Point.from(
     event.offsetX,
     event.offsetY,
   );

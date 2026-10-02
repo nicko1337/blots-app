@@ -1,29 +1,50 @@
+import type { Main as Float } from "~/lexicons/internal/app/math/float.defs"
+import Field from "../../field/Field"
+
 export default class Point {
   constructor(
-    public readonly x: number,
-    public readonly y: number,
+    public readonly xField: Field<number, Float>,
+    public readonly yField: Field<number, Float>,
   ) {
     // Empty
   }
 
+  get x(): number {
+    return this.xField.rep;
+  }
+
+  get y(): number {
+    return this.yField.rep;
+  }
+
   withX(x: number): Point {
     return new Point(
-      x,
-      this.y,
+      Field.fromRep(x),
+      this.yField,
     )
   }
 
   withY(y: number): Point {
     return new Point(
-      this.x,
-      y,
+      this.xField,
+      Field.fromRep(y),
     )
   }
 
   clone(): Point {
     return new Point(
-      this.x,
-      this.y,
+      this.xField,
+      this.yField,
     )
+  }
+
+  static from(
+    x: number,
+    y: number,
+  ): Point {
+    return new Point(
+      Field.fromRep(x),
+      Field.fromRep(y),
+    );
   }
 };

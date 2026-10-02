@@ -43,7 +43,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
               return superReduce(state, {
                 type: "select-shape",
                 shape: state.canvas.shapes[nextShapeIdx],
-                offset: new Point(0, 0),
+                offset: Point.from(0, 0),
                 mode: "idle",
               });
             }
@@ -69,7 +69,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
               return superReduce(state, {
                 type: "select-shape",
                 shape: state.canvas.shapes[nextShapeIdx],
-                offset: new Point(0, 0),
+                offset: Point.from(0, 0),
                 mode: "idle",
               });
             }
@@ -102,14 +102,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           return superReduce(state, {
             type: "select-shape",
             shape,
-            offset: new Point(pt.x - shape.point.x, pt.y - shape.point.y),
+            offset: Point.from(pt.x - shape.point.x, pt.y - shape.point.y),
             mode: (dist >= shape.radius - fuzz) ? "size" : "translate",
           });
         }
       }
 
       const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
-      let shape = new Circle(
+      let shape = Circle.from(
         pt.clone(),
         state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
         new Color(TEMP_COLORS[state.canvas.shapes.length % TEMP_COLORS.length]),
@@ -118,7 +118,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       return superReduce(state, {
         type: "select-shape",
         shape,
-        offset: new Point(0, 0),
+        offset: Point.from(0, 0),
         mode: "size",
       });
 
@@ -168,7 +168,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
               return superReduce(state, {
                 type: "select-shape",
                 shape: selShape,
-                offset: new Point(pt.x - selShape.point.x, pt.y - selShape.point.y),
+                offset: Point.from(pt.x - selShape.point.x, pt.y - selShape.point.y),
                 mode: "idle",
               });
             }

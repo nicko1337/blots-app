@@ -107,7 +107,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           }
           break;
         case "translate":
-          shape = shape.withPoint(new Point(
+          shape = shape.withPoint(Point.from(
             action.point.x - offset.x,
             action.point.y - offset.y
           ));

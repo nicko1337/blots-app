@@ -9,14 +9,14 @@ export default class ZoomTransform implements Transform {
   }
 
   transformGlobalPointToLocal(pt: Point): Point {
-    return new Point(
+    return Point.from(
       pt.x / this.level,
       pt.y / this.level,
     );
   }
 
   transformLocalPointToGlobal(pt: Point): Point {
-    return new Point(
+    return Point.from(
       pt.x * this.level,
       pt.y * this.level,
     );
