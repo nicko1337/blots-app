@@ -4,36 +4,29 @@
 
 import { l } from '@atproto/lex'
 
-const $nsid = 'internal.app.math.fraction'
+const $nsid = 'internal.app.viz.color'
 
 type $nsid = typeof $nsid
 
 export { $nsid }
 
-/** A representation of a fraction n/d. */
+/** A color. */
 type Main = {
-  $type?: 'internal.app.math.fraction'
-
-  /**
-   * The integer numerator of the fraction.
-   */
-  n: number
-
-  /**
-   * The integer denominator of the fraction.
-   */
-  d: number
+  $type?: 'internal.app.viz.color'
+  _: l.$Typed<Srgb8> | l.Unknown$TypedObject
 }
 
 export type { Main }
 
-/** A representation of a fraction n/d. */
+/** A color. */
 const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
-    n: /*#__PURE__*/ l.integer(),
-    d: /*#__PURE__*/ l.integer({ minimum: 1 }),
+    _: /*#__PURE__*/ l.typedUnion(
+      [/*#__PURE__*/ l.typedRef<Srgb8>((() => srgb8) as any)],
+      false,
+    ),
   }),
 )
 
@@ -56,3 +49,38 @@ export const $parse = /*#__PURE__*/ main.parse.bind(main)
 export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main)
 export const $validate = /*#__PURE__*/ main.validate.bind(main)
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main)
+
+/** An eight-bit sRGB color. */
+type Srgb8 = {
+  $type?: 'internal.app.viz.color#srgb8'
+
+  /**
+   * The red color value.
+   */
+  r: number
+
+  /**
+   * The green color value.
+   */
+  g: number
+
+  /**
+   * The blue color value.
+   */
+  b: number
+}
+
+export type { Srgb8 }
+
+/** An eight-bit sRGB color. */
+const srgb8 = /*#__PURE__*/ l.typedObject<Srgb8>(
+  $nsid,
+  'srgb8',
+  /*#__PURE__*/ l.object({
+    r: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 255 }),
+    g: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 255 }),
+    b: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 255 }),
+  }),
+)
+
+export { srgb8 }
