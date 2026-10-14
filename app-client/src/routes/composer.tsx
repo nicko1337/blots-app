@@ -7,25 +7,15 @@ import { getDrawingContext } from "~/core/canvas/composer/utils";
 import State from "~/core/data/immutable/composer/State";
 
 type RenderStatus<Unit> = {
-  requestId: number,
-  isAwaitingRender: boolean,
+  requestId: number, // Is zero when no frame is upcoming
   state: State<Unit>,
 };
 
 export default function Composer() {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
-
-  const elem = (
-    <>
-      <h1>Composer test</h1>
-      <PostCanvas ref={setCanvas} drawSize={500} cssSize="500px"></PostCanvas>
-    </>
-  );
-
   const [ state, dispatch ] = useReducer(reduce, new State());
   const renderStatus = useRef<RenderStatus<any>>({
     requestId: 0,
-    isAwaitingRender: false,
     state,
   });
 
@@ -58,7 +48,7 @@ export default function Composer() {
     addKeyEventListenerRecord(window, keyRec);
     addPointerEventListenerRecord(canvas, pointerRec);
 
-    // Set up render loop
+    // Render initial state
     requestNextRender();
 
     // Dispatch to reducer
@@ -69,13 +59,15 @@ export default function Composer() {
     resizeObserver.observe(canvas);
 
     return () => {
-      if(canvas) {
-        removeKeyEventListenerRecord(window, keyRec);
-        removePointerEventListenerRecord(canvas, pointerRec);
-      }
+      // Canvas must exist or else this destructor wouldn't be used
+
+      cancelNextRender();
+      resizeObserver.disconnect();
+      removeKeyEventListenerRecord(window, keyRec);
+      removePointerEventListenerRecord(canvas, pointerRec);
     };
 
-    function setMutCtx() {
+    function setMutCtx(): void {
       if(!canvas) {
         return;
       }
@@ -85,26 +77,44 @@ export default function Composer() {
         mutCtx: getDrawingContext(canvas),
       });
     }
-
-    function requestNextRender() {
-      renderStatus.current.requestId = requestAnimationFrame(onAnimationFrame);
-    }
-
-    function onAnimationFrame(now: number) {
-      requestNextRender();
-      const { isAwaitingRender, state } = renderStatus.current;
-
-      if(isAwaitingRender && state.pipeline) {
-        render(state);
-        renderStatus.current.isAwaitingRender = false;
-      }
-    }
   }, [ canvas ]);
 
   useEffect(() => {
-    renderStatus.current.isAwaitingRender = true;
+    requestNextRender();
     renderStatus.current.state = state;
   }, [ state ]);
 
-  return elem;
+  function isAwaitingRender(): boolean {
+    return renderStatus.current.requestId !== 0;
+  }
+
+  function requestNextRender(): void {
+    if(!isAwaitingRender()) {
+      renderStatus.current.requestId = requestAnimationFrame(onAnimationFrame);
+    }
+  }
+
+  function cancelNextRender(): void {
+    if(isAwaitingRender()) {
+      cancelAnimationFrame(renderStatus.current.requestId);
+      renderStatus.current.requestId = 0;
+    }
+  }
+
+  function onAnimationFrame(now: number): void {
+    const { state } = renderStatus.current;
+
+    if(state.pipeline) {
+      render(state);
+    }
+
+    renderStatus.current.requestId = 0;
+  }
+
+  return (
+    <>
+      <h1>Composer test</h1>
+      <PostCanvas ref={setCanvas} drawSize={500} cssSize="500px"></PostCanvas>
+    </>
+  );
 };
