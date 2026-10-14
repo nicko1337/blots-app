@@ -1,13 +1,14 @@
-import type { Main as Float } from "~/lexicons/internal/app/math/float";
+import type { float } from "~/lexicons/internal/app/math";
 import Field from "../Field";
 import type Color from "./Color";
 import type Point from "./Point";
+import type { color } from "~/lexicons/internal/app/viz";
 
 export default class Circle {
   constructor(
     public readonly point: Point,
-    public readonly radiusField: Field<number, Float>,
-    public readonly color: Color,
+    public readonly radiusField: Field<number, float.Main>,
+    public readonly colorField: Field<Color, color.Main>,
   ) {
     // Empty
   }
@@ -16,11 +17,15 @@ export default class Circle {
     return this.radiusField.rep;
   }
 
+  get color(): Color {
+    return this.colorField.rep;
+  }
+
   withPoint(point: Point): Circle {
     return new Circle(
       point,
       this.radiusField,
-      this.color,
+      this.colorField,
     );
   }
 
@@ -28,7 +33,7 @@ export default class Circle {
     return new Circle(
       this.point,
       Field.fromRep(radius),
-      this.color,
+      this.colorField,
     );
   }
 
@@ -36,7 +41,7 @@ export default class Circle {
     return new Circle(
       this.point,
       this.radiusField,
-      color,
+      Field.fromRep(color),
     );
   }
 
@@ -44,7 +49,7 @@ export default class Circle {
     return new Circle(
       this.point,
       this.radiusField,
-      this.color,
+      this.colorField,
     );
   }
 
@@ -56,7 +61,7 @@ export default class Circle {
     return new Circle(
       point,
       Field.fromRep(radius),
-      color,
+      Field.fromRep(color),
     );
   }
 };

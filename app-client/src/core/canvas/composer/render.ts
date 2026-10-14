@@ -8,7 +8,7 @@ export function render(state: State<any>): void {
   ctx.save();
 
   ctx.scale(ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = canvas.bgColor.htmlCode;
+  ctx.fillStyle = canvas.bgColor.cssCode;
   ctx.fillRect(0, 0, 1, 1);
 
   // Draw circles
@@ -16,7 +16,7 @@ export function render(state: State<any>): void {
     ctx.save();
 
     const shape = canvas.shapes[i];
-    ctx.fillStyle = shape.color.htmlCode;
+    ctx.fillStyle = shape.color.cssCode;
     ctx.beginPath();
     ctx.arc(shape.point.x, shape.point.y, shape.radius, 0, Math.PI * 2);
     ctx.fill();

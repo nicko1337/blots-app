@@ -1,10 +1,10 @@
-import type { Main as Float } from "~/lexicons/internal/app/math/float.defs"
-import Field from "../Field"
+import type { float } from "~/lexicons/internal/app/math";
+import Field from "../Field";
 
 export default class Point {
   constructor(
-    public readonly xField: Field<number, Float>,
-    public readonly yField: Field<number, Float>,
+    public readonly xField: Field<number, float.Main>,
+    public readonly yField: Field<number, float.Main>,
   ) {
     // Empty
   }

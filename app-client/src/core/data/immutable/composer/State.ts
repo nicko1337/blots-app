@@ -6,7 +6,7 @@ import Metrics from "./Metrics";
 
 export default class State<Unit> {
   constructor(
-    public readonly canvas: Canvas = new Canvas(),
+    public readonly canvas: Canvas = Canvas.from(),
     public readonly sel: Selection = new Selection(),
     public readonly pipeline: Pipeline|null = null,
     public readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
