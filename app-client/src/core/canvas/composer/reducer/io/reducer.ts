@@ -12,6 +12,7 @@ import type Transform from "~/core/data/immutable/art/Transform";
 import Point from "~/core/data/immutable/art/Point";
 import { getDistanceFromPoints } from "../../utils";
 import Shape from "~/core/data/immutable/art/Shape";
+import ArtParser from "~/core/data/parse/viz/ArtParser";
 
 export function reduce(state: State<Unit>, action: actions.Action) {
   switch(action.type) {
@@ -77,8 +78,20 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           }
 
           return state;
+        case "`":
+          // DEBUG
+          const artParser = new ArtParser();
+
+          console.log(
+            "%o -> %o -> %o",
+            state.canvas,
+            artParser.serialize(state.canvas),
+            artParser.deserialize(artParser.serialize(state.canvas)),
+          );
+
+          return state;
         default:
-          // console.log(action.event.key);
+          console.log(action.event.key);
           return state;
       }
 
