@@ -17,13 +17,13 @@ export function withDeleted<K, V>(map: Map<K, V>, key: K): Map<K, V> {
 };
 
 export function withSubsetDeleted<K, V>(map: Map<K, V>, isInSubset: (key: K, value: V) => boolean): Map<K, V> {
-  map = new Map();
+  let map2 = new Map();
 
   for(let [ key, value ] of map.entries()) {
     if(!isInSubset(key, value)) {
-      map.set(key, value);
+      map2.set(key, value);
     }
   }
 
-  return map;
+  return map2;
 };
