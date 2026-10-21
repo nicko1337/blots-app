@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "A reaction to a post.",
+      "description": "A reaction to a post. If a user creates multiple reactions to the same post, the newest reaction should be used.",
       "key": "tid",
       "record": {
         "type": "object",
@@ -23,7 +23,7 @@
           "createdAt": {
             "type": "string",
             "format": "datetime",
-            "description": "The time that the post was created at."
+            "description": "The time that the reaction was created at."
           }
         }
       }

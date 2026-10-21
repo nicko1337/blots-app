@@ -12,7 +12,7 @@ type $nsid = typeof $nsid
 
 export { $nsid }
 
-/** A reaction to a post. */
+/** A reaction to a post. If a user creates multiple reactions to the same post, the newest reaction should be used. */
 type Main = {
   $type: 'internal.app.work.reaction'
 
@@ -27,14 +27,14 @@ type Main = {
   color: VizColor.Main
 
   /**
-   * The time that the post was created at.
+   * The time that the reaction was created at.
    */
   createdAt: l.DatetimeString
 }
 
 export type { Main }
 
-/** A reaction to a post. */
+/** A reaction to a post. If a user creates multiple reactions to the same post, the newest reaction should be used. */
 const main = /*#__PURE__*/ l.record<'tid', Main>(
   'tid',
   $nsid,
