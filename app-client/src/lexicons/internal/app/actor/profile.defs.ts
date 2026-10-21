@@ -18,7 +18,7 @@ type Main = {
   /**
    * The DID of the app that the user has chosen to represent them. Currently unused, but may be used to enable small-scale federation between app servers.
    */
-  provider: l.DidString
+  provider?: l.DidString
 
   /**
    * The time that the user first created their profile.
@@ -43,7 +43,9 @@ const main = /*#__PURE__*/ l.record<'literal:self', Main>(
   'literal:self',
   $nsid,
   /*#__PURE__*/ l.object({
-    provider: /*#__PURE__*/ l.string({ format: 'did' }),
+    provider: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.string({ format: 'did' }),
+    ),
     createdAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
     updatedAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
     head: /*#__PURE__*/ l.optional(

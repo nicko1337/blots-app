@@ -8,7 +8,7 @@
       "key": "literal:self",
       "record": {
         "type": "object",
-        "required": [ "provider", "createdAt", "updatedAt" ],
+        "required": [ "createdAt", "updatedAt" ],
         "properties": {
           "provider": {
             "type": "string",

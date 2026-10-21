@@ -5,9 +5,9 @@
     "main": {
       "type": "object",
       "description": "A color.",
-      "required": [ "_" ],
+      "required": [ "value" ],
       "properties": {
-        "_": {
+        "value": {
           "type": "union",
           "refs": [ "#srgb8" ]
         }
@@ -15,7 +15,7 @@
     },
     "srgb8": {
       "type": "object",
-      "description": "An eight-bit sRGB color.",
+      "description": "An eight-bit sRGB color with gamma encoding.",
       "required": [ "r", "g", "b" ],
       "properties": {
         "r": {

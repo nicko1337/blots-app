@@ -9,7 +9,7 @@
     "typecheck": "react-router typegen && tsc",
     "lex:install": "npx lex install",
     "lex:update": "npx lex install --update",
-    "lex:build": "npx lex build --clear && npx lex build --lexicons ../lexicons"
+    "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear"
   },
   "dependencies": {
     "@atproto/lex": "^0.3.11",
@@ -28,6 +28,7 @@
     "@types/node": "^22",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "cpx2": "^9.0.3",
     "cross-env": "^10.1.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",

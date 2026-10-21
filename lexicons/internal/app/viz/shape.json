@@ -4,9 +4,9 @@
   "defs": {
     "main": {
       "type": "object",
-      "required": [ "_" ],
+      "required": [ "value" ],
       "properties": {
-        "_": {
+        "value": {
           "type": "union",
           "refs": [ "#circle" ]
         }

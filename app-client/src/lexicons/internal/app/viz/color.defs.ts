@@ -13,7 +13,7 @@ export { $nsid }
 /** A color. */
 type Main = {
   $type?: 'internal.app.viz.color'
-  _: l.$Typed<Srgb8> | l.Unknown$TypedObject
+  value: l.$Typed<Srgb8> | l.Unknown$TypedObject
 }
 
 export type { Main }
@@ -23,7 +23,7 @@ const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
-    _: /*#__PURE__*/ l.typedUnion(
+    value: /*#__PURE__*/ l.typedUnion(
       [/*#__PURE__*/ l.typedRef<Srgb8>((() => srgb8) as any)],
       false,
     ),
@@ -50,7 +50,7 @@ export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main)
 export const $validate = /*#__PURE__*/ main.validate.bind(main)
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main)
 
-/** An eight-bit sRGB color. */
+/** An eight-bit sRGB color with gamma encoding. */
 type Srgb8 = {
   $type?: 'internal.app.viz.color#srgb8'
 
@@ -72,7 +72,7 @@ type Srgb8 = {
 
 export type { Srgb8 }
 
-/** An eight-bit sRGB color. */
+/** An eight-bit sRGB color with gamma encoding. */
 const srgb8 = /*#__PURE__*/ l.typedObject<Srgb8>(
   $nsid,
   'srgb8',

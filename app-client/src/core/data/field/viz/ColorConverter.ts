@@ -9,7 +9,7 @@ export default class ColorConverter extends FieldConverter<Color, color.Main> {
     // This assumes sRGB color code in hex format ("#RRGGBB")
 
     return {
-      _: {
+      value: {
         $type: "internal.app.viz.color#srgb8",
         r: parseInt(x.cssCode.substring(1, 3), 16),
         g: parseInt(x.cssCode.substring(3, 5), 16),
@@ -19,11 +19,11 @@ export default class ColorConverter extends FieldConverter<Color, color.Main> {
   }
 
   convertCanon(x: color.Main): Color {
-    if(x._.$type !== "internal.app.viz.color#srgb8") {
-      throw new TypeError("Unrecognized color type: " + x._.$type);
+    if(x.value.$type !== "internal.app.viz.color#srgb8") {
+      throw new TypeError("Unrecognized color type: " + x.value.$type);
     }
 
-    let srgb8 = x._ as Srgb8; // TODO does lex provide a better way to do this?
+    let srgb8 = x.value as Srgb8; // TODO does lex provide a better way to do this?
 
     // The RGB values should already be valid (incl. range)
     return new Color(

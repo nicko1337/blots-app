@@ -3,3 +3,4 @@
  */
 
 export * as post from './work/post.js'
+export * as reaction from './work/reaction.js'

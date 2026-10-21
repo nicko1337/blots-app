@@ -18,6 +18,11 @@
             "type": "string",
             "format": "datetime",
             "description": "The time that the post was created at."
+          },
+          "reply": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "A reference to the post that is being replied to."
           }
         }
       }

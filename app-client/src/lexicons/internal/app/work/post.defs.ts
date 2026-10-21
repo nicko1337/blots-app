@@ -4,6 +4,7 @@
 
 import { l } from '@atproto/lex'
 import * as VizArt from './..\\viz\\art.defs.js'
+import * as RepoStrongRef from './..\\..\\..\\com\\atproto\\repo\\strongRef.defs.js'
 
 const $nsid = 'internal.app.work.post'
 
@@ -20,6 +21,11 @@ type Main = {
    * The time that the post was created at.
    */
   createdAt: l.DatetimeString
+
+  /**
+   * A reference to the post that is being replied to.
+   */
+  reply?: RepoStrongRef.Main
 }
 
 export type { Main }
@@ -31,6 +37,11 @@ const main = /*#__PURE__*/ l.record<'tid', Main>(
   /*#__PURE__*/ l.object({
     art: /*#__PURE__*/ l.ref<VizArt.Main>((() => VizArt.main) as any),
     createdAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
+    reply: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.ref<RepoStrongRef.Main>(
+        (() => RepoStrongRef.main) as any,
+      ),
+    ),
   }),
 )
 

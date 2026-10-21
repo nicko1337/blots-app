@@ -1,0 +1,32 @@
+{
+  "lexicon": 1,
+  "id": "internal.app.work.reaction",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A reaction to a post.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [ "subject", "color", "createdAt" ],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "A reference to the post that is being reacted to."
+          },
+          "color": {
+            "type": "ref",
+            "ref": "internal.app.viz.color",
+            "description": "The color of the reaction. May be adjusted (e.g., for accessibility) while still respecting the user's intention."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The time that the post was created at."
+          }
+        }
+      }
+    }
+  }
+}

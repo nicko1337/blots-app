@@ -14,7 +14,7 @@ export { $nsid }
 
 type Main = {
   $type?: 'internal.app.viz.shape'
-  _: l.$Typed<Circle> | l.Unknown$TypedObject
+  value: l.$Typed<Circle> | l.Unknown$TypedObject
 }
 
 export type { Main }
@@ -23,7 +23,7 @@ const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
-    _: /*#__PURE__*/ l.typedUnion(
+    value: /*#__PURE__*/ l.typedUnion(
       [/*#__PURE__*/ l.typedRef<Circle>((() => circle) as any)],
       false,
     ),
