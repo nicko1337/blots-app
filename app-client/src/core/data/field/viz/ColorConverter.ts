@@ -19,6 +19,8 @@ export default class ColorConverter extends FieldConverter<Color, color.Main> {
   }
 
   convertCanon(x: color.Main): Color {
+    x = color.main.parse(x);
+
     if(x.value.$type !== "app.blots.viz.color#srgb8") {
       throw new TypeError("Unrecognized color type: " + x.value.$type);
     }

@@ -1,4 +1,4 @@
-import type { float } from "~/lexicons/app/blots/math";
+import { float } from "~/lexicons/app/blots/math";
 import FieldConverter from "../FieldConverter";
 
 export class FloatConverter extends FieldConverter<number, float.Main> {
@@ -38,6 +38,8 @@ export class FloatConverter extends FieldConverter<number, float.Main> {
   }
 
   convertCanon(x: float.Main): number {
+    x = float.main.parse(x);
+
     let { c, e } = x;
     let n = 0;
 
