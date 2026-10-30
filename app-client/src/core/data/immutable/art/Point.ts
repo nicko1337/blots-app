@@ -1,4 +1,4 @@
-import type { float } from "~/lexicons/internal/app/math";
+import type { float } from "~/lexicons/app/blots/math";
 import Field from "../Field";
 
 export default class Point {

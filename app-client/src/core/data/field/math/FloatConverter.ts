@@ -1,4 +1,4 @@
-import type { float } from "~/lexicons/internal/app/math";
+import type { float } from "~/lexicons/app/blots/math";
 import FieldConverter from "../FieldConverter";
 
 export class FloatConverter extends FieldConverter<number, float.Main> {

@@ -1,0 +1,43 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.viz.art",
+  "defs": {
+    "main": {
+      "type": "object",
+      "description": "A work of art. The canvas is assumed to be square. The top left corner is coordinate (0,0), and the bottom right is (1,1). If non-square canvases are implemented, the width will be 1, and the height will be measured relative to the width (e.g. 2 if the canvas is twice as tall as it is long).",
+      "required": [ "shapes", "bgColor" ],
+      "properties": {
+        "shapes": {
+          "type": "array",
+          "description": "The shapes in this art, in order of lowest depth to highest.",
+          "maxLength": 50,
+          "items": {
+            "type": "ref",
+            "ref": "#shapesItem"
+          }
+        },
+        "bgColor": {
+          "type": "ref",
+          "description": "The background color.",
+          "ref": "app.blots.viz.color"
+        }
+      }
+    },
+    "shapesItem": {
+      "type": "object",
+      "description": "A shape with metadata.",
+      "required": [ "id", "shape" ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "An ID that is unique to this shape. If multiple works are linked in some way, shapes with the same ID may be interpreted as different representations of the same entity.",
+          "minimum": 0
+        },
+        "shape": {
+          "type": "ref",
+          "ref": "app.blots.viz.shape"
+        }
+      }
+    }
+  }
+}

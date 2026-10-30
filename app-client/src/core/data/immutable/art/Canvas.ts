@@ -1,4 +1,4 @@
-import type { color } from "~/lexicons/internal/app/viz";
+import type { color } from "~/lexicons/app/blots/viz";
 import Field from "../Field";
 import type Circle from "./Circle";
 import Color from "./Color";

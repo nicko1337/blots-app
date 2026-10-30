@@ -1,0 +1,31 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.work.post",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A post.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [ "art", "createdAt" ],
+        "properties": {
+          "art": {
+            "type": "ref",
+            "ref": "app.blots.viz.art"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The time that the post was created at."
+          },
+          "reply": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "A reference to the post that is being replied to."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
-import type { float } from "~/lexicons/internal/app/math";
+import type { float } from "~/lexicons/app/blots/math";
 import Field from "../Field";
 import type Color from "./Color";
 import type Point from "./Point";
-import type { color } from "~/lexicons/internal/app/viz";
+import type { color } from "~/lexicons/app/blots/viz";
 
 export default class Circle {
   constructor(
