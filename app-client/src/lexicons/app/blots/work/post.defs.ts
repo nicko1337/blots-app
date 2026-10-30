@@ -4,6 +4,7 @@
 
 import { l } from '@atproto/lex'
 import * as VizArt from './..\\viz\\art.defs.js'
+import * as WorkRef from './ref.defs.js'
 import * as RepoStrongRef from './..\\..\\..\\com\\atproto\\repo\\strongRef.defs.js'
 
 const $nsid = 'app.blots.work.post'
@@ -23,6 +24,11 @@ type Main = {
   createdAt: l.DatetimeString
 
   /**
+   * A list of references to other works. All referenced works must be posts that are accessible by walking up the reply chain of this work. This requirement might be relaxed in the future.
+   */
+  refs?: WorkRef.Main[]
+
+  /**
    * A reference to the post that is being replied to.
    */
   reply?: RepoStrongRef.Main
@@ -37,6 +43,12 @@ const main = /*#__PURE__*/ l.record<'tid', Main>(
   /*#__PURE__*/ l.object({
     art: /*#__PURE__*/ l.ref<VizArt.Main>((() => VizArt.main) as any),
     createdAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
+    refs: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.array(
+        /*#__PURE__*/ l.ref<WorkRef.Main>((() => WorkRef.main) as any),
+        { maxLength: 60 },
+      ),
+    ),
     reply: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.ref<RepoStrongRef.Main>(
         (() => RepoStrongRef.main) as any,

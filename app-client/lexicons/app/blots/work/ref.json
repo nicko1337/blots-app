@@ -1,0 +1,45 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.work.ref",
+  "defs": {
+    "main": {
+      "type": "object",
+      "required": [ "source", "aspects" ],
+      "description": "A reference to another work, and a list of ways in which that work is referenced by this one.",
+      "properties": {
+        "source": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "A reference to the source work."
+        },
+        "aspects": {
+          "type": "array",
+          "maxLength": 60,
+          "items": {
+            "type": "union",
+            "refs": [ "#shapeRef" ]
+          }
+        }
+      }
+    },
+    "shapeRef": {
+      "type": "object",
+      "required": [ "src", "dest" ],
+      "description": "A reference to a shape in another work.",
+      "properties": {
+        "src": {
+          "type": "integer",
+          "description": "The index of the \"source\" shape that is being referenced. This shape must not be the destination shape of a shapeRef in its own work.",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "dest": {
+          "type": "integer",
+          "description": "The index of the \"destination\" shape that references the source shape.",
+          "minimum": 0,
+          "maximum": 50
+        }
+      }
+    }
+  }
+}

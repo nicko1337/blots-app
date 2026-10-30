@@ -3,8 +3,8 @@
  */
 
 import { l } from '@atproto/lex'
-import * as VizColor from './color.defs.js'
 import * as VizShape from './shape.defs.js'
+import * as VizColor from './color.defs.js'
 
 const $nsid = 'app.blots.viz.art'
 
@@ -19,7 +19,7 @@ type Main = {
   /**
    * The shapes in this art, in order of lowest depth to highest.
    */
-  shapes: ShapesItem[]
+  shapes: VizShape.Main[]
 
   /**
    * The background color.
@@ -35,7 +35,7 @@ const main = /*#__PURE__*/ l.typedObject<Main>(
   'main',
   /*#__PURE__*/ l.object({
     shapes: /*#__PURE__*/ l.array(
-      /*#__PURE__*/ l.ref<ShapesItem>((() => shapesItem) as any),
+      /*#__PURE__*/ l.ref<VizShape.Main>((() => VizShape.main) as any),
       { maxLength: 50 },
     ),
     bgColor: /*#__PURE__*/ l.ref<VizColor.Main>((() => VizColor.main) as any),
@@ -61,28 +61,3 @@ export const $parse = /*#__PURE__*/ main.parse.bind(main)
 export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main)
 export const $validate = /*#__PURE__*/ main.validate.bind(main)
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main)
-
-/** A shape with metadata. */
-type ShapesItem = {
-  $type?: 'app.blots.viz.art#shapesItem'
-
-  /**
-   * An ID that is unique to this shape. If multiple works are linked in some way, shapes with the same ID may be interpreted as different representations of the same entity.
-   */
-  id: number
-  shape: VizShape.Main
-}
-
-export type { ShapesItem }
-
-/** A shape with metadata. */
-const shapesItem = /*#__PURE__*/ l.typedObject<ShapesItem>(
-  $nsid,
-  'shapesItem',
-  /*#__PURE__*/ l.object({
-    id: /*#__PURE__*/ l.integer({ minimum: 0 }),
-    shape: /*#__PURE__*/ l.ref<VizShape.Main>((() => VizShape.main) as any),
-  }),
-)
-
-export { shapesItem }
