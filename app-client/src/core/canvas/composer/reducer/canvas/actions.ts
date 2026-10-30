@@ -1,11 +1,11 @@
-import type Circle from "~/core/data/immutable/art/Circle";
 import type Color from "~/core/data/immutable/art/Color";
 import type Point from "~/core/data/immutable/art/Point";
+import type Shape from "~/core/data/immutable/art/Shape";
 import type PrimaryShapeSelection from "~/core/data/immutable/composer/PrimaryShapeSelection";
 
 export type SelectShapeAction = {
   type: "select-shape",
-  shape: Circle,
+  shape: Shape,
   offset: Point,
   mode: typeof PrimaryShapeSelection['prototype']['mode'],
 };

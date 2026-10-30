@@ -1,11 +1,13 @@
 import Point from "~/core/data/immutable/art/Point";
 import type { Action, KeyEventAction, PointerEventAction } from "./actions";
 import type Transform from "~/core/data/immutable/art/Transform";
-import type Canvas from "~/core/data/immutable/art/Canvas";
 import { getDistanceFromPoints } from "../../utils";
+import Circle from "~/core/data/immutable/art/Circle";
+import type Shape from "~/core/data/immutable/art/Shape";
 
 
 // Points
+// TODO make generic functions for all types of shapes, then move instanceof checks out of reducers
 
 export function getVisualPointFromPointerEvent(tf: Transform, event: PointerEvent) {
   return Point.from(
@@ -19,16 +21,13 @@ export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEven
 };
 
 export function getNextShapeIndexBelow(
-  shapes: typeof Canvas['prototype']['shapes'],
+  shapes: Shape[],
   pt: Point,
   fuzzLength: number = 0.0,
   currIdx: number = shapes.length,
 ): number {
   for(let i = currIdx - 1; i >= 0; i--) {
-    let origin = shapes[i].point;
-    let dist = getDistanceFromPoints(origin, pt);
-
-    if(dist <= shapes[i].radius + fuzzLength) {
+    if(isShapeNearPoint(shapes[i], pt, fuzzLength)) {
       return i;
     }
   }
@@ -37,22 +36,36 @@ export function getNextShapeIndexBelow(
 };
 
 export function getNextShapeIndexAbove(
-  shapes: typeof Canvas['prototype']['shapes'],
+  shapes: Shape[],
   pt: Point,
   fuzzLength: number = 0.0,
   currIdx: number = -1,
 ): number {
   for(let i = currIdx + 1; i < shapes.length; i++) {
-    let origin = shapes[i].point;
-    let dist = getDistanceFromPoints(origin, pt);
-
-    if(dist <= shapes[i].radius + fuzzLength) {
+    if(isShapeNearPoint(shapes[i], pt, fuzzLength)) {
       return i;
     }
   }
 
   return shapes.length;
 };
+
+export function isShapeNearPoint(
+  shape: Shape,
+  pt: Point,
+  fuzzLength: number,
+): boolean {
+  if(shape.value instanceof Circle) {
+    let origin = shape.value.point;
+    let dist = getDistanceFromPoints(origin, pt);
+
+    if(dist <= shape.value.radius + fuzzLength) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 
 // Events

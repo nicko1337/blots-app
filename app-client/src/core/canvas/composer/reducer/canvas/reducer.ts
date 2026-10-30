@@ -1,14 +1,12 @@
 import State from "~/core/data/immutable/composer/State";
 import * as actions from "./actions";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
-import type Circle from "~/core/data/immutable/art/Circle";
+import Circle from "~/core/data/immutable/art/Circle";
 import PrimaryShapeSelection from "~/core/data/immutable/composer/PrimaryShapeSelection";
 import Point from "~/core/data/immutable/art/Point";
 import { getDistanceFromPoints } from "../../utils";
 
 export function reduce(state: State<any>, action: actions.Action): State<any> {
-  let newShape: Circle; // Used by multiple cases
-
   switch(action.type) {
     case "activate-current-shape":
       if(!state.sel.primaryShape || state.sel.primaryShape.seniority !== "pending") {
@@ -38,28 +36,35 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
     case "deselect-current-shape":
       return state.withSel(state.sel.withPrimaryShape(null));
 
-    case "recolor-current-shape":
+    case "recolor-current-shape": {
       if(!state.sel.primaryShape) {
         return state;
       }
 
-      newShape = state.sel.primaryShape.shape.withColor(action.color);
+      const { shape } = state.sel.primaryShape;
 
-      return state
-        .withCanvas(
-          state.canvas.withShapes(
-            withReplaced(
-              state.canvas.shapes,
-              state.sel.primaryShape.shape,
-              newShape
+      if(shape.value instanceof Circle) {
+        const newShape = shape.withValue(shape.value.withColor(action.color));
+
+        return state
+          .withCanvas(
+            state.canvas.withShapes(
+              withReplaced(
+                state.canvas.shapes,
+                state.sel.primaryShape.shape,
+                newShape
+              )
             )
           )
-        )
-        .withSel(
-          state.sel.withPrimaryShape(
-            state.sel.primaryShape.withShape(newShape)
-          )
-        );
+          .withSel(
+            state.sel.withPrimaryShape(
+              state.sel.primaryShape.withShape(newShape)
+            )
+          );
+      } else {
+        console.warn("Unrecognized shape: %o", shape);
+      }
+    }
 
     case "remove-current-shape":
       if(!state.sel.primaryShape) {
@@ -89,7 +94,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         )
       );
 
-    case "transform-current-shape":
+    case "transform-current-shape": {
       if(!state.sel.primaryShape) {
         return state;
       }
@@ -101,16 +106,23 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           return state;
         case "size":
           // TODO accommodate for offset so radius doesnt snap
-          {
-            let dist = getDistanceFromPoints(action.point, shape.point);
-            shape = shape.withRadius(dist);
+          if(shape.value instanceof Circle) {
+            let dist = getDistanceFromPoints(action.point, shape.value.point);
+            shape = shape.withValue(shape.value.withRadius(dist));
+          } else {
+            console.warn("Unrecognized shape: %o", shape);
           }
+
           break;
         case "translate":
-          shape = shape.withPoint(Point.from(
-            action.point.x - offset.x,
-            action.point.y - offset.y
-          ));
+          if(shape.value instanceof Circle) {
+            shape = shape.withValue(shape.value.withPoint(Point.from(
+              action.point.x - offset.x,
+              action.point.y - offset.y
+            )));
+          } else {
+            console.warn("Unrecognized shape: %o", shape);
+          }
       }
 
       return state
@@ -128,6 +140,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
             state.sel.primaryShape.withShape(shape)
           )
         );
+    }
 
     default:
       // Ensure all actions have cases

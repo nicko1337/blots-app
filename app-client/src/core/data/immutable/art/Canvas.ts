@@ -1,12 +1,12 @@
 import type { color } from "~/lexicons/app/blots/viz";
 import Field from "../Field";
-import type Circle from "./Circle";
 import Color from "./Color";
+import type Shape from "./Shape";
 
 export default class Canvas {
   constructor(
     public readonly bgColorField: Field<Color, color.Main>,
-    public readonly shapes: Circle[],
+    public readonly shapes: Shape[],
   ) {
     // Empty
   }
@@ -22,7 +22,7 @@ export default class Canvas {
     );
   }
 
-  withShapes(shapes: Circle[]): Canvas {
+  withShapes(shapes: Shape[]): Canvas {
     return new Canvas(
       this.bgColorField,
       shapes,
@@ -38,7 +38,7 @@ export default class Canvas {
 
   static from(
     bgColor: Color = new Color("#000000"),
-    shapes: Circle[] = [ ],
+    shapes: Shape[] = [ ],
   ): Canvas {
     return new Canvas(
       Field.fromRep(bgColor),
