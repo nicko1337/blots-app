@@ -56,7 +56,7 @@ type Circle = {
   x: MathFloat.Main
   y: MathFloat.Main
   radius: MathFloat.Main
-  color: l.$Typed<VizColor.Main> | l.Unknown$TypedObject
+  color: VizColor.Main
 }
 
 export type { Circle }
@@ -69,10 +69,7 @@ const circle = /*#__PURE__*/ l.typedObject<Circle>(
     x: /*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),
     y: /*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),
     radius: /*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),
-    color: /*#__PURE__*/ l.typedUnion(
-      [/*#__PURE__*/ l.typedRef<VizColor.Main>((() => VizColor.main) as any)],
-      false,
-    ),
+    color: /*#__PURE__*/ l.ref<VizColor.Main>((() => VizColor.main) as any),
   }),
 )
 

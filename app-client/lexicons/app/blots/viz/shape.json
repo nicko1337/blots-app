@@ -30,8 +30,8 @@
           "ref": "app.blots.math.float"
         },
         "color": {
-          "type": "union",
-          "refs": [ "app.blots.viz.color" ]
+          "type": "ref",
+          "ref": "app.blots.viz.color"
         }
       }
     }
