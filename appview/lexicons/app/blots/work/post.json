@@ -1,0 +1,40 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.work.post",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A post.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [ "art", "createdAt" ],
+        "properties": {
+          "art": {
+            "type": "ref",
+            "ref": "app.blots.viz.art"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "The time that the post was created at."
+          },
+          "refs": {
+            "type": "array",
+            "description": "A list of references to other works. All referenced works must be posts that are accessible by walking up the reply chain of this work. This requirement might be relaxed in the future.",
+            "maxLength": 60,
+            "items": {
+              "type": "ref",
+              "ref": "app.blots.work.ref"
+            }
+          },
+          "reply": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "A reference to the post that is being replied to."
+          }
+        }
+      }
+    }
+  }
+}

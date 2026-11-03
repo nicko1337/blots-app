@@ -1,0 +1,42 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.viz.color",
+  "defs": {
+    "main": {
+      "type": "object",
+      "description": "A color.",
+      "required": [ "value" ],
+      "properties": {
+        "value": {
+          "type": "union",
+          "refs": [ "#srgb8" ]
+        }
+      }
+    },
+    "srgb8": {
+      "type": "object",
+      "description": "An eight-bit sRGB color with gamma encoding.",
+      "required": [ "r", "g", "b" ],
+      "properties": {
+        "r": {
+          "type": "integer",
+          "description": "The red color value.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "g": {
+          "type": "integer",
+          "description": "The green color value.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "b": {
+          "type": "integer",
+          "description": "The blue color value.",
+          "minimum": 0,
+          "maximum": 255
+        }
+      }
+    }
+  }
+}
