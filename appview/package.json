@@ -11,19 +11,26 @@
     "typecheck": "tsc",
     "lex:install": "npx lex install",
     "lex:update": "npx lex install --update",
-    "lex:build": "cpx ../lexicons/** ./lexicons"
+    "lex:build": "cpx ../lexicons/** ./lexicons",
+    "db:run-local": "docker run --name postgres -d -p 127.0.0.1:5432:5432 -v ./postgresql:/var/lib/postgresql --env-file db.local.env postgres",
+    "db:rm-local": "docker rm -f postgres"
   },
   "dependencies": {
+    "@atproto/identity": "^0.5.23",
     "@atproto/lex": "^0.4.4",
     "@atproto/lexicon": "^0.7.18",
+    "@atproto/sync": "^0.4.23",
     "@atproto/xrpc-server": "^0.13.7",
     "cpx": "^1.5.0",
     "express": "^5.3.0",
+    "kysely": "^0.29.8",
+    "pg": "^8.23.1",
     "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "typescript": "^7.0.2"
   }
 }
