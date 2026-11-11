@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18
+    ports: [ 5432:5432 ]
+    env_file: [ ./db.local.env ]
+    volumes:
+      - db:/var/lib/postgresql
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 1s
+      timeout: 10s
+      retries: 10
+
+  tap:
+    image: ghcr.io/bluesky-social/indigo/tap:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: [ 2480:2480 ]
+    env_file: [ ./tap.local.env ]
+
+volumes:
+  db:
+    # Empty

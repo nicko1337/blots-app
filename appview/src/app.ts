@@ -22,7 +22,7 @@ server.method("app.blots.work.getGallery", getGallery);
 // Init db
 const dialect = new PostgresDialect({
   pool: new Pool({
-    database: "test",
+    database: "appview",
     host: "localhost",
     user: "postgres",
     port: 5432,

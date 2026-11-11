@@ -12,11 +12,8 @@
     "lex:install": "npx lex install",
     "lex:update": "npx lex install --update",
     "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear",
-    "db:run-local": "docker run --name postgres -d -p 5432:5432 -v ./postgresql:/var/lib/postgresql --env-file db.local.env postgres",
-    "db:rm-local": "docker rm -f postgres",
-    "tap:install-image": "docker pull ghcr.io/bluesky-social/indigo/tap:latest",
-    "tap:run-local": "docker run --name tap -d -p 2480:2480 --env-file ./tap.local.env ghcr.io/bluesky-social/indigo/tap:latest",
-    "tap:rm-local": "docker rm -f tap"
+    "deps:run-local": "docker compose --file ./docker-compose.local.yaml --project-name appview up -d",
+    "deps:rm-local": "docker compose --project-name appview down"
   },
   "dependencies": {
     "@atproto/lex": "^0.4.4",
