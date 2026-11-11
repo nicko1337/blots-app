@@ -2,16 +2,17 @@ import { join } from "node:path";
 import express from "express";
 import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
-import { IdResolver } from "@atproto/identity";
-import { Firehose } from "@atproto/sync";
+import { Tap, LexIndexer, RecordEvent } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
 import getGallery from "./api/app/blots/work/getGallery";
 import { type Database } from "./db/schema/Database";
 import { readLexiconDocsInRootDir } from "./lexDocUtils";
 import { getMigrator } from "./db/migrate";
+import { profile } from "./lexicons/app/blots/actor";
 
 // Init env
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
+const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 
 // Init XRPC server
 const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
@@ -61,33 +62,16 @@ try {
   throw err;
 }
 
-// Init firehose
-const firehose = new Firehose({
-  idResolver: new IdResolver(), // No options
-  onError: console.error,
-  async handleEvent(evt) {
-    switch(evt.event) {
-      case "create":
-      case "update":
-        const values = {
-          uri: evt.uri.toString(),
-          cid: Buffer.from(evt.cid.bytes),
-          indexedAt: new Date(),
-        };
-
-        await db.insertInto("testTable")
-          .values(values)
-          .onConflict(oc => oc.column("uri").doUpdateSet(values))
-          .execute();
-        break;
-      case "delete":
-        await db.deleteFrom("testTable")
-          .where("uri", "=", evt.uri.toString())
-          .execute();
-    }
-  },
-});
-firehose.start();
+// Init Tap
+const tap = new Tap(TAP_URL); // No options
+const indexer = new LexIndexer();
+const channel = tap.channel(indexer);
+// indexer.identity(async evt => void console.log("Identity:", evt));
+indexer.put(profile, onRecordPut);
+indexer.delete(profile, onRecordDeleted);
+// indexer.other(async evt => (evt.action === "delete") ? onRecordDeleted(evt) : onRecordPut(evt));
+indexer.error(err => void console.error(err));
+await channel.start();
 
 // Init Express server
 const expressApp = express();
@@ -103,7 +87,7 @@ expressApp.get("/list", async (req, resp) => {
   resp.json({
     items: items.map(({ uri, cid, indexedAt }) => ({
       uri,
-      cid: cid.toString("base64"),
+      cid,
       indexedAt,
     }))
   });
@@ -112,3 +96,33 @@ expressApp.listen(PORT);
 
 // Ready!
 console.log(`Listening on port ${PORT}`);
+
+// Funcs (temp.)
+async function onRecordPut(evt: RecordEvent): Promise<void> {
+  const uri = getAtRecordUriFromRecordEvent(evt);
+  const values = {
+    uri,
+    cid: evt.cid!,
+    indexedAt: new Date(),
+  };
+
+  await db.insertInto("testTable")
+    .values(values)
+    .onConflict(oc => oc.column("uri").doUpdateSet(values))
+    .execute();
+}
+
+async function onRecordDeleted(evt: RecordEvent): Promise<void> {
+  const uri = getAtRecordUriFromRecordEvent(evt);
+  await db.deleteFrom("testTable")
+    .where("uri", "=", uri)
+    .execute();
+}
+
+function getAtRecordUri(did: string, coll: string, rkey: string): string {
+  return `at://${did}/${coll}/${rkey}`;
+}
+
+function getAtRecordUriFromRecordEvent(evt: RecordEvent): string {
+  return getAtRecordUri(evt.did, evt.collection, evt.rkey);
+}

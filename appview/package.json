@@ -11,15 +11,17 @@
     "typecheck": "tsc",
     "lex:install": "npx lex install",
     "lex:update": "npx lex install --update",
-    "lex:build": "cpx ../lexicons/** ./lexicons",
-    "db:run-local": "docker run --name postgres -d -p 127.0.0.1:5432:5432 -v ./postgresql:/var/lib/postgresql --env-file db.local.env postgres",
-    "db:rm-local": "docker rm -f postgres"
+    "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear",
+    "db:run-local": "docker run --name postgres -d -p 5432:5432 -v ./postgresql:/var/lib/postgresql --env-file db.local.env postgres",
+    "db:rm-local": "docker rm -f postgres",
+    "tap:install-image": "docker pull ghcr.io/bluesky-social/indigo/tap:latest",
+    "tap:run-local": "docker run --name tap -d -p 2480:2480 --env-file ./tap.local.env ghcr.io/bluesky-social/indigo/tap:latest",
+    "tap:rm-local": "docker rm -f tap"
   },
   "dependencies": {
-    "@atproto/identity": "^0.5.23",
     "@atproto/lex": "^0.4.4",
     "@atproto/lexicon": "^0.7.18",
-    "@atproto/sync": "^0.4.23",
+    "@atproto/tap": "^0.4.20",
     "@atproto/xrpc-server": "^0.13.7",
     "cpx": "^1.5.0",
     "express": "^5.3.0",

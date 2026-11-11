@@ -1,5 +1,5 @@
 export interface TestTable {
   uri: string;
-  cid: Buffer;
+  cid: string;
   indexedAt: Date;
 };
