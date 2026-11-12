@@ -84,8 +84,8 @@ const shapeRef = /*#__PURE__*/ l.typedObject<ShapeRef>(
   $nsid,
   'shapeRef',
   /*#__PURE__*/ l.object({
-    src: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 50 }),
-    dest: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 50 }),
+    src: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 49 }),
+    dest: /*#__PURE__*/ l.integer({ minimum: 0, maximum: 49 }),
   }),
 )
 
