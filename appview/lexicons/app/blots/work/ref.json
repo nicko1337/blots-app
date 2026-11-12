@@ -31,13 +31,13 @@
           "type": "integer",
           "description": "The index of the \"source\" shape that is being referenced. This shape must not be the destination shape of a shapeRef in its own work.",
           "minimum": 0,
-          "maximum": 50
+          "maximum": 49
         },
         "dest": {
           "type": "integer",
           "description": "The index of the \"destination\" shape that references the source shape.",
           "minimum": 0,
-          "maximum": 50
+          "maximum": 49
         }
       }
     }

@@ -60,6 +60,6 @@ type ShapeRef = { $type?: "app.blots.work.ref#shapeRef";
 export type { ShapeRef };
 
 /** A reference to a shape in another work. */
-const shapeRef = /*#__PURE__*/ l.typedObject<ShapeRef>($nsid, "shapeRef", /*#__PURE__*/ l.object({"src":/*#__PURE__*/ l.integer({"minimum":0,"maximum":50}),"dest":/*#__PURE__*/ l.integer({"minimum":0,"maximum":50})}));
+const shapeRef = /*#__PURE__*/ l.typedObject<ShapeRef>($nsid, "shapeRef", /*#__PURE__*/ l.object({"src":/*#__PURE__*/ l.integer({"minimum":0,"maximum":49}),"dest":/*#__PURE__*/ l.integer({"minimum":0,"maximum":49})}));
 
 export { shapeRef };
