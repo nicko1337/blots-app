@@ -11,7 +11,7 @@
     "typecheck": "tsc",
     "lex:install": "npx lex install",
     "lex:update": "npx lex install --update",
-    "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear",
+    "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear --index-file",
     "deps:run-local": "docker compose --file ./docker-compose.local.yaml --project-name appview up -d",
     "deps:rm-local": "docker compose --project-name appview down"
   },

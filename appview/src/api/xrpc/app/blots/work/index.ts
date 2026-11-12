@@ -1,0 +1,1 @@
+export { getGallery } from "./getGallery";

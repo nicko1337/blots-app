@@ -4,11 +4,11 @@ import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
 import { Tap, LexIndexer, RecordEvent } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
-import getGallery from "./api/app/blots/work/getGallery";
+import * as xrpc from "./api/xrpc/index";
 import { type Database } from "./db/schema/Database";
 import { readLexiconDocsInRootDir } from "./lexDocUtils";
 import { getMigrator } from "./db/migrate";
-import { profile } from "./lexicons/app/blots/actor";
+import * as lex from "./lexicons/index";
 
 // Init env
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
@@ -17,7 +17,7 @@ const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 // Init XRPC server
 const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
 const server = createServer(lexDocs);
-server.method("app.blots.work.getGallery", getGallery);
+server.method("app.blots.work.getGallery", xrpc.app.blots.work.getGallery);
 
 // Init db
 const dialect = new PostgresDialect({
@@ -67,8 +67,8 @@ const tap = new Tap(TAP_URL); // No options
 const indexer = new LexIndexer();
 const channel = tap.channel(indexer);
 // indexer.identity(async evt => void console.log("Identity:", evt));
-indexer.put(profile, onRecordPut);
-indexer.delete(profile, onRecordDeleted);
+indexer.put(lex.app.blots.actor.profile, onRecordPut);
+indexer.delete(lex.app.blots.actor.profile, onRecordDeleted);
 // indexer.other(async evt => (evt.action === "delete") ? onRecordDeleted(evt) : onRecordPut(evt));
 indexer.error(err => void console.error(err));
 await channel.start();

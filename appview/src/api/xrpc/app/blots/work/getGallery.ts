@@ -1,7 +1,7 @@
 import * as xrpc from "@atproto/xrpc-server";
 import express from "express";
 
-export default function getGallery(ctx: {
+export function getGallery(ctx: {
   // auth: xrpc.HandlerAuth | undefined
   params: xrpc.Params
   input: xrpc.Input
