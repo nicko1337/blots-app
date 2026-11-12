@@ -71,7 +71,7 @@ indexer.put(lex.app.blots.actor.profile, onRecordPut);
 indexer.delete(lex.app.blots.actor.profile, onRecordDeleted);
 // indexer.other(async evt => (evt.action === "delete") ? onRecordDeleted(evt) : onRecordPut(evt));
 indexer.error(err => void console.error(err));
-await channel.start();
+channel.start().catch(console.error); // Resolves on termination
 
 // Init Express server
 const expressApp = express();
