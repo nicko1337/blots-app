@@ -9,6 +9,7 @@ import { type Database } from "./db/schema/Database";
 import { readLexiconDocsInRootDir } from "./lexDocUtils";
 import { getMigrator } from "./db/migrate";
 import * as lex from "./lexicons/index";
+import XrpcApi from "./api/XrpcApi";
 
 // Init env
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
@@ -16,8 +17,8 @@ const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 
 // Init XRPC server
 const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
-const server = createServer(lexDocs);
-server.method("app.blots.work.getGallery", xrpc.app.blots.work.getGallery);
+const xrpcApi = new XrpcApi(createServer(lexDocs));
+xrpcApi.addQuery(lex.app.blots.work.getGallery, xrpc.app.blots.work.getGallery);
 
 // Init db
 const dialect = new PostgresDialect({
@@ -75,7 +76,7 @@ channel.start().catch(console.error); // Resolves on termination
 
 // Init Express server
 const expressApp = express();
-expressApp.use(server.router);
+expressApp.use(xrpcApi.server.router);
 expressApp.get("/list", async (req, resp) => {
   const items = await db
     .selectFrom("testTable")

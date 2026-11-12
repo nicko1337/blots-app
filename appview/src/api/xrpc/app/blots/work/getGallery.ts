@@ -1,17 +1,8 @@
-import * as xrpc from "@atproto/xrpc-server";
-import express from "express";
+import { getGallery as schema } from "../../../../../lexicons/app/blots/work";
+import { XrpcQueryContext } from "../../../../types/xrpcQuery";
 
-export function getGallery(ctx: {
-  // auth: xrpc.HandlerAuth | undefined
-  params: xrpc.Params
-  input: xrpc.Input
-  req: express.Request
-  res: express.Response
-}) {
+export function getGallery(ctx: XrpcQueryContext<typeof schema>): schema.FeedView {
   return {
-    encoding: 'application/json',
-    body: {
-      gallery: [ ]
-    }
+    gallery: [ ]
   };
 };
