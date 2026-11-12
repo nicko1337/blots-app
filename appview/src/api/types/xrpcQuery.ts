@@ -22,4 +22,4 @@ export type XrpcQueryContext<Q extends XrpcQuery> = {
   raw: Parameters<lib.MethodHandler>[0],
 };
 
-export type XrpcQueryHandler<Q extends XrpcQuery> = (ctx: XrpcQueryContext<Q>) => XrpcQueryResponse<Q>;
+export type XrpcQueryHandler<Q extends XrpcQuery> = (ctx: XrpcQueryContext<Q>) => Promise<XrpcQueryResponse<Q>>;

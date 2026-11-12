@@ -14,13 +14,18 @@ export default class XrpcApi {
   }
 
   addQuery<Q extends XrpcQuery>(schema: Q, handler: XrpcQueryHandler<Q>): void {
-    this.server.addMethod(schema.$nsid, (raw: XrpcQueryContext<Q>['raw']) => {
+    this.server.addMethod(schema.$nsid, async (raw: XrpcQueryContext<Q>['raw']) => {
       const params = schema.$params.parse(raw.params);
       const ctx: XrpcQueryContext<Q> = {
         params,
         raw,
       };
-      const output = handler(ctx);
+      const output = await handler(ctx);
+
+      if(schema.$output.schema) {
+        schema.$output.schema.check(output);
+      }
+
       return {
         encoding: schema.$output.encoding!,
         body: output
