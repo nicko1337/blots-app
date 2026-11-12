@@ -5,4 +5,5 @@
 export * as actor from './blots/actor.js'
 export * as viz from './blots/viz.js'
 export * as work from './blots/work.js'
+export * as gallery from './blots/gallery.js'
 export * as math from './blots/math.js'

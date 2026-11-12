@@ -1,6 +1,6 @@
 {
   "lexicon": 1,
-  "id": "app.blots.work.getGallery",
+  "id": "app.blots.gallery.listGlobalGallery",
   "defs": {
     "main": {
       "type": "query",
@@ -12,6 +12,13 @@
           "cursor": {
             "type": "string",
             "description": "The cursor to fetch the next posts from."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "The maximum number of posts to list. The actual number may be lower.",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
           }
         }
       },
@@ -19,11 +26,11 @@
         "encoding": "application/json",
         "schema": {
           "type": "ref",
-          "ref": "#feedView"
+          "ref": "#galleryView"
         }
       }
     },
-    "feedView": {
+    "galleryView": {
       "type": "object",
       "description": "A list of posts in a gallery.",
       "required": [ "gallery" ],

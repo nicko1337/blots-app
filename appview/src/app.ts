@@ -4,11 +4,11 @@ import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
 import { Tap, LexIndexer, RecordEvent } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
-import * as xrpc from "./api/xrpc/index";
+import * as xrpc from "./api/xrpc";
 import { type Database } from "./db/schema/Database";
 import { readLexiconDocsInRootDir } from "./lexDocUtils";
 import { getMigrator } from "./db/migrate";
-import * as lex from "./lexicons/index";
+import * as lex from "./lexicons";
 import XrpcApi from "./api/XrpcApi";
 
 // Init env
@@ -18,7 +18,7 @@ const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 // Init XRPC server
 const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
 const xrpcApi = new XrpcApi(createServer(lexDocs));
-xrpcApi.addQuery(lex.app.blots.work.getGallery, xrpc.app.blots.work.getGallery);
+xrpcApi.addQuery(lex.app.blots.gallery.listGlobalGallery, xrpc.app.blots.gallery.listGlobalGallery);
 
 // Init db
 const dialect = new PostgresDialect({

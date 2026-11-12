@@ -3,21 +3,21 @@
  */
 
 import { l } from "@atproto/lex";
-import * as WorkPost from "./post.defs.js";
 import * as RepoStrongRef from "./..\\..\\..\\com\\atproto\\repo\\strongRef.defs.js";
+import * as WorkPost from "./..\\work\\post.defs.js";
 import * as VizArt from "./..\\viz\\art.defs.js";
 
-const $nsid = "app.blots.work.getGallery";
+const $nsid = "app.blots.gallery.listGlobalGallery";
 
 type $nsid = typeof $nsid;
 
 export { $nsid };
 
-export const $params = /*#__PURE__*/ l.params({"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string())});
+export const $params = /*#__PURE__*/ l.params({"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string()),"limit":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.withDefault(/*#__PURE__*/ l.integer({"minimum":1,"maximum":50}), 10))});
 
 export type $Params = l.InferOutput<typeof $params>;
 
-export const $output = /*#__PURE__*/ l.payload("application/json", /*#__PURE__*/ l.ref<FeedView>((() => feedView) as any));
+export const $output = /*#__PURE__*/ l.payload("application/json", /*#__PURE__*/ l.ref<GalleryView>((() => galleryView) as any));
 
 export type $Output<B = l.BinaryData> = l.InferPayload<typeof $output, B>;
 export type $OutputBody<B = l.BinaryData> = l.InferPayloadBody<typeof $output, B>;
@@ -34,22 +34,22 @@ type $lxm = typeof $lxm;
 export { $lxm };
 
 /** A list of posts in a gallery. */
-type FeedView = { $type?: "app.blots.work.getGallery#feedView";"gallery":(PostView)[];
+type GalleryView = { $type?: "app.blots.gallery.listGlobalGallery#galleryView";"gallery":(PostView)[];
 
   /**
    * The cursor to fetch the next posts from. This is undefined if no such next page exists.
    */
   "cursor"?:string };
 
-export type { FeedView };
+export type { GalleryView };
 
 /** A list of posts in a gallery. */
-const feedView = /*#__PURE__*/ l.typedObject<FeedView>($nsid, "feedView", /*#__PURE__*/ l.object({"gallery":/*#__PURE__*/ l.array(/*#__PURE__*/ l.ref<PostView>((() => postView) as any), ),"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string())}));
+const galleryView = /*#__PURE__*/ l.typedObject<GalleryView>($nsid, "galleryView", /*#__PURE__*/ l.object({"gallery":/*#__PURE__*/ l.array(/*#__PURE__*/ l.ref<PostView>((() => postView) as any), ),"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string())}));
 
-export { feedView };
+export { galleryView };
 
 /** A post to display in a gallery. */
-type PostView = { $type?: "app.blots.work.getGallery#postView";"content":PostViewContent;"author":PostViewAuthor };
+type PostView = { $type?: "app.blots.gallery.listGlobalGallery#postView";"content":PostViewContent;"author":PostViewAuthor };
 
 export type { PostView };
 
@@ -58,7 +58,7 @@ const postView = /*#__PURE__*/ l.typedObject<PostView>($nsid, "postView", /*#__P
 
 export { postView };
 
-type PostViewContent = { $type?: "app.blots.work.getGallery#postViewContent";
+type PostViewContent = { $type?: "app.blots.gallery.listGlobalGallery#postViewContent";
 
   /**
    * A strong reference to the post record. Must be in the repo identified by the author field.
@@ -76,7 +76,7 @@ const postViewContent = /*#__PURE__*/ l.typedObject<PostViewContent>($nsid, "pos
 
 export { postViewContent };
 
-type PostViewAuthor = { $type?: "app.blots.work.getGallery#postViewAuthor";
+type PostViewAuthor = { $type?: "app.blots.gallery.listGlobalGallery#postViewAuthor";
 
   /**
    * The permanent ID of the author.
