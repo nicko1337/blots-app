@@ -1,5 +1,7 @@
-import { TestTable } from "./TestTable";
+import { PostTable } from "./records/PostTable";
+import { ProfileTable } from "./records/ProfileTable";
 
 export interface Database {
-  testTable: TestTable;
+  profileTable: ProfileTable;
+  postTable: PostTable;
 };

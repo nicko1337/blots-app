@@ -6,7 +6,7 @@
   "type": "module",
   "main": "src/app.ts",
   "scripts": {
-    "dev": "tsx watch src/app.ts",
+    "dev": "cross-env DEPLOYMENT=dev tsx watch src/app.ts",
     "start": "tsx src/app.ts",
     "typecheck": "tsc",
     "lex:install": "npx lex install",
@@ -26,10 +26,12 @@
     "tsx": "^4.23.15"
   },
   "devDependencies": {
+    "@atproto/lex-schema": "^0.2.11",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "cpx2": "^9.0.3",
+    "cross-env": "^10.1.0",
     "typescript": "^7.0.2"
   }
 }

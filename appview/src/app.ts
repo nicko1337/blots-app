@@ -2,6 +2,8 @@ import { join } from "node:path";
 import express from "express";
 import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
+import { cidForLex, RecordSchema } from "@atproto/lex";
+import { Infer } from "@atproto/lex-schema";
 import { Tap, LexIndexer, RecordEvent } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
 import * as xrpc from "./api/xrpc";
@@ -10,8 +12,10 @@ import { readLexiconDocsInRootDir } from "./lexDocUtils";
 import { getMigrator } from "./db/migrate";
 import * as lex from "./lexicons";
 import XrpcApi from "./api/XrpcApi";
+import { DirectIngester } from "./ingester/DirectIngester";
 
 // Init env
+const DEPLOYMENT = process.env.DEPLOYMENT;
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
 const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 
@@ -48,14 +52,14 @@ const migrator = getMigrator(db);
 // Try to connect to db
 try {
   const latest = await db
-    .selectFrom("testTable")
+    .selectFrom("profileTable")
     .selectAll()
     .orderBy("indexedAt", "desc")
     .limit(1)
     .executeTakeFirst();
   
   if(latest) {
-    console.log(`Last indexed: ${latest.indexedAt}`);
+    console.log(`Last profile indexed: ${latest.indexedAt}`);
   } else {
     console.log("Starting fresh!");
   }
@@ -63,61 +67,141 @@ try {
   throw err;
 }
 
+// Create ingester
+const ingester = new DirectIngester(db);
+
 // Init Tap
 const tap = new Tap(TAP_URL); // No options
 const indexer = new LexIndexer();
 const channel = tap.channel(indexer);
 // indexer.identity(async evt => void console.log("Identity:", evt));
-indexer.put(lex.app.blots.actor.profile, onRecordPut);
-indexer.delete(lex.app.blots.actor.profile, onRecordDeleted);
+
+registerLexRecordPutIngester(indexer, lex.app.blots.actor.profile, ingester.putProfile.bind(ingester));
+registerLexRecordDeleteIngester(indexer, lex.app.blots.actor.profile, ingester.deleteProfile.bind(ingester));
+
+registerLexRecordPutIngester(indexer, lex.app.blots.work.post, ingester.putPost.bind(ingester));
+registerLexRecordDeleteIngester(indexer, lex.app.blots.work.post, ingester.deletePost.bind(ingester));
+
 // indexer.other(async evt => (evt.action === "delete") ? onRecordDeleted(evt) : onRecordPut(evt));
 indexer.error(err => void console.error(err));
 channel.start().catch(console.error); // Resolves on termination
 
 // Init Express server
 const expressApp = express();
-expressApp.use(xrpcApi.server.router);
-expressApp.get("/list", async (req, resp) => {
-  const items = await db
-    .selectFrom("testTable")
-    .selectAll()
-    .orderBy("indexedAt", "desc")
-    .limit(50)
-    .execute();
 
-  resp.json({
-    items: items.map(({ uri, cid, indexedAt }) => ({
-      uri,
-      cid,
-      indexedAt,
-    }))
+if(DEPLOYMENT === "dev") {
+  expressApp.get("/", (req, resp) => {
+    resp.setHeader("Content-Security-Policy", "connect-src 'self'");
+    resp.end();
   });
-});
+
+  const devRecordRouter = express.Router();
+  devRecordRouter.use(express.json());
+
+  registerExpressRecordIngesters(
+    devRecordRouter,
+    lex.app.blots.actor.profile,
+    ingester.putProfile.bind(ingester),
+    ingester.deleteProfile.bind(ingester),
+  );
+
+  registerExpressRecordIngesters(
+    devRecordRouter,
+    lex.app.blots.work.post,
+    ingester.putPost.bind(ingester),
+    ingester.deletePost.bind(ingester),
+  );
+
+  devRecordRouter.use((
+    err: Error,
+    req: express.Request,
+    resp: express.Response,
+    next: express.NextFunction
+  ) => {
+    resp.send(String(err)).end();
+  });
+
+  expressApp.use("/dev/record", devRecordRouter);
+}
+
+// expressApp.use(xrpcApi.server.router);
 expressApp.listen(PORT);
 
 // Ready!
 console.log(`Listening on port ${PORT}`);
 
 // Funcs (temp.)
-async function onRecordPut(evt: RecordEvent): Promise<void> {
-  const uri = getAtRecordUriFromRecordEvent(evt);
-  const values = {
-    uri,
-    cid: evt.cid!,
-    indexedAt: new Date(),
-  };
-
-  await db.insertInto("testTable")
-    .values(values)
-    .onConflict(oc => oc.column("uri").doUpdateSet(values))
-    .execute();
+function registerLexRecordPutIngester<Record extends RecordSchema>(
+  indexer: LexIndexer,
+  schema: { main: Record },
+  func: (did: string, rkey: string, uri: string, cid: string, record: Infer<Record>) => Promise<any>,
+): void {
+  indexer.put(schema, evt => func(
+    evt.did,
+    evt.rkey,
+    getAtRecordUriFromRecordEvent(evt),
+    evt.cid,
+    evt.record,
+  ));
 }
 
-async function onRecordDeleted(evt: RecordEvent): Promise<void> {
-  const uri = getAtRecordUriFromRecordEvent(evt);
-  await db.deleteFrom("testTable")
-    .where("uri", "=", uri)
-    .execute();
+function registerLexRecordDeleteIngester<Record extends RecordSchema>(
+  indexer: LexIndexer,
+  schema: { main: Record },
+  func: (uri: string) => Promise<any>,
+): void {
+  indexer.delete(schema, evt => func(
+    getAtRecordUriFromRecordEvent(evt),
+  ));
+}
+
+function registerExpressRecordIngesters<Record extends RecordSchema>(
+  express: express.Router,
+  schema: { main: Record },
+  putFunc: ((did: string, rkey: string, uri: string, cid: string, record: Infer<Record>) => Promise<any>) | undefined,
+  deleteFunc: ((uri: string) => Promise<any>) | undefined
+): void {
+  if(putFunc) {
+    express.put(`/:did/${schema.main.$type}/:rkey`, async (req, resp) => {
+      if(typeof req.body !== "object" || !req.body) {
+        throw new Error("Bad request body!");
+      }
+
+      const { did, rkey } = req.params;
+      const record = req.body;
+
+      if(typeof did !== "string" || !did.startsWith("did:")) {
+        throw new Error("Bad DID!");
+      }
+
+      schema.main.assert(record);
+      schema.main.keySchema.assert(rkey);
+
+      const cid = (await cidForLex(record)).toString();
+
+      await putFunc(did, rkey, getAtRecordUri(did, schema.main.$type, rkey), cid, record);
+      resp.send("ok").end();
+    });
+  }
+
+  if(deleteFunc) {
+    express.delete(`/:did/${schema.main.$type}/:rkey`, async (req, resp) => {
+      if(typeof req.body !== "object" || !req.body) {
+        throw new Error("Bad request body!");
+      }
+
+      const { did, rkey } = req.params;
+
+      if(typeof did !== "string" || !did.startsWith("did:")) {
+        throw new Error("Bad DID!");
+      }
+
+      schema.main.keySchema.assert(rkey);
+
+      await deleteFunc(getAtRecordUri(did, schema.main.$type, rkey));
+      resp.send("ok").end();
+    });
+  }
 }
 
 function getAtRecordUri(did: string, coll: string, rkey: string): string {
