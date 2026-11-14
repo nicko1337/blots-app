@@ -53,14 +53,14 @@ const migrator = getMigrator(db);
 try {
   const latest = await db
     .selectFrom("timeTable")
-    .where("collection", "=", lex.app.blots.actor.profile.$type)
+    .where("collection", "=", lex.app.blots.work.post.$type)
     .orderBy("seenAt", "desc")
     .select("seenAt")
     .limit(1)
     .executeTakeFirst();
-  
+
   if(latest) {
-    console.log(`Last profile indexed: ${latest.seenAt}`);
+    console.log(`Last post seen at: ${latest.seenAt}`);
   } else {
     console.log("Starting fresh!");
   }
