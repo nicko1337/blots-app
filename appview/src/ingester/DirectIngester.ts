@@ -45,7 +45,7 @@ export class DirectIngester implements Ingester {
       uri,
       cid,
       record,
-      actorDid: "did:web:example.com",
+      actorDid: did,
       indexedAt: new Date(),
     };
 

@@ -26,6 +26,10 @@ export async function up(db: Kysely<Database>): Promise<void> {
 
 export async function down(db: Kysely<any>): Promise<void> {
   await db.schema
-    .dropTable("testTable")
+    .dropTable("profileTable")
+    .execute();
+
+  await db.schema
+    .dropTable("postTable")
     .execute();
 };
