@@ -4,7 +4,7 @@ import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
 import { cidForLex, RecordSchema } from "@atproto/lex";
 import { Infer } from "@atproto/lex-schema";
-import { Tap, LexIndexer, RecordEvent } from "@atproto/tap";
+import { Tap, LexIndexer } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
 import * as xrpc from "./api/xrpc";
 import { type Database } from "./db/schema/Database";
@@ -52,14 +52,15 @@ const migrator = getMigrator(db);
 // Try to connect to db
 try {
   const latest = await db
-    .selectFrom("profileTable")
-    .selectAll()
-    .orderBy("indexedAt", "desc")
+    .selectFrom("timeTable")
+    .where("collection", "=", lex.app.blots.actor.profile.$type)
+    .orderBy("seenAt", "desc")
+    .select("seenAt")
     .limit(1)
     .executeTakeFirst();
   
   if(latest) {
-    console.log(`Last profile indexed: ${latest.indexedAt}`);
+    console.log(`Last profile indexed: ${latest.seenAt}`);
   } else {
     console.log("Starting fresh!");
   }
@@ -113,10 +114,7 @@ if(DEPLOYMENT === "dev") {
   );
 
   devRecordRouter.use((
-    err: Error,
-    req: express.Request,
-    resp: express.Response,
-    next: express.NextFunction
+    err: Error, req: express.Request, resp: express.Response, next: express.NextFunction
   ) => {
     resp.send(String(err)).end();
   });
@@ -132,34 +130,29 @@ console.log(`Listening on port ${PORT}`);
 
 // Funcs (temp.)
 function registerLexRecordPutIngester<Record extends RecordSchema>(
-  indexer: LexIndexer,
-  schema: { main: Record },
-  func: (did: string, rkey: string, uri: string, cid: string, record: Infer<Record>) => Promise<any>,
+  indexer: LexIndexer, schema: { main: Record },
+  func: (did: string, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>,
 ): void {
   indexer.put(schema, evt => func(
     evt.did,
     evt.rkey,
-    getAtRecordUriFromRecordEvent(evt),
     evt.cid,
     evt.record,
+    new Date(),
   ));
 }
 
 function registerLexRecordDeleteIngester<Record extends RecordSchema>(
-  indexer: LexIndexer,
-  schema: { main: Record },
-  func: (uri: string) => Promise<any>,
+  indexer: LexIndexer, schema: { main: Record },
+  func: (did: string, rkey: string) => Promise<any>,
 ): void {
-  indexer.delete(schema, evt => func(
-    getAtRecordUriFromRecordEvent(evt),
-  ));
+  indexer.delete(schema, evt => func(evt.did, evt.rkey));
 }
 
 function registerExpressRecordIngesters<Record extends RecordSchema>(
-  express: express.Router,
-  schema: { main: Record },
-  putFunc: ((did: string, rkey: string, uri: string, cid: string, record: Infer<Record>) => Promise<any>) | undefined,
-  deleteFunc: ((uri: string) => Promise<any>) | undefined
+  express: express.Router, schema: { main: Record },
+  putFunc: ((did: string, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>) | undefined,
+  deleteFunc: ((did: string, rkey: string) => Promise<any>) | undefined
 ): void {
   if(putFunc) {
     express.put(`/:did/${schema.main.$type}/:rkey`, async (req, resp) => {
@@ -179,7 +172,7 @@ function registerExpressRecordIngesters<Record extends RecordSchema>(
 
       const cid = (await cidForLex(record)).toString();
 
-      await putFunc(did, rkey, getAtRecordUri(did, schema.main.$type, rkey), cid, record);
+      await putFunc(did, rkey, cid, record, new Date());
       resp.send("ok").end();
     });
   }
@@ -198,16 +191,8 @@ function registerExpressRecordIngesters<Record extends RecordSchema>(
 
       schema.main.keySchema.assert(rkey);
 
-      await deleteFunc(getAtRecordUri(did, schema.main.$type, rkey));
+      await deleteFunc(did, rkey);
       resp.send("ok").end();
     });
   }
-}
-
-function getAtRecordUri(did: string, coll: string, rkey: string): string {
-  return `at://${did}/${coll}/${rkey}`;
-}
-
-function getAtRecordUriFromRecordEvent(evt: RecordEvent): string {
-  return getAtRecordUri(evt.did, evt.collection, evt.rkey);
 }

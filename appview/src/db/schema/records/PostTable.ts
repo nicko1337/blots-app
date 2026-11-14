@@ -1,12 +1,14 @@
 import { post } from "../../../lexicons/app/blots/work";
 
+// Primary key: did, rkey
 export interface PostTable {
-  uri: string;
+  did: string;
+  rkey: string;
   cid: string;
   record: post.Main;
-  authorDid: string;
-  replyUri: string | null;
+
+  replyDid: string | null;
+  replyRkey: string | null;
   replyCid: string | null;
   createdAt: Date;
-  indexedAt: Date;
 };

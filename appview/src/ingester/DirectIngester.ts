@@ -1,4 +1,5 @@
-import { Kysely } from "kysely";
+import { Kysely, QueryCreator } from "kysely";
+import { AtUri } from "@atproto/syntax";
 import { profile } from "../lexicons/app/blots/actor";
 import { post } from "../lexicons/app/blots/work";
 import { Ingester } from "./Ingester";
@@ -13,54 +14,90 @@ export class DirectIngester implements Ingester {
     // Empty
   }
 
-  async putPost(did: string, rkey: string, uri: string, cid: string, record: post.Main): Promise<any> {
+  async putPost(did: string, rkey: string, cid: string, record: post.Main, indexedAt: Date): Promise<any> {
+    // TODO validate URIs so a user can't provide an invalid collection or rkey
+    const replyUri = record.reply ? new AtUri(record.reply.uri) : undefined;
     const values = {
-      uri,
+      did,
+      rkey,
       cid,
       record,
-      authorDid: did,
-      replyUri: record.reply?.uri,
+      replyDid: replyUri?.did,
+      replyRkey: replyUri?.rkey,
       replyCid: record.reply?.cid,
       createdAt: new Date(record.createdAt),
-      indexedAt: new Date(),
     };
 
-    return this.db
+    return this.buildTimeTableIndexedQuery(this.db, did, record.$type, rkey, cid, indexedAt)
       .insertInto("postTable")
       .values(values)
-      .onConflict(oc => oc.column("uri").doUpdateSet(values))
+      .onConflict(oc => oc.columns([ "did", "rkey" ]).doUpdateSet(values))
       .execute();
   }
 
-  async deletePost(uri: string): Promise<any> {
+  async deletePost(did: string, rkey: string): Promise<any> {
     return this.db
       .deleteFrom("postTable")
-      .where("uri", "=", uri)
+      .where("did", "=", did)
+      .where("rkey", "=", rkey)
       .execute();
   }
 
-  async putProfile(did: string, rkey: string, uri: string, cid: string, record: profile.Main): Promise<any> {
+  async putProfile(did: string, rkey: string, cid: string, record: profile.Main, indexedAt: Date): Promise<any> {
     // TODO what to do on new creation of profile? Delete old content?
     const values = {
-      uri,
+      did,
+      rkey,
       cid,
       record,
-      actorDid: did,
-      indexedAt: new Date(),
     };
 
-    return this.db
+    return this.buildTimeTableIndexedQuery(this.db, did, record.$type, rkey, cid, indexedAt)
       .insertInto("profileTable")
       .values(values)
-      .onConflict(oc => oc.column("uri").doUpdateSet(values))
+      .onConflict(oc => oc.columns([ "did", "rkey" ]).doUpdateSet(values))
       .execute();
   }
 
-  async deleteProfile(uri: string): Promise<any> {
+  async deleteProfile(did: string, rkey: string): Promise<any> {
     // TODO hide all content by user?
     return this.db
       .deleteFrom("profileTable")
-      .where("uri", "=", uri)
+      .where("did", "=", did)
+      .where("rkey", "=", rkey)
       .execute();
+  }
+
+  private buildTimeTableIndexedQuery(
+    query: QueryCreator<Database>, did: string, collection: string, rkey: string, cid: string,
+    indexedAt: Date,
+  ) {
+    return query
+      .with("unstampPrev", eb => eb
+        .updateTable("timeTable")
+        .set({ isCurrent: false })
+        .where("did", "=", did)
+        .where("collection", "=", collection)
+        .where("rkey", "=", rkey)
+        .where("cid", "!=", cid)
+        .where("isCurrent", "=", true)
+      )
+      .with("stamp", eb => eb
+        .insertInto("timeTable")
+        .values({
+          did,
+          collection,
+          rkey,
+          cid,
+          isCurrent: true,
+          seenAt: indexedAt,
+          indexedAt,
+        })
+        .onConflict(oc => oc
+          .columns([ "did", "collection", "rkey", "cid" ])
+          .doUpdateSet({
+            isCurrent: true,
+            indexedAt,
+          })));
   }
 };

@@ -1,9 +1,9 @@
 import { profile } from "../../../lexicons/app/blots/actor";
 
+// Primary key: did, rkey
 export interface ProfileTable {
-  uri: string;
+  did: string;
+  rkey: string;
   cid: string;
   record: profile.Main;
-  actorDid: string;
-  indexedAt: Date;
 };
