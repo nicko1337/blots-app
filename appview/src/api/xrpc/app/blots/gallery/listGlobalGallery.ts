@@ -18,14 +18,6 @@ export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): P
     .limit(ctx.params.limit)
     .execute();
 
-  console.log(await ctx.db
-    .selectFrom("timeTable")
-    .where("collection", "=", postType)
-    .orderBy("seenAt", "desc")
-    .select([ "did", "collection", "rkey", "cid", "seenAt" ])
-    .execute()
-  );
-
   return {
     gallery: posts.map(p => ({
       author: {
