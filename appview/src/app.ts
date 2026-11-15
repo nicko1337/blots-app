@@ -17,6 +17,7 @@ import { Did } from "./api/types/did";
 
 // Init env
 const DEPLOYMENT = process.env.DEPLOYMENT;
+const DEV_CLIENT_ORIGIN = process.env.DEV_CLIENT_ORIGIN ?? "http://127.0.0.1";
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
 const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 
@@ -121,6 +122,10 @@ if(DEPLOYMENT === "dev") {
   });
 
   expressApp.use("/dev/record", devRecordRouter);
+  expressApp.use((req, resp, next) => {
+    resp.setHeader("Access-Control-Allow-Origin", DEV_CLIENT_ORIGIN);
+    next();
+  });
 }
 
 expressApp.use(xrpcApi.server.router);
