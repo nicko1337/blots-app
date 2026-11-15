@@ -1,10 +1,13 @@
 import { Server } from "@atproto/xrpc-server";
 import { XrpcQuery, XrpcQueryContext, XrpcQueryHandler } from "./types/xrpcQuery";
 import { LexiconDoc } from "@atproto/lexicon";
+import { Kysely } from "kysely";
+import { Database } from "../db/schema/Database";
 
 export default class XrpcApi {
   constructor(
-    public readonly server: Server
+    readonly server: Server,
+    readonly db: Kysely<Database>, // TODO replace this with a higher-level interface
   ) {
     // Empty
   }
@@ -19,11 +22,17 @@ export default class XrpcApi {
       const ctx: XrpcQueryContext<Q> = {
         params,
         raw,
+        db: this.db,
       };
       const output = await handler(ctx);
 
-      if(schema.$output.schema) {
-        schema.$output.schema.check(output);
+      // Check for errors for debugging purposes
+      // This is redundant, but xrpc-server doesn't log the errors itself
+      try {
+        this.server.lex.assertValidXrpcOutput(schema.$nsid, output);
+      } catch(err) {
+        console.error(err);
+        throw err;
       }
 
       return {

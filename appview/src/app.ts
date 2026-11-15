@@ -3,7 +3,7 @@ import express from "express";
 import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
 import { cidForLex, RecordSchema } from "@atproto/lex";
-import { Infer } from "@atproto/lex-schema";
+import { Infer, isDidString } from "@atproto/lex-schema";
 import { Tap, LexIndexer } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
 import * as xrpc from "./api/xrpc";
@@ -13,16 +13,12 @@ import { getMigrator } from "./db/migrate";
 import * as lex from "./lexicons";
 import XrpcApi from "./api/XrpcApi";
 import { DirectIngester } from "./ingester/DirectIngester";
+import { Did } from "./api/types/did";
 
 // Init env
 const DEPLOYMENT = process.env.DEPLOYMENT;
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
 const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
-
-// Init XRPC server
-const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
-const xrpcApi = new XrpcApi(createServer(lexDocs));
-xrpcApi.addQuery(lex.app.blots.gallery.listGlobalGallery, xrpc.app.blots.gallery.listGlobalGallery);
 
 // Init db
 const dialect = new PostgresDialect({
@@ -87,6 +83,11 @@ registerLexRecordDeleteIngester(indexer, lex.app.blots.work.post, ingester.delet
 indexer.error(err => void console.error(err));
 channel.start().catch(console.error); // Resolves on termination
 
+// Init XRPC server
+const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
+const xrpcApi = new XrpcApi(createServer(lexDocs), db);
+xrpcApi.addQuery(lex.app.blots.gallery.listGlobalGallery, xrpc.app.blots.gallery.listGlobalGallery);
+
 // Init Express server
 const expressApp = express();
 
@@ -122,7 +123,7 @@ if(DEPLOYMENT === "dev") {
   expressApp.use("/dev/record", devRecordRouter);
 }
 
-// expressApp.use(xrpcApi.server.router);
+expressApp.use(xrpcApi.server.router);
 expressApp.listen(PORT);
 
 // Ready!
@@ -131,7 +132,7 @@ console.log(`Listening on port ${PORT}`);
 // Funcs (temp.)
 function registerLexRecordPutIngester<Record extends RecordSchema>(
   indexer: LexIndexer, schema: { main: Record },
-  func: (did: string, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>,
+  func: (did: Did, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>,
 ): void {
   indexer.put(schema, evt => func(
     evt.did,
@@ -144,15 +145,15 @@ function registerLexRecordPutIngester<Record extends RecordSchema>(
 
 function registerLexRecordDeleteIngester<Record extends RecordSchema>(
   indexer: LexIndexer, schema: { main: Record },
-  func: (did: string, rkey: string) => Promise<any>,
+  func: (did: Did, rkey: string) => Promise<any>,
 ): void {
   indexer.delete(schema, evt => func(evt.did, evt.rkey));
 }
 
 function registerExpressRecordIngesters<Record extends RecordSchema>(
   express: express.Router, schema: { main: Record },
-  putFunc: ((did: string, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>) | undefined,
-  deleteFunc: ((did: string, rkey: string) => Promise<any>) | undefined
+  putFunc: ((did: Did, rkey: string, cid: string, record: Infer<Record>, indexedAt: Date) => Promise<any>) | undefined,
+  deleteFunc: ((did: Did, rkey: string) => Promise<any>) | undefined
 ): void {
   if(putFunc) {
     express.put(`/:did/${schema.main.$type}/:rkey`, async (req, resp) => {
@@ -163,7 +164,7 @@ function registerExpressRecordIngesters<Record extends RecordSchema>(
       const { did, rkey } = req.params;
       const record = req.body;
 
-      if(typeof did !== "string" || !did.startsWith("did:")) {
+      if(!isDidString(did)) {
         throw new Error("Bad DID!");
       }
 
@@ -185,7 +186,7 @@ function registerExpressRecordIngesters<Record extends RecordSchema>(
 
       const { did, rkey } = req.params;
 
-      if(typeof did !== "string" || !did.startsWith("did:")) {
+      if(!isDidString(did)) {
         throw new Error("Bad DID!");
       }
 

@@ -1,6 +1,8 @@
+import { Did } from "../../../api/types/did";
+
 // Primary key: did, collection, rkey, cid
 export interface TimeTable {
-  did: string;
+  did: Did;
   collection: string;
   rkey: string;
   cid: string;

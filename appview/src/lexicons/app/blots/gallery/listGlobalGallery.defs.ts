@@ -4,7 +4,6 @@
 
 import { l } from "@atproto/lex";
 import * as RepoStrongRef from "./..\\..\\..\\com\\atproto\\repo\\strongRef.defs.js";
-import * as WorkPost from "./..\\work\\post.defs.js";
 import * as VizArt from "./..\\viz\\art.defs.js";
 
 const $nsid = "app.blots.gallery.listGlobalGallery";
@@ -68,11 +67,11 @@ type PostViewContent = { $type?: "app.blots.gallery.listGlobalGallery#postViewCo
   /**
    * The contents of the post.
    */
-  "record":WorkPost.Main };
+  "record":l.LexMap };
 
 export type { PostViewContent };
 
-const postViewContent = /*#__PURE__*/ l.typedObject<PostViewContent>($nsid, "postViewContent", /*#__PURE__*/ l.object({"at":/*#__PURE__*/ l.ref<RepoStrongRef.Main>((() => RepoStrongRef.main) as any),"record":/*#__PURE__*/ l.ref<WorkPost.Main>((() => WorkPost.main) as any)}));
+const postViewContent = /*#__PURE__*/ l.typedObject<PostViewContent>($nsid, "postViewContent", /*#__PURE__*/ l.object({"at":/*#__PURE__*/ l.ref<RepoStrongRef.Main>((() => RepoStrongRef.main) as any),"record":/*#__PURE__*/ l.lexMap()}));
 
 export { postViewContent };
 

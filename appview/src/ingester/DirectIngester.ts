@@ -4,6 +4,7 @@ import { profile } from "../lexicons/app/blots/actor";
 import { post } from "../lexicons/app/blots/work";
 import { Ingester } from "./Ingester";
 import { Database } from "../db/schema/Database";
+import { Did } from "../api/types/did";
 
 // TODO resolve update conflicts based on commit time?
 // TODO check CID before delete?
@@ -14,7 +15,7 @@ export class DirectIngester implements Ingester {
     // Empty
   }
 
-  async putPost(did: string, rkey: string, cid: string, record: post.Main, indexedAt: Date): Promise<any> {
+  async putPost(did: Did, rkey: string, cid: string, record: post.Main, indexedAt: Date): Promise<any> {
     // TODO validate URIs so a user can't provide an invalid collection or rkey
     const replyUri = record.reply ? new AtUri(record.reply.uri) : undefined;
     const values = {
@@ -35,7 +36,7 @@ export class DirectIngester implements Ingester {
       .execute();
   }
 
-  async deletePost(did: string, rkey: string): Promise<any> {
+  async deletePost(did: Did, rkey: string): Promise<any> {
     return this.db
       .deleteFrom("postTable")
       .where("did", "=", did)
@@ -43,7 +44,7 @@ export class DirectIngester implements Ingester {
       .execute();
   }
 
-  async putProfile(did: string, rkey: string, cid: string, record: profile.Main, indexedAt: Date): Promise<any> {
+  async putProfile(did: Did, rkey: string, cid: string, record: profile.Main, indexedAt: Date): Promise<any> {
     // TODO what to do on new creation of profile? Delete old content?
     const values = {
       did,
@@ -59,7 +60,7 @@ export class DirectIngester implements Ingester {
       .execute();
   }
 
-  async deleteProfile(did: string, rkey: string): Promise<any> {
+  async deleteProfile(did: Did, rkey: string): Promise<any> {
     // TODO hide all content by user?
     return this.db
       .deleteFrom("profileTable")
@@ -69,7 +70,7 @@ export class DirectIngester implements Ingester {
   }
 
   private buildTimeTableIndexedQuery(
-    query: QueryCreator<Database>, did: string, collection: string, rkey: string, cid: string,
+    query: QueryCreator<Database>, did: Did, collection: string, rkey: string, cid: string,
     indexedAt: Date,
   ) {
     return query

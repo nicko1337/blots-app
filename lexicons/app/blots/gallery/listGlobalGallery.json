@@ -74,9 +74,8 @@
           "ref": "com.atproto.repo.strongRef"
         },
         "record": {
-          "type": "ref",
-          "description": "The contents of the post.",
-          "ref": "app.blots.work.post"
+          "type": "unknown",
+          "description": "The contents of the post."
         }
       }
     },
