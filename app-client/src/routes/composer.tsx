@@ -114,7 +114,7 @@ export default function Composer() {
   return (
     <>
       <h1>Composer test</h1>
-      <PostCanvas ref={setCanvas} drawSize={500} cssSize="500px"></PostCanvas>
+      <PostCanvas ref={setCanvas} cssSize="500px"></PostCanvas>
     </>
   );
 };

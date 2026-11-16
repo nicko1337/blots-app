@@ -1,13 +1,11 @@
 import styles from "./PostCanvas.module.css";
 
 type PostCanvasProps = {
-  drawSize: number,
   cssSize: string,
   ref: any,
 };
 
 export default function PostCanvas({
-  drawSize,
   cssSize,
   ref,
 }: PostCanvasProps) {
