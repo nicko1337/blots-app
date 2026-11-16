@@ -11,33 +11,32 @@ type $nsid = typeof $nsid
 
 export { $nsid }
 
-/** A reference to another work, and a list of ways in which that work is referenced by this one. */
+/** A reference to another work, and the ways in which that work is referenced by this one. */
 type Main = {
   $type?: 'app.blots.work.ref'
 
   /**
    * A reference to the source work.
    */
-  source: RepoStrongRef.Main
-  aspects: (l.$Typed<ShapeRef> | l.Unknown$TypedObject)[]
+  work: RepoStrongRef.Main
+  shapes?: ShapeRef[]
 }
 
 export type { Main }
 
-/** A reference to another work, and a list of ways in which that work is referenced by this one. */
+/** A reference to another work, and the ways in which that work is referenced by this one. */
 const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
-    source: /*#__PURE__*/ l.ref<RepoStrongRef.Main>(
+    work: /*#__PURE__*/ l.ref<RepoStrongRef.Main>(
       (() => RepoStrongRef.main) as any,
     ),
-    aspects: /*#__PURE__*/ l.array(
-      /*#__PURE__*/ l.typedUnion(
-        [/*#__PURE__*/ l.typedRef<ShapeRef>((() => shapeRef) as any)],
-        false,
+    shapes: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.array(
+        /*#__PURE__*/ l.ref<ShapeRef>((() => shapeRef) as any),
+        { maxLength: 50 },
       ),
-      { maxLength: 60 },
     ),
   }),
 )
@@ -67,12 +66,12 @@ type ShapeRef = {
   $type?: 'app.blots.work.ref#shapeRef'
 
   /**
-   * The index of the "source" shape that is being referenced. This shape must not be the destination shape of a shapeRef in its own work.
+   * The index of the "source" shape that is being referenced. The source shape must not reference any shape.
    */
   src: number
 
   /**
-   * The index of the "destination" shape that references the source shape.
+   * The index of the "destination" shape (in this work) that references the source shape.
    */
   dest: number
 }

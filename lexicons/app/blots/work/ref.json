@@ -4,20 +4,20 @@
   "defs": {
     "main": {
       "type": "object",
-      "required": [ "source", "aspects" ],
-      "description": "A reference to another work, and a list of ways in which that work is referenced by this one.",
+      "required": [ "work" ],
+      "description": "A reference to another work, and the ways in which that work is referenced by this one.",
       "properties": {
-        "source": {
+        "work": {
           "type": "ref",
           "ref": "com.atproto.repo.strongRef",
           "description": "A reference to the source work."
         },
-        "aspects": {
+        "shapes": {
           "type": "array",
-          "maxLength": 60,
+          "maxLength": 50,
           "items": {
-            "type": "union",
-            "refs": [ "#shapeRef" ]
+            "type": "ref",
+            "ref": "#shapeRef"
           }
         }
       }
@@ -29,13 +29,13 @@
       "properties": {
         "src": {
           "type": "integer",
-          "description": "The index of the \"source\" shape that is being referenced. This shape must not be the destination shape of a shapeRef in its own work.",
+          "description": "The index of the \"source\" shape that is being referenced. The source shape must not reference any shape.",
           "minimum": 0,
           "maximum": 49
         },
         "dest": {
           "type": "integer",
-          "description": "The index of the \"destination\" shape that references the source shape.",
+          "description": "The index of the \"destination\" shape (in this work) that references the source shape.",
           "minimum": 0,
           "maximum": 49
         }
