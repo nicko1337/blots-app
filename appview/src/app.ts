@@ -185,10 +185,6 @@ function registerExpressRecordIngesters<Record extends RecordSchema>(
 
   if(deleteFunc) {
     express.delete(`/:did/${schema.main.$type}/:rkey`, async (req, resp) => {
-      if(typeof req.body !== "object" || !req.body) {
-        throw new Error("Bad request body!");
-      }
-
       const { did, rkey } = req.params;
 
       if(!isDidString(did)) {
