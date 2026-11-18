@@ -3,3 +3,4 @@
  */
 
 export * as "float" from "./math/float.js";
+export * as point from "./math/point.js";

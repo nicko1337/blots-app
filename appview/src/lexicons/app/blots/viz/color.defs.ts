@@ -10,55 +10,17 @@ type $nsid = typeof $nsid;
 
 export { $nsid };
 
-/** A color. */
-type Main = { $type?: "app.blots.viz.color";"value":l.$Typed<Srgb8> | l.Unknown$TypedObject };
-
-export type { Main };
-
-/** A color. */
-const main = /*#__PURE__*/ l.typedObject<Main>($nsid, "main", /*#__PURE__*/ l.object({"value":/*#__PURE__*/ l.typedUnion([/*#__PURE__*/ l.typedRef<Srgb8>((() => srgb8) as any)], false)}));
-
-export { main };
-
-const $type = $nsid;
-
-type $type = typeof $type;
-
-export { $type };
-
-export const $isTypeOf = /*#__PURE__*/ main.isTypeOf.bind(main);
-export const $build = /*#__PURE__*/ main.build.bind(main);
-export const $assert = /*#__PURE__*/ main.assert.bind(main);
-export const $check = /*#__PURE__*/ main.check.bind(main);
-export const $cast = /*#__PURE__*/ main.cast.bind(main);
-export const $ifMatches = /*#__PURE__*/ main.ifMatches.bind(main);
-export const $matches = /*#__PURE__*/ main.matches.bind(main);
-export const $parse = /*#__PURE__*/ main.parse.bind(main);
-export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main);
-export const $validate = /*#__PURE__*/ main.validate.bind(main);
-export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main);
-
-/** An eight-bit sRGB color with gamma encoding. */
+/** A sRGB color with 8-bit channels and gamma encoding. */
 type Srgb8 = { $type?: "app.blots.viz.color#srgb8";
 
   /**
-   * The red color value.
+   * The color code, in RRGGBB format.
    */
-  "r":number;
-
-  /**
-   * The green color value.
-   */
-  "g":number;
-
-  /**
-   * The blue color value.
-   */
-  "b":number };
+  "rgb":number };
 
 export type { Srgb8 };
 
-/** An eight-bit sRGB color with gamma encoding. */
-const srgb8 = /*#__PURE__*/ l.typedObject<Srgb8>($nsid, "srgb8", /*#__PURE__*/ l.object({"r":/*#__PURE__*/ l.integer({"minimum":0,"maximum":255}),"g":/*#__PURE__*/ l.integer({"minimum":0,"maximum":255}),"b":/*#__PURE__*/ l.integer({"minimum":0,"maximum":255})}));
+/** A sRGB color with 8-bit channels and gamma encoding. */
+const srgb8 = /*#__PURE__*/ l.typedObject<Srgb8>($nsid, "srgb8", /*#__PURE__*/ l.object({"rgb":/*#__PURE__*/ l.integer({"minimum":0,"maximum":16777215})}));
 
 export { srgb8 };

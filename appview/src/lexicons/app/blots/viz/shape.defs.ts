@@ -4,7 +4,6 @@
 
 import { l } from "@atproto/lex";
 import * as MathFloat from "./..\\math\\float.defs.js";
-import * as VizColor from "./color.defs.js";
 
 const $nsid = "app.blots.viz.shape";
 
@@ -12,38 +11,12 @@ type $nsid = typeof $nsid;
 
 export { $nsid };
 
-type Main = { $type?: "app.blots.viz.shape";"value":l.$Typed<Circle> | l.Unknown$TypedObject };
-
-export type { Main };
-
-const main = /*#__PURE__*/ l.typedObject<Main>($nsid, "main", /*#__PURE__*/ l.object({"value":/*#__PURE__*/ l.typedUnion([/*#__PURE__*/ l.typedRef<Circle>((() => circle) as any)], false)}));
-
-export { main };
-
-const $type = $nsid;
-
-type $type = typeof $type;
-
-export { $type };
-
-export const $isTypeOf = /*#__PURE__*/ main.isTypeOf.bind(main);
-export const $build = /*#__PURE__*/ main.build.bind(main);
-export const $assert = /*#__PURE__*/ main.assert.bind(main);
-export const $check = /*#__PURE__*/ main.check.bind(main);
-export const $cast = /*#__PURE__*/ main.cast.bind(main);
-export const $ifMatches = /*#__PURE__*/ main.ifMatches.bind(main);
-export const $matches = /*#__PURE__*/ main.matches.bind(main);
-export const $parse = /*#__PURE__*/ main.parse.bind(main);
-export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main);
-export const $validate = /*#__PURE__*/ main.validate.bind(main);
-export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main);
-
-/** A circle shape. */
-type Circle = { $type?: "app.blots.viz.shape#circle";"x":MathFloat.Main;"y":MathFloat.Main;"radius":MathFloat.Main;"color":VizColor.Main };
+/** A circular shape. */
+type Circle = { $type?: "app.blots.viz.shape#circle";"radius":MathFloat.Main };
 
 export type { Circle };
 
-/** A circle shape. */
-const circle = /*#__PURE__*/ l.typedObject<Circle>($nsid, "circle", /*#__PURE__*/ l.object({"x":/*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),"y":/*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),"radius":/*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any),"color":/*#__PURE__*/ l.ref<VizColor.Main>((() => VizColor.main) as any)}));
+/** A circular shape. */
+const circle = /*#__PURE__*/ l.typedObject<Circle>($nsid, "circle", /*#__PURE__*/ l.object({"radius":/*#__PURE__*/ l.ref<MathFloat.Main>((() => MathFloat.main) as any)}));
 
 export { circle };
