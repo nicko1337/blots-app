@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:18
     ports: [ 5432:5432 ]
-    env_file: [ ./db.local.env ]
+    env_file: [ ./.env.db.dev ]
     volumes:
       - db:/var/lib/postgresql
       - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
@@ -18,7 +18,7 @@ services:
       postgres:
         condition: service_healthy
     ports: [ 2480:2480 ]
-    env_file: [ ./tap.local.env ]
+    env_file: [ ./.env.tap.dev ]
 
 volumes:
   db:
