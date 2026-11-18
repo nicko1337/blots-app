@@ -1,26 +1,26 @@
 import { point } from "~/lexicons/app/blots/math";
-import { FloatConverter } from "../../field/math/float";
 import Point from "../../immutable/math/point";
 import Parser from "../Parser";
+import { FloatParser } from "./float";
 
 export default class PointParser extends Parser<Point, point.Main> {
   serialize(x: Point): point.Main {
-    const floatConv = new FloatConverter();
+    const floatParser = new FloatParser();
 
     return {
-      x: floatConv.toCanon(x.xField),
-      y: floatConv.toCanon(x.yField),
+      x: floatParser.serialize(x.xField),
+      y: floatParser.serialize(x.yField),
     };
   }
 
   deserialize(x: point.Main): Point {
     x = point.main.parse(x);
 
-    const floatConv = new FloatConverter();
+    const floatParser = new FloatParser();
 
     return new Point(
-      floatConv.fromCanon(x.x),
-      floatConv.fromCanon(x.y),
+      floatParser.deserialize(x.x),
+      floatParser.deserialize(x.y),
     );
   }
 };

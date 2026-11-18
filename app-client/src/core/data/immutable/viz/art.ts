@@ -1,5 +1,5 @@
-import Field from "../../field/Field";
-import type { CanonFill } from "../../field/viz/fill";
+import type { CanonFill } from "../../parse/viz/fill";
+import Field from "../Field";
 import type Blot from "./blot";
 import Srgb8 from "./color";
 import type { Fill } from "./fill";

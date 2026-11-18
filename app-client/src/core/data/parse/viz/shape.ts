@@ -1,8 +1,8 @@
 import type { $Typed, Unknown$TypedObject } from "@atproto/lex";
 import { shape } from "~/lexicons/app/blots/viz";
-import { FloatConverter } from "../../field/math/float";
 import { Circle, DummyShape, type Shape } from "../../immutable/viz/shape";
 import Parser from "../Parser";
+import { FloatParser } from "../math/float";
 
 export type CanonShape = $Typed<shape.Circle> | Unknown$TypedObject;
 
@@ -35,20 +35,20 @@ export default class ShapeParser extends Parser<Shape, CanonShape> {
 
 export class CircleParser extends Parser<Circle, shape.Circle> {
   serialize(x: Circle): shape.Circle {
-    const floatConv = new FloatConverter();
+    const floatParser = new FloatParser();
 
     return {
-      radius: floatConv.toCanon(x.radiusField),
+      radius: floatParser.serialize(x.radiusField),
     };
   }
 
   deserialize(x: shape.Circle): Circle {
     x = shape.circle.parse(x);
 
-    const floatConv = new FloatConverter();
+    const floatParser = new FloatParser();
 
     return new Circle(
-      floatConv.fromCanon(x.radius),
+      floatParser.deserialize(x.radius),
     );
   }
 };

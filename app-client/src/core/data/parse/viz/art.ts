@@ -1,17 +1,17 @@
 import { art } from "~/lexicons/app/blots/viz";
-import FillConverter from "../../field/viz/fill";
 import Canvas from "../../immutable/viz/art";
 import Parser from "../Parser";
 import BlotParser from "./blot";
+import FillParser from "./fill";
 
 export default class ArtParser extends Parser<Canvas, art.Main> {
   serialize(x: Canvas): art.Main {
     const blotParser = new BlotParser();
-    const fillConv = new FillConverter();
+    const fillParser = new FillParser();
 
     return {
       blots: x.blots.map(b => blotParser.serialize(b)),
-      bgFill: fillConv.toCanon(x.bgFillField),
+      bgFill: fillParser.serialize(x.bgFillField),
     };
   }
 
@@ -19,10 +19,10 @@ export default class ArtParser extends Parser<Canvas, art.Main> {
     x = art.main.parse(x);
 
     const blotParser = new BlotParser();
-    const fillConv = new FillConverter();
+    const fillParser = new FillParser();
 
     return new Canvas(
-      fillConv.fromCanon(x.bgFill),
+      fillParser.deserialize(x.bgFill),
       x.blots.map(b => blotParser.deserialize(b)),
     );
   }
