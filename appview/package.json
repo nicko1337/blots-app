@@ -9,9 +9,9 @@
     "dev": "cross-env DEPLOYMENT=dev tsx watch src/app.ts",
     "start": "tsx src/app.ts",
     "typecheck": "tsc",
-    "lex:install": "npx lex install",
-    "lex:update": "npx lex install --update",
-    "lex:build": "cpx ../lexicons/** ./lexicons && npx lex build --clear --index-file",
+    "lex:install": "lex install",
+    "lex:update": "lex install --update",
+    "lex:build": "cpx ../lexicons/** ./lexicons && lex build --clear --index-file",
     "deps:run-local": "docker compose --file ./docker-compose.local.yaml --project-name appview up -d",
     "deps:rm-local": "docker compose --project-name appview down"
   },
