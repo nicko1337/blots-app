@@ -7,9 +7,9 @@
     "dev": "react-router dev",
     "start": "cross-env HOST=127.0.0.1 PORT=80 react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "lex:install": "lex install",
-    "lex:update": "lex install --update",
-    "lex:build": "cpx ../lexicons/** ./lexicons && lex build --clear"
+    "lex:install": "lex install && cpx ../lexicons/** ./lexicons",
+    "lex:update": "lex install --update && cpx ../lexicons/** ./lexicons",
+    "lex:build": "lex build --clear"
   },
   "dependencies": {
     "@atproto/lex": "^0.3.11",
