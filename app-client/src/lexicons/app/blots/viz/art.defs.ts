@@ -3,8 +3,9 @@
  */
 
 import { l } from '@atproto/lex'
-import * as VizShape from './shape.defs.js'
 import * as VizColor from './color.defs.js'
+import * as VizBlot from './blot.defs.js'
+import * as MathPoint from './..\\math\\point.defs.js'
 
 const $nsid = 'app.blots.viz.art'
 
@@ -17,14 +18,14 @@ type Main = {
   $type?: 'app.blots.viz.art'
 
   /**
-   * The shapes in this art, in order of lowest depth to highest.
+   * The blots in this art, in order of lowest depth to highest.
    */
-  shapes: VizShape.Main[]
+  blots: PlacedBlot[]
 
   /**
-   * The background color.
+   * The background fill.
    */
-  bgColor: VizColor.Main
+  bgFill: l.$Typed<VizColor.Srgb8> | l.Unknown$TypedObject
 }
 
 export type { Main }
@@ -34,11 +35,14 @@ const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
-    shapes: /*#__PURE__*/ l.array(
-      /*#__PURE__*/ l.ref<VizShape.Main>((() => VizShape.main) as any),
+    blots: /*#__PURE__*/ l.array(
+      /*#__PURE__*/ l.ref<PlacedBlot>((() => placedBlot) as any),
       { maxLength: 50 },
     ),
-    bgColor: /*#__PURE__*/ l.ref<VizColor.Main>((() => VizColor.main) as any),
+    bgFill: /*#__PURE__*/ l.typedUnion(
+      [/*#__PURE__*/ l.typedRef<VizColor.Srgb8>((() => VizColor.srgb8) as any)],
+      false,
+    ),
   }),
 )
 
@@ -61,3 +65,32 @@ export const $parse = /*#__PURE__*/ main.parse.bind(main)
 export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main)
 export const $validate = /*#__PURE__*/ main.validate.bind(main)
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main)
+
+/** A blot with its relevant context within the artwork. */
+type PlacedBlot = {
+  $type?: 'app.blots.viz.art#placedBlot'
+
+  /**
+   * The blot, which contains presentation information without greater context of the artwork.
+   */
+  blot: VizBlot.Main
+
+  /**
+   * The position of the blot within its canvas.
+   */
+  origin: MathPoint.Main
+}
+
+export type { PlacedBlot }
+
+/** A blot with its relevant context within the artwork. */
+const placedBlot = /*#__PURE__*/ l.typedObject<PlacedBlot>(
+  $nsid,
+  'placedBlot',
+  /*#__PURE__*/ l.object({
+    blot: /*#__PURE__*/ l.ref<VizBlot.Main>((() => VizBlot.main) as any),
+    origin: /*#__PURE__*/ l.ref<MathPoint.Main>((() => MathPoint.main) as any),
+  }),
+)
+
+export { placedBlot }

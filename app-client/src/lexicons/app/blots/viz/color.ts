@@ -3,4 +3,3 @@
  */
 
 export * from './color.defs.js'
-export { main as default } from './color.defs.js'

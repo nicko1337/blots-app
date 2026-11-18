@@ -4,7 +4,7 @@ import { reduce } from "~/core/canvas/composer/reducer/io/reducer";
 import { addKeyEventListenerRecord, addPointerEventListenerRecord, createKeyEventListenerRecord, createPointerEventListenerRecord, removeKeyEventListenerRecord, removePointerEventListenerRecord } from "~/core/canvas/composer/reducer/io/utils";
 import { render } from "~/core/canvas/composer/render";
 import { getDrawingContext } from "~/core/canvas/composer/utils";
-import State from "~/core/data/immutable/composer/State";
+import State from "~/core/data/immutable/composer/state";
 
 type RenderStatus<Unit> = {
   requestId: number, // Is zero when no frame is upcoming

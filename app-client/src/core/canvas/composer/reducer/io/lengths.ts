@@ -1,4 +1,4 @@
-import Length from "~/core/data/immutable/composer/Length";
+import Length from "~/core/data/immutable/composer/length";
 
 export type Unit = "normalized" | "px";
 

@@ -4,9 +4,9 @@ import ReactionsButton from "./buttons/ReactionsButton";
 import ThirdButton from "./buttons/ThirdButton";
 import styles from "./Post.module.css";
 import PostArtwork from "./PostArtwork";
-import type Canvas from "~/core/data/immutable/art/Canvas";
+import type Canvas from "~/core/data/immutable/viz/art";
 import type { post } from "~/lexicons/app/blots/work";
-import ArtParser from "~/core/data/parse/viz/ArtParser";
+import ArtParser from "~/core/data/parse/viz/art";
 
 type PostProps = {
   view?: PostView;

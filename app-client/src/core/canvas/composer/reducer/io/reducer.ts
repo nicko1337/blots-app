@@ -1,18 +1,19 @@
-import State from "~/core/data/immutable/composer/State";
-import * as actions from "./actions";
-import Circle from "~/core/data/immutable/art/Circle";
-import Color from "~/core/data/immutable/art/Color";
-import { reduce as superReduce } from "../canvas/reducer";
-import { getNextShapeIndexAbove, getNextShapeIndexBelow, getNormalPointFromPointerEvent } from "./utils";
-import { ACTIVATION_RADIUS, MIN_RADIUS_NORM, MIN_RADIUS_PX, SELECTION_FUZZ, type Unit } from "./lengths";
-import Pipeline from "~/core/data/immutable/composer/Pipeline";
-import ZoomTransform from "~/core/data/immutable/art/ZoomTransform";
-import Metrics from "~/core/data/immutable/composer/Metrics";
-import type Transform from "~/core/data/immutable/art/Transform";
-import Point from "~/core/data/immutable/art/Point";
+import Metrics from "~/core/data/immutable/composer/metrics";
+import Pipeline from "~/core/data/immutable/composer/pipeline";
+import State from "~/core/data/immutable/composer/state";
+import Point from "~/core/data/immutable/math/point";
+import type Transform from "~/core/data/immutable/math/transform";
+import { ZoomTransform } from "~/core/data/immutable/math/transform";
+import { PlacedBlot } from "~/core/data/immutable/viz/art";
+import Blot from "~/core/data/immutable/viz/blot";
+import Srgb8 from "~/core/data/immutable/viz/color";
+import { Circle } from "~/core/data/immutable/viz/shape";
+import ArtParser from "~/core/data/parse/viz/art";
 import { getDistanceFromPoints } from "../../utils";
-import Shape from "~/core/data/immutable/art/Shape";
-import ArtParser from "~/core/data/parse/viz/ArtParser";
+import { reduce as superReduce } from "../canvas/reducer";
+import * as actions from "./actions";
+import { ACTIVATION_RADIUS, MIN_RADIUS_NORM, MIN_RADIUS_PX, SELECTION_FUZZ, type Unit } from "./lengths";
+import { getNextBlotIndexAbove, getNextBlotIndexBelow, getNormalPointFromPointerEvent } from "./utils";
 
 export function reduce(state: State<Unit>, action: actions.Action) {
   switch(action.type) {
@@ -21,7 +22,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         case "Delete":
           return superReduce(state, { type: "remove-current-shape" });
         case "Escape":
-          if(state.sel.primaryShape?.seniority === "fresh") {
+          if(state.sel.primaryBlot?.seniority === "fresh") {
             state = superReduce(state, { type: "remove-current-shape" });
           }
 
@@ -29,14 +30,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         case "ArrowDown":
           if(state.sel.touchEndPoint) {
             let currShapeIdx =
-              state.sel.primaryShape ?
-                state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
+              state.sel.primaryBlot ?
+                state.art.blots.indexOf(state.sel.primaryBlot.blot) :
                 -1; // To loop back around
-            let nextShapeIdx = getNextShapeIndexBelow(
-              state.canvas.shapes,
+            let nextShapeIdx = getNextBlotIndexBelow(
+              state.art.blots,
               state.sel.touchEndPoint,
               state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
-              currShapeIdx === -1 ? state.canvas.shapes.length : currShapeIdx
+              currShapeIdx === -1 ? state.art.blots.length : currShapeIdx
             );
 
             if(nextShapeIdx === -1) {
@@ -44,7 +45,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             } else {
               return superReduce(state, {
                 type: "select-shape",
-                shape: state.canvas.shapes[nextShapeIdx],
+                blot: state.art.blots[nextShapeIdx],
                 offset: Point.from(0, 0),
                 mode: "idle",
               });
@@ -55,22 +56,22 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         case "ArrowUp":
           if(state.sel.touchEndPoint) {
             let currShapeIdx =
-              state.sel.primaryShape ?
-                state.canvas.shapes.indexOf(state.sel.primaryShape.shape) :
+              state.sel.primaryBlot ?
+                state.art.blots.indexOf(state.sel.primaryBlot.blot) :
                 -1; // To loop back around
-            let nextShapeIdx = getNextShapeIndexAbove(
-              state.canvas.shapes,
+            let nextShapeIdx = getNextBlotIndexAbove(
+              state.art.blots,
               state.sel.touchEndPoint,
               state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ),
               currShapeIdx // Can be -1
             );
 
-            if(nextShapeIdx === state.canvas.shapes.length) {
+            if(nextShapeIdx === state.art.blots.length) {
               return superReduce(state, { type: "deselect-current-shape" });
             } else {
               return superReduce(state, {
                 type: "select-shape",
-                shape: state.canvas.shapes[nextShapeIdx],
+                blot: state.art.blots[nextShapeIdx],
                 offset: Point.from(0, 0),
                 mode: "idle",
               });
@@ -84,9 +85,9 @@ export function reduce(state: State<Unit>, action: actions.Action) {
 
           console.log(
             "%o -> %o -> %o",
-            state.canvas,
-            artParser.serialize(state.canvas),
-            artParser.deserialize(artParser.serialize(state.canvas)),
+            state.art,
+            artParser.serialize(state.art),
+            artParser.deserialize(artParser.serialize(state.art)),
           );
 
           return state;
@@ -107,56 +108,60 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
       state = state.withSel(state.sel.withTouchStartPoint(pt));
 
-      if(state.sel.primaryShape) {
-        let { shape } = state.sel.primaryShape;
+      if(state.sel.primaryBlot) {
+        let { blot } = state.sel.primaryBlot;
 
-        if(shape.value instanceof Circle) {
-          let circle = shape.value;
-          let dist = getDistanceFromPoints(pt, circle.point);
+        if(blot.blot.shape instanceof Circle) {
+          let circle = blot.blot.shape;
+          let dist = getDistanceFromPoints(pt, blot.origin);
           let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ);
 
           if(dist <= circle.radius + fuzz) {
             return superReduce(state, {
               type: "select-shape",
-              shape,
-              offset: Point.from(pt.x - circle.point.x, pt.y - circle.point.y),
+              blot,
+              offset: Point.from(pt.x - blot.origin.x, pt.y - blot.origin.y),
               mode: (dist >= circle.radius - fuzz) ? "size" : "translate",
             });
           }
         } else {
-          console.warn("Unrecognized shape: %o", shape);
+          console.warn("Unrecognized shape: %o", blot.blot.shape);
         }
       }
 
-      const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
-      let shape = new Shape(Circle.from(
+      const TEMP_COLORS = [ 0xff0080, 0xffff80, 0x00ff80, 0x8000ff ];
+      let blot = new PlacedBlot(
+        Blot.from(
+          Circle.from(
+            state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
+          ),
+          new Srgb8(TEMP_COLORS[state.art.blots.length % TEMP_COLORS.length]),
+        ),
         pt.clone(),
-        state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
-        new Color(TEMP_COLORS[state.canvas.shapes.length % TEMP_COLORS.length]),
-      ));
+      );
 
       return superReduce(state, {
         type: "select-shape",
-        shape,
+        blot,
         offset: Point.from(0, 0),
         mode: "size",
       });
 
     case "pointer-move":
-      if(state.sel.primaryShape) {
+      if(state.sel.primaryBlot) {
         let pt = getNormalPointFromPointerEvent(state.pipeline!.vizTransform, action.event);
 
-        if(state.sel.primaryShape.seniority === "pending") {
-          const { shape } = state.sel.primaryShape;
+        if(state.sel.primaryBlot.seniority === "pending") {
+          const { blot } = state.sel.primaryBlot;
 
-          if(shape.value instanceof Circle) {
-            let dist = getDistanceFromPoints(shape.value.point, pt);
+          if(blot.blot.shape instanceof Circle) {
+            let dist = getDistanceFromPoints(blot.origin, pt);
 
             if(dist >= state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS)) {
               return superReduce(state, { type: "activate-current-shape" });
             }
           } else {
-            console.warn("Unrecognized shape: %o", shape);
+            console.warn("Unrecognized shape: %o", blot.blot.shape);
           }
         } else {
           return superReduce(state, {
@@ -182,24 +187,24 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             .withTouchEndPoint(pt)
         );
 
-        if(state.sel.primaryShape) {
-          if(state.sel.primaryShape.seniority === "pending") {
+        if(state.sel.primaryBlot) {
+          if(state.sel.primaryBlot.seniority === "pending") {
             // Select shape at point
             let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ); // Make sure this matches arrow key handlers
-            let selShapeIdx = getNextShapeIndexBelow(state.canvas.shapes, pt, fuzz);
+            let selBlotIdx = getNextBlotIndexBelow(state.art.blots, pt, fuzz);
 
-            if(selShapeIdx !== -1) {
-              let selShape = state.canvas.shapes[selShapeIdx];
+            if(selBlotIdx !== -1) {
+              let selBlot = state.art.blots[selBlotIdx];
 
-              if(selShape.value instanceof Circle) {
+              if(selBlot.blot.shape instanceof Circle) {
                 return superReduce(state, {
                   type: "select-shape",
-                  shape: selShape,
-                  offset: Point.from(pt.x - selShape.value.point.x, pt.y - selShape.value.point.y),
+                  blot: selBlot,
+                  offset: Point.from(pt.x - selBlot.origin.x, pt.y - selBlot.origin.y),
                   mode: "idle",
                 });
               } else {
-                console.warn("Unrecognized shape: %o", selShape);
+                console.warn("Unrecognized shape: %o", selBlot.blot.shape);
               }
             }
           }

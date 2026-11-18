@@ -1,9 +1,9 @@
-import Point from "~/core/data/immutable/art/Point";
-import type { Action, KeyEventAction, PointerEventAction } from "./actions";
-import type Transform from "~/core/data/immutable/art/Transform";
+import Point from "~/core/data/immutable/math/point";
+import type Transform from "~/core/data/immutable/math/transform";
+import type { PlacedBlot } from "~/core/data/immutable/viz/art";
+import { Circle } from "~/core/data/immutable/viz/shape";
 import { getDistanceFromPoints } from "../../utils";
-import Circle from "~/core/data/immutable/art/Circle";
-import type Shape from "~/core/data/immutable/art/Shape";
+import type { Action, KeyEventAction, PointerEventAction } from "./actions";
 
 
 // Points
@@ -20,14 +20,14 @@ export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEven
   return tf.transformGlobalPointToLocal(getVisualPointFromPointerEvent(tf, event));
 };
 
-export function getNextShapeIndexBelow(
-  shapes: Shape[],
+export function getNextBlotIndexBelow(
+  blots: PlacedBlot[],
   pt: Point,
   fuzzLength: number = 0.0,
-  currIdx: number = shapes.length,
+  currIdx: number = blots.length,
 ): number {
   for(let i = currIdx - 1; i >= 0; i--) {
-    if(isShapeNearPoint(shapes[i], pt, fuzzLength)) {
+    if(isShapeNearPoint(blots[i], pt, fuzzLength)) {
       return i;
     }
   }
@@ -35,31 +35,31 @@ export function getNextShapeIndexBelow(
   return -1;
 };
 
-export function getNextShapeIndexAbove(
-  shapes: Shape[],
+export function getNextBlotIndexAbove(
+  blots: PlacedBlot[],
   pt: Point,
   fuzzLength: number = 0.0,
   currIdx: number = -1,
 ): number {
-  for(let i = currIdx + 1; i < shapes.length; i++) {
-    if(isShapeNearPoint(shapes[i], pt, fuzzLength)) {
+  for(let i = currIdx + 1; i < blots.length; i++) {
+    if(isShapeNearPoint(blots[i], pt, fuzzLength)) {
       return i;
     }
   }
 
-  return shapes.length;
+  return blots.length;
 };
 
 export function isShapeNearPoint(
-  shape: Shape,
+  blot: PlacedBlot,
   pt: Point,
   fuzzLength: number,
 ): boolean {
-  if(shape.value instanceof Circle) {
-    let origin = shape.value.point;
+  if(blot.blot.shape instanceof Circle) {
+    let { origin } = blot;
     let dist = getDistanceFromPoints(origin, pt);
 
-    if(dist <= shape.value.radius + fuzzLength) {
+    if(dist <= blot.blot.shape.radius + fuzzLength) {
       return true;
     }
   }

@@ -1,5 +1,5 @@
 import type { float } from "~/lexicons/app/blots/math";
-import Field from "../Field";
+import Field from "../../field/Field";
 
 export default class Point {
   constructor(

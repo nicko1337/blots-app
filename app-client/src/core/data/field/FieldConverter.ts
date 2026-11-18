@@ -1,4 +1,4 @@
-import Field from "../immutable/Field";
+import Field from "./Field";
 
 export default abstract class FieldConverter<Rep, Canon> {
   abstract convertRep(x: Rep): Canon;

@@ -3,4 +3,3 @@
  */
 
 export * from './shape.defs.js'
-export { main as default } from './shape.defs.js'

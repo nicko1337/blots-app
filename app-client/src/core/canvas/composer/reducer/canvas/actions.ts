@@ -1,13 +1,13 @@
-import type Color from "~/core/data/immutable/art/Color";
-import type Point from "~/core/data/immutable/art/Point";
-import type Shape from "~/core/data/immutable/art/Shape";
-import type PrimaryShapeSelection from "~/core/data/immutable/composer/PrimaryShapeSelection";
+import type PrimaryBlotSelection from "~/core/data/immutable/composer/primaryBlotSelection";
+import type Point from "~/core/data/immutable/math/point";
+import type { PlacedBlot } from "~/core/data/immutable/viz/art";
+import type Color from "~/core/data/immutable/viz/color";
 
 export type SelectShapeAction = {
   type: "select-shape",
-  shape: Shape,
+  blot: PlacedBlot,
   offset: Point,
-  mode: typeof PrimaryShapeSelection['prototype']['mode'],
+  mode: typeof PrimaryBlotSelection['prototype']['mode'],
 };
 
 export type DeselectCurrentShapeAction = {

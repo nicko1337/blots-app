@@ -1,12 +1,11 @@
-import type { DrawingContext } from "~/core/canvas/composer/types";
-import Canvas from "../art/Canvas";
-import Selection from "./Selection";
-import type Pipeline from "./Pipeline";
-import Metrics from "./Metrics";
+import Art from "../viz/art";
+import Metrics from "./metrics";
+import type Pipeline from "./pipeline";
+import Selection from "./selection";
 
 export default class State<Unit> {
   constructor(
-    public readonly canvas: Canvas = Canvas.from(),
+    public readonly art: Art = Art.from(),
     public readonly sel: Selection = new Selection(),
     public readonly pipeline: Pipeline|null = null,
     public readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
@@ -14,7 +13,7 @@ export default class State<Unit> {
     // Empty
   }
 
-  withCanvas(canvas: Canvas): State<Unit> {
+  withArt(canvas: Art): State<Unit> {
     return new State(
       canvas,
       this.sel,
@@ -25,7 +24,7 @@ export default class State<Unit> {
 
   withSel(sel: Selection): State<Unit> {
     return new State(
-      this.canvas,
+      this.art,
       sel,
       this.pipeline,
       this.metrics,
@@ -34,7 +33,7 @@ export default class State<Unit> {
 
   withPipeline(pipeline: Pipeline|null): State<Unit> {
     return new State(
-      this.canvas,
+      this.art,
       this.sel,
       pipeline,
       this.metrics,
@@ -43,7 +42,7 @@ export default class State<Unit> {
 
   withMetrics(metrics: Metrics<Unit>): State<Unit> {
     return new State(
-      this.canvas,
+      this.art,
       this.sel,
       this.pipeline,
       metrics,
@@ -52,7 +51,7 @@ export default class State<Unit> {
 
   clone(): State<Unit> {
     return new State(
-      this.canvas,
+      this.art,
       this.sel,
       this.pipeline,
       this.metrics,

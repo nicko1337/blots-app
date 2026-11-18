@@ -1,8 +1,10 @@
 import { float } from "~/lexicons/app/blots/math";
 import FieldConverter from "../FieldConverter";
 
-export class FloatConverter extends FieldConverter<number, float.Main> {
-  convertRep(x: number): float.Main {
+export type CanonFloat = float.Main;
+
+export class FloatConverter extends FieldConverter<number, CanonFloat> {
+  convertRep(x: number): CanonFloat {
     let view = new DataView(new ArrayBuffer(4));
     view.setFloat32(0, x);
 
@@ -37,7 +39,7 @@ export class FloatConverter extends FieldConverter<number, float.Main> {
     };
   }
 
-  convertCanon(x: float.Main): number {
+  convertCanon(x: CanonFloat): number {
     x = float.main.parse(x);
 
     let { c, e } = x;

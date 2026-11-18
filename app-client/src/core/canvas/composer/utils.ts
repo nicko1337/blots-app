@@ -1,4 +1,4 @@
-import type Point from "~/core/data/immutable/art/Point";
+import type Point from "~/core/data/immutable/math/point";
 import type { DrawingContext } from "./types";
 
 export function getDrawingContext(canvas: DrawingContext['canvas']): DrawingContext {

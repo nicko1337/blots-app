@@ -1,11 +1,11 @@
-import type Point from "../art/Point";
-import type PrimaryShapeSelection from "./PrimaryShapeSelection";
+import type Point from "../math/point";
+import type PrimaryBlotSelection from "./primaryBlotSelection";
 
 export default class Selection {
   constructor(
     public readonly touchStartPoint: Point|null = null,
     public readonly touchEndPoint: Point|null = null,
-    public readonly primaryShape: PrimaryShapeSelection|null = null,
+    public readonly primaryBlot: PrimaryBlotSelection|null = null,
   ) {
     // Empty
   }
@@ -14,7 +14,7 @@ export default class Selection {
     return new Selection(
       touchStartPoint,
       this.touchEndPoint,
-      this.primaryShape,
+      this.primaryBlot,
     );
   }
 
@@ -22,15 +22,15 @@ export default class Selection {
     return new Selection(
       this.touchStartPoint,
       touchEndPoint,
-      this.primaryShape,
+      this.primaryBlot,
     );
   }
 
-  withPrimaryShape(primaryShape: PrimaryShapeSelection|null): Selection {
+  withPrimaryBlot(primaryBlot: PrimaryBlotSelection|null): Selection {
     return new Selection(
       this.touchStartPoint,
       this.touchEndPoint,
-      primaryShape,
+      primaryBlot,
     );
   }
 
@@ -38,7 +38,7 @@ export default class Selection {
     return new Selection(
       this.touchStartPoint,
       this.touchEndPoint,
-      this.primaryShape,
+      this.primaryBlot,
     );
   }
 };

@@ -2,36 +2,14 @@
   "lexicon": 1,
   "id": "app.blots.viz.shape",
   "defs": {
-    "main": {
-      "type": "object",
-      "required": [ "value" ],
-      "properties": {
-        "value": {
-          "type": "union",
-          "refs": [ "#circle" ]
-        }
-      }
-    },
     "circle": {
       "type": "object",
-      "description": "A circle shape.",
-      "required": [ "x", "y", "radius", "color" ],
+      "description": "A circular shape.",
+      "required": [ "radius" ],
       "properties": {
-        "x": {
-          "type": "ref",
-          "ref": "app.blots.math.float"
-        },
-        "y": {
-          "type": "ref",
-          "ref": "app.blots.math.float"
-        },
         "radius": {
           "type": "ref",
           "ref": "app.blots.math.float"
-        },
-        "color": {
-          "type": "ref",
-          "ref": "app.blots.viz.color"
         }
       }
     }

@@ -1,6 +1,6 @@
 import { withDeleted, withSet, withSubsetDeleted } from "../../utils/mapUtils";
-import type Transform from "../art/Transform";
-import type Length from "./Length";
+import type Transform from "../math/transform";
+import type Length from "./length";
 
 export default class Metrics<Unit> {
   private constructor(
