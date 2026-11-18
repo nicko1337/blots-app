@@ -43,8 +43,8 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
 
       const { blot } = state.sel.primaryBlot;
 
-      if(blot.blot.shape instanceof Circle) {
-        const newBlot = blot.withBlot(blot.blot.withFill(action.color));
+      if(blot.shape instanceof Circle) {
+        const newBlot = blot.withFill(action.color);
 
         return state
           .withArt(
@@ -62,7 +62,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
             )
           );
       } else {
-        console.warn("Unrecognized shape: %o", blot.blot.shape);
+        console.warn("Unrecognized shape: %o", blot.shape);
       }
     }
 
@@ -106,15 +106,13 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           return state;
         case "size":
           // TODO accommodate for offset so radius doesnt snap
-          if(blot.blot.shape instanceof Circle) {
+          if(blot.shape instanceof Circle) {
             let dist = getDistanceFromPoints(action.point, blot.origin);
-            blot = blot.withBlot(
-              blot.blot.withShape(
-                blot.blot.shape.withRadius(dist)
-              )
+            blot = blot.withShape(
+              blot.shape.withRadius(dist)
             );
           } else {
-            console.warn("Unrecognized shape: %o", blot.blot.shape);
+            console.warn("Unrecognized shape: %o", blot.shape);
           }
 
           break;

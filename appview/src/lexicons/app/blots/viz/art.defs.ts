@@ -3,9 +3,8 @@
  */
 
 import { l } from "@atproto/lex";
-import * as VizColor from "./color.defs.js";
 import * as VizBlot from "./blot.defs.js";
-import * as MathPoint from "./..\\math\\point.defs.js";
+import * as VizColor from "./color.defs.js";
 
 const $nsid = "app.blots.viz.art";
 
@@ -19,7 +18,7 @@ type Main = { $type?: "app.blots.viz.art";
   /**
    * The blots in this art, in order of lowest depth to highest.
    */
-  "blots":(PlacedBlot)[];
+  "blots":(VizBlot.Main)[];
 
   /**
    * The background fill.
@@ -29,7 +28,7 @@ type Main = { $type?: "app.blots.viz.art";
 export type { Main };
 
 /** A work of art. The canvas is assumed to be square. The top left corner is coordinate (0,0), and the bottom right is (1,1). If non-square canvases are implemented, the width will be 1, and the height will be measured relative to the width (e.g. 2 if the canvas is twice as tall as it is long). */
-const main = /*#__PURE__*/ l.typedObject<Main>($nsid, "main", /*#__PURE__*/ l.object({"blots":/*#__PURE__*/ l.array(/*#__PURE__*/ l.ref<PlacedBlot>((() => placedBlot) as any), {"maxLength":50}),"bgFill":/*#__PURE__*/ l.typedUnion([/*#__PURE__*/ l.typedRef<VizColor.Srgb8>((() => VizColor.srgb8) as any)], false)}));
+const main = /*#__PURE__*/ l.typedObject<Main>($nsid, "main", /*#__PURE__*/ l.object({"blots":/*#__PURE__*/ l.array(/*#__PURE__*/ l.ref<VizBlot.Main>((() => VizBlot.main) as any), {"maxLength":50}),"bgFill":/*#__PURE__*/ l.typedUnion([/*#__PURE__*/ l.typedRef<VizColor.Srgb8>((() => VizColor.srgb8) as any)], false)}));
 
 export { main };
 
@@ -50,23 +49,3 @@ export const $parse = /*#__PURE__*/ main.parse.bind(main);
 export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main);
 export const $validate = /*#__PURE__*/ main.validate.bind(main);
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main);
-
-/** A blot with its relevant context within the artwork. */
-type PlacedBlot = { $type?: "app.blots.viz.art#placedBlot";
-
-  /**
-   * The blot, which contains presentation information without greater context of the artwork.
-   */
-  "blot":VizBlot.Main;
-
-  /**
-   * The position of the blot within its canvas.
-   */
-  "origin":MathPoint.Main };
-
-export type { PlacedBlot };
-
-/** A blot with its relevant context within the artwork. */
-const placedBlot = /*#__PURE__*/ l.typedObject<PlacedBlot>($nsid, "placedBlot", /*#__PURE__*/ l.object({"blot":/*#__PURE__*/ l.ref<VizBlot.Main>((() => VizBlot.main) as any),"origin":/*#__PURE__*/ l.ref<MathPoint.Main>((() => MathPoint.main) as any)}));
-
-export { placedBlot };

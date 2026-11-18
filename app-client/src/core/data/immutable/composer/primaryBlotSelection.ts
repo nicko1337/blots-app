@@ -1,5 +1,5 @@
 import type Point from "../math/point";
-import type { PlacedBlot } from "../viz/art";
+import type Blot from "../viz/blot";
 
 type Mode = "idle" | "size" | "translate";
 
@@ -9,7 +9,7 @@ export default class PrimaryBlotSelection {
   constructor(
     public readonly offset: Point,
     public readonly mode: Mode,
-    public readonly blot: PlacedBlot,
+    public readonly blot: Blot,
     public readonly seniority: Seniority,
   ) {
     // Empty
@@ -33,7 +33,7 @@ export default class PrimaryBlotSelection {
     );
   }
 
-  withBlot(blot: PlacedBlot): PrimaryBlotSelection {
+  withBlot(blot: Blot): PrimaryBlotSelection {
     return new PrimaryBlotSelection(
       this.offset,
       this.mode,

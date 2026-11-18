@@ -3,6 +3,7 @@
  */
 
 import { l } from '@atproto/lex'
+import * as MathPoint from './..\\math\\point.defs.js'
 import * as VizShape from './shape.defs.js'
 import * as VizColor from './color.defs.js'
 
@@ -15,6 +16,11 @@ export { $nsid }
 /** A blot within a work of art. The blot defines basic visual properties that should be valid for most blots. Unions provide extensibility. */
 type Main = {
   $type?: 'app.blots.viz.blot'
+
+  /**
+   * The position of the blot within its respective artwork.
+   */
+  origin: MathPoint.Main
 
   /**
    * The shape of the blot.
@@ -34,6 +40,7 @@ const main = /*#__PURE__*/ l.typedObject<Main>(
   $nsid,
   'main',
   /*#__PURE__*/ l.object({
+    origin: /*#__PURE__*/ l.ref<MathPoint.Main>((() => MathPoint.main) as any),
     shape: /*#__PURE__*/ l.typedUnion(
       [
         /*#__PURE__*/ l.typedRef<VizShape.Circle>(

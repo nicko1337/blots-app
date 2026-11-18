@@ -1,6 +1,6 @@
 import Point from "~/core/data/immutable/math/point";
 import type Transform from "~/core/data/immutable/math/transform";
-import type { PlacedBlot } from "~/core/data/immutable/viz/art";
+import type Blot from "~/core/data/immutable/viz/blot";
 import { Circle } from "~/core/data/immutable/viz/shape";
 import { getDistanceFromPoints } from "../../utils";
 import type { Action, KeyEventAction, PointerEventAction } from "./actions";
@@ -21,7 +21,7 @@ export function getNormalPointFromPointerEvent(tf: Transform, event: PointerEven
 };
 
 export function getNextBlotIndexBelow(
-  blots: PlacedBlot[],
+  blots: Blot[],
   pt: Point,
   fuzzLength: number = 0.0,
   currIdx: number = blots.length,
@@ -36,7 +36,7 @@ export function getNextBlotIndexBelow(
 };
 
 export function getNextBlotIndexAbove(
-  blots: PlacedBlot[],
+  blots: Blot[],
   pt: Point,
   fuzzLength: number = 0.0,
   currIdx: number = -1,
@@ -51,15 +51,15 @@ export function getNextBlotIndexAbove(
 };
 
 export function isShapeNearPoint(
-  blot: PlacedBlot,
+  blot: Blot,
   pt: Point,
   fuzzLength: number,
 ): boolean {
-  if(blot.blot.shape instanceof Circle) {
+  if(blot.shape instanceof Circle) {
     let { origin } = blot;
     let dist = getDistanceFromPoints(origin, pt);
 
-    if(dist <= blot.blot.shape.radius + fuzzLength) {
+    if(dist <= blot.shape.radius + fuzzLength) {
       return true;
     }
   }

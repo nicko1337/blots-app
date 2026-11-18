@@ -1,6 +1,5 @@
 import Field from "../../field/Field";
 import type { CanonFill } from "../../field/viz/fill";
-import type Point from "../math/point";
 import type Blot from "./blot";
 import Srgb8 from "./color";
 import type { Fill } from "./fill";
@@ -8,7 +7,7 @@ import type { Fill } from "./fill";
 export default class Art {
   constructor(
     public readonly bgFillField: Field<Fill, CanonFill>,
-    public readonly blots: PlacedBlot[],
+    public readonly blots: Blot[],
   ) {
     // Empty
   }
@@ -24,7 +23,7 @@ export default class Art {
     );
   }
 
-  withBlots(blots: PlacedBlot[]): Art {
+  withBlots(blots: Blot[]): Art {
     return new Art(
       this.bgFillField,
       blots,
@@ -40,41 +39,11 @@ export default class Art {
 
   static from(
     bgFill: Fill = new Srgb8(0x000000),
-    blots: PlacedBlot[] = [ ],
+    blots: Blot[] = [ ],
   ): Art {
     return new Art(
       Field.fromRep(bgFill),
       blots,
-    );
-  }
-};
-
-export class PlacedBlot {
-  constructor(
-    public readonly blot: Blot,
-    public readonly origin: Point,
-  ) {
-    // Empty
-  }
-
-  withBlot(blot: Blot): PlacedBlot {
-    return new PlacedBlot(
-      blot,
-      this.origin,
-    );
-  }
-
-  withOrigin(origin: Point): PlacedBlot {
-    return new PlacedBlot(
-      this.blot,
-      origin,
-    );
-  }
-
-  clone(): PlacedBlot {
-    return new PlacedBlot(
-      this.blot,
-      this.origin,
     );
   }
 };

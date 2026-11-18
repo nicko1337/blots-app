@@ -5,8 +5,13 @@
     "main": {
       "type": "object",
       "description": "A blot within a work of art. The blot defines basic visual properties that should be valid for most blots. Unions provide extensibility.",
-      "required": [ "shape", "fill" ],
+      "required": [ "origin", "shape", "fill" ],
       "properties": {
+        "origin": {
+          "type": "ref",
+          "description": "The position of the blot within its respective artwork.",
+          "ref": "app.blots.math.point"
+        },
         "shape": {
           "type": "union",
           "description": "The shape of the blot.",

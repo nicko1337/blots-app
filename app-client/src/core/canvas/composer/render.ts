@@ -1,6 +1,6 @@
 import type Pipeline from "~/core/data/immutable/composer/pipeline";
 import type State from "~/core/data/immutable/composer/state";
-import type { PlacedBlot } from "~/core/data/immutable/viz/art";
+import type Blot from "~/core/data/immutable/viz/blot";
 import { Circle } from "~/core/data/immutable/viz/shape";
 import { OUTLINE_WIDTH } from "./reducer/io/lengths";
 
@@ -31,25 +31,25 @@ export function render(state: State<any>): void {
   ctx.restore();
 };
 
-function renderBlot(state: State<any>, blot: PlacedBlot): void {
+function renderBlot(state: State<any>, blot: Blot): void {
   const ctx = getCtx(state);
 
   ctx.save();
 
-  if(blot.blot.shape instanceof Circle) {
-    const circle = blot.blot.shape;
-    ctx.fillStyle = `#${blot.blot.fill.rgb.toString(16).padStart(6, "0")}`;
+  if(blot.shape instanceof Circle) {
+    const circle = blot.shape;
+    ctx.fillStyle = `#${blot.fill.rgb.toString(16).padStart(6, "0")}`;
     ctx.beginPath();
     ctx.arc(blot.origin.x, blot.origin.y, circle.radius, 0, Math.PI * 2);
     ctx.fill();
   } else {
-    console.warn("Unrecognized shape: %o", blot.blot.shape);
+    console.warn("Unrecognized shape: %o", blot.shape);
   }
 
   ctx.restore();
 }
 
-function renderBlotOutline(state: State<any>, blot: PlacedBlot): void {
+function renderBlotOutline(state: State<any>, blot: Blot): void {
   const ctx = getCtx(state);
 
   ctx.save();
@@ -57,8 +57,8 @@ function renderBlotOutline(state: State<any>, blot: PlacedBlot): void {
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = state.metrics.transformGlobalLengthToLocal(OUTLINE_WIDTH);
 
-  if(blot.blot.shape instanceof Circle) {
-    const circle = blot.blot.shape;
+  if(blot.shape instanceof Circle) {
+    const circle = blot.shape;
     ctx.beginPath();
     ctx.arc(blot.origin.x, blot.origin.y, circle.radius - ctx.lineWidth * 0.5, 0, Math.PI * 2);
     ctx.stroke();

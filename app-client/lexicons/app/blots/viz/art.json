@@ -13,30 +13,13 @@
           "maxLength": 50,
           "items": {
             "type": "ref",
-            "ref": "#placedBlot"
+            "ref": "app.blots.viz.blot"
           }
         },
         "bgFill": {
           "type": "union",
           "description": "The background fill.",
           "refs": [ "app.blots.viz.color#srgb8" ]
-        }
-      }
-    },
-    "placedBlot": {
-      "type": "object",
-      "description": "A blot with its relevant context within the artwork.",
-      "required": [ "blot", "origin" ],
-      "properties": {
-        "blot": {
-          "type": "ref",
-          "description": "The blot, which contains presentation information without greater context of the artwork.",
-          "ref": "app.blots.viz.blot"
-        },
-        "origin": {
-          "type": "ref",
-          "description": "The position of the blot within its canvas.",
-          "ref": "app.blots.math.point"
         }
       }
     }

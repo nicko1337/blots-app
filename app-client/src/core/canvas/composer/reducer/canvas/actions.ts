@@ -1,11 +1,11 @@
 import type PrimaryBlotSelection from "~/core/data/immutable/composer/primaryBlotSelection";
 import type Point from "~/core/data/immutable/math/point";
-import type { PlacedBlot } from "~/core/data/immutable/viz/art";
+import type Blot from "~/core/data/immutable/viz/blot";
 import type Color from "~/core/data/immutable/viz/color";
 
 export type SelectShapeAction = {
   type: "select-shape",
-  blot: PlacedBlot,
+  blot: Blot,
   offset: Point,
   mode: typeof PrimaryBlotSelection['prototype']['mode'],
 };

@@ -4,7 +4,6 @@ import State from "~/core/data/immutable/composer/state";
 import Point from "~/core/data/immutable/math/point";
 import type Transform from "~/core/data/immutable/math/transform";
 import { ZoomTransform } from "~/core/data/immutable/math/transform";
-import { PlacedBlot } from "~/core/data/immutable/viz/art";
 import Blot from "~/core/data/immutable/viz/blot";
 import Srgb8 from "~/core/data/immutable/viz/color";
 import { Circle } from "~/core/data/immutable/viz/shape";
@@ -111,8 +110,8 @@ export function reduce(state: State<Unit>, action: actions.Action) {
       if(state.sel.primaryBlot) {
         let { blot } = state.sel.primaryBlot;
 
-        if(blot.blot.shape instanceof Circle) {
-          let circle = blot.blot.shape;
+        if(blot.shape instanceof Circle) {
+          let circle = blot.shape;
           let dist = getDistanceFromPoints(pt, blot.origin);
           let fuzz = state.metrics.transformGlobalLengthToLocal(SELECTION_FUZZ);
 
@@ -125,19 +124,17 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             });
           }
         } else {
-          console.warn("Unrecognized shape: %o", blot.blot.shape);
+          console.warn("Unrecognized shape: %o", blot.shape);
         }
       }
 
       const TEMP_COLORS = [ 0xff0080, 0xffff80, 0x00ff80, 0x8000ff ];
-      let blot = new PlacedBlot(
-        Blot.from(
-          Circle.from(
-            state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
-          ),
-          new Srgb8(TEMP_COLORS[state.art.blots.length % TEMP_COLORS.length]),
-        ),
+      let blot = Blot.from(
         pt.clone(),
+        Circle.from(
+          state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
+        ),
+        new Srgb8(TEMP_COLORS[state.art.blots.length % TEMP_COLORS.length]),
       );
 
       return superReduce(state, {
@@ -154,14 +151,14 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         if(state.sel.primaryBlot.seniority === "pending") {
           const { blot } = state.sel.primaryBlot;
 
-          if(blot.blot.shape instanceof Circle) {
+          if(blot.shape instanceof Circle) {
             let dist = getDistanceFromPoints(blot.origin, pt);
 
             if(dist >= state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS)) {
               return superReduce(state, { type: "activate-current-shape" });
             }
           } else {
-            console.warn("Unrecognized shape: %o", blot.blot.shape);
+            console.warn("Unrecognized shape: %o", blot.shape);
           }
         } else {
           return superReduce(state, {
@@ -196,7 +193,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
             if(selBlotIdx !== -1) {
               let selBlot = state.art.blots[selBlotIdx];
 
-              if(selBlot.blot.shape instanceof Circle) {
+              if(selBlot.shape instanceof Circle) {
                 return superReduce(state, {
                   type: "select-shape",
                   blot: selBlot,
@@ -204,7 +201,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
                   mode: "idle",
                 });
               } else {
-                console.warn("Unrecognized shape: %o", selBlot.blot.shape);
+                console.warn("Unrecognized shape: %o", selBlot.shape);
               }
             }
           }
