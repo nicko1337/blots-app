@@ -1,21 +1,26 @@
 import Post from "~/components/feed/Post";
 import styles from "./feed.module.css";
 import { useEffect, useState } from "react";
+import { useAuthContext } from "~/contexts/client/authContext";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
 
 export default function Feed() {
   const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|null>(null);
+  const authClient = useAuthContext();
 
   useEffect(() => {
-    // TODO use some kind of atproto Agent (for type validation and service proxying)
-    fetch(`http://localhost:3000/xrpc/${listGlobalGallery.$nsid}`)
-      .then(res => res.json())
+    authClient.init?.()
+      .catch(console.error);
+  }, [ authClient.state !== "unavailable" ]);
+
+  useEffect(() => {
+    authClient.pds?.call(listGlobalGallery, { })
       .then(res => {
         listGlobalGallery.galleryView.check(res);
         setGalleryView(res);
       })
       .catch(console.error);
-  }, [ ]);
+  }, [ authClient.session ]);
 
   return (
     <main className={styles.scrollable}>
