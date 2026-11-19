@@ -47,7 +47,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       signIn,
       init,
     };
-    
+
     setAuthClient(readyClient);
 
     async function signIn(id: string): Promise<void> {
@@ -80,7 +80,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         app: appClient,
         pds: new LexClient(session),
         async signOut() {
-          await this.session.signOut()
+          await this.session.signOut();
           setAuthClient(readyClient);
         },
       };

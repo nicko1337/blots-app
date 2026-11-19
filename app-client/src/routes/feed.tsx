@@ -14,7 +14,7 @@ export default function Feed() {
   }, [ authClient.state !== "unavailable" ]);
 
   useEffect(() => {
-    authClient.pds?.call(listGlobalGallery, { })
+    authClient.app?.call(listGlobalGallery, { })
       .then(res => {
         listGlobalGallery.galleryView.check(res);
         setGalleryView(res);
