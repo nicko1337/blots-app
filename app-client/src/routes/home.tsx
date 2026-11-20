@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useAuthContext, type AuthClient } from "~/contexts/client/authContext";
 import * as com from "../lexicons/com";
 import "./home.css";
 
 export default function Home() {
-  const [ isInitialized, setIsInitialized ] = useState<boolean>(false);
   const authClient = useAuthContext();
 
   function onFormSubmitEvent(event: React.SubmitEvent, authClient: AuthClient) {
@@ -36,12 +35,11 @@ export default function Home() {
   useEffect(() => {
     authClient.init?.()
       .catch(err => alert(err + "\nfrom authClient.init"))
-      .finally(() => setIsInitialized(true));
-  }, [ authClient.state !== "unavailable" ]);
+  }, [ authClient.init ]);
 
   return (
     <main>
-      { !isInitialized ? (
+      { authClient.state === "loading" ? (
         <>Loading...</>
       ) : (
         <>

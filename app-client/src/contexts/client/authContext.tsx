@@ -15,17 +15,18 @@ type BaseClient = {
   signIn?: (id: string) => Promise<void>,
   signOut?: () => Promise<void>,
 };
-type ReadyClientKeys = "init" | "signIn";
+type ReadyClientKeys = "signIn"; // Init is only for first load
 type SuccessClientKeys = "session" | "app" | "pds" | "signOut";
 type UnavailableClient = { state: "unavailable" } & Without<BaseClient, ReadyClientKeys | SuccessClientKeys>;
 type ReadyClient = { state: "ready" } & With<BaseClient, ReadyClientKeys> & Without<BaseClient, SuccessClientKeys>;
+type LoadingClient = { state: "loading" } & Without<BaseClient, ReadyClientKeys | SuccessClientKeys>;
 type SuccessClient = { state: "success" } & With<BaseClient, SuccessClientKeys> & Without<BaseClient, ReadyClientKeys>;
-export type AuthClient = UnavailableClient | ReadyClient | SuccessClient;
+export type AuthClient = UnavailableClient | ReadyClient | LoadingClient | SuccessClient;
 
 const AuthContext = createContext<AuthClient>({ state: "unavailable" });
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
-  const [ authClient, setAuthClient ] = useState<AuthClient>({ state: "unavailable" });
+  const [ authClient, setAuthClient ] = useState<AuthClient>({ state: "loading" });
 
   useEffect(() => {
     const baseClient = new BrowserOAuthClient({
@@ -45,20 +46,34 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     const readyClient: ReadyClient = {
       state: "ready",
       signIn,
-      init,
     };
 
-    setAuthClient(readyClient);
+    setAuthClient({
+      ...readyClient,
+      init,
+    });
 
     async function signIn(id: string): Promise<void> {
-      const value = getAuthValueBySession(await baseClient.signIn(id));
-      setAuthClient(value);
+      transitionAuthValue(baseClient.signIn(id));
     }
 
     async function init(): Promise<boolean> {
-      const value = getAuthValueBySession((await baseClient.init())?.session);
-      setAuthClient(value);
+      const value = await transitionAuthValue(baseClient.init().then(r => r?.session));
       return value.state === "success";
+    }
+
+    async function transitionAuthValue(prom: Promise<OAuthSession|undefined>): Promise<AuthClient> {
+      setAuthClient({ state: "loading" });
+      let value: AuthClient = readyClient;
+
+      try {
+        value = getAuthValueBySession(await prom);
+      } catch(err) {
+        // Empty
+      }
+
+      setAuthClient(value);
+      return value;
     }
 
     function getAuthValueBySession(session: OAuthSession|undefined): AuthClient {

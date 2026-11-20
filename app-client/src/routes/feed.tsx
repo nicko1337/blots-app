@@ -1,8 +1,8 @@
 import Post from "~/components/feed/Post";
-import styles from "./feed.module.css";
-import { useEffect, useState } from "react";
 import { useAuthContext } from "~/contexts/client/authContext";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
+import styles from "./feed.module.css";
+import { useEffect, useState } from "react";
 
 export default function Feed() {
   const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|null>(null);
@@ -11,7 +11,7 @@ export default function Feed() {
   useEffect(() => {
     authClient.init?.()
       .catch(console.error);
-  }, [ authClient.state !== "unavailable" ]);
+  }, [ authClient.init ]);
 
   useEffect(() => {
     authClient.app?.call(listGlobalGallery, { })
