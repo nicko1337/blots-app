@@ -124,6 +124,11 @@ if(DEPLOYMENT === "dev") {
   expressApp.use("/dev/record", devRecordRouter);
   expressApp.use((req, resp, next) => {
     resp.setHeader("Access-Control-Allow-Origin", DEV_CLIENT_ORIGIN);
+
+    if(req.method === "OPTIONS") {
+      resp.setHeader("Access-Control-Allow-Headers", "Blots-Did"); // For unsafe authentication
+    }
+
     next();
   });
 }
