@@ -76,13 +76,14 @@ export default function ClientProvider({ children }: ClientProviderProps) {
     if(window.location.pathname === callbackPathname) { // Kinda jank, but only renders once
       let state: string|null = null;
 
-      browserClientInitPromise ??= browserClient.initCallback();
+      /* Don't use initCallback in case the user manually navigates here. The callback could
+       * send them to the homepage with no session even if they're already logged in. */
+      browserClientInitPromise ??= browserClient.init();
       transitionAuthValue(browserClientInitPromise.then(r => {
-        if(!r || r.state === undefined) {
-          throw new Error("Bad callback response! Was the previous init call for a restore?");
+        if(r && r.state) {
+          state = r.state;
         }
 
-        state = r.state;
         return r?.session;
       }))
         .finally(() => {
@@ -109,7 +110,7 @@ export default function ClientProvider({ children }: ClientProviderProps) {
       try {
         value = getAuthValueBySession(await prom);
       } catch(err) {
-        // Empty
+        console.error("Error transitioning auth:", err);
       }
 
       setClient(value);
