@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { render } from "~/core/canvas/composer/render";
 import type { DrawingContext } from "~/core/canvas/composer/types";
-import type Canvas from "~/core/data/immutable/viz/art";
-import { ZoomTransform } from "~/core/data/immutable/math/transform";
 import Pipeline from "~/core/data/immutable/composer/pipeline";
 import State from "~/core/data/immutable/composer/state";
+import { ZoomTransform } from "~/core/data/immutable/math/transform";
+import type Canvas from "~/core/data/immutable/viz/art";
 
-type PostArtworkProps = {
+type ArtworkCanvasProps = {
   canvas?: Canvas;
 };
 
-export default function PostArtwork({ canvas }: PostArtworkProps) {
+export default function ArtworkCanvas({ canvas }: ArtworkCanvasProps) {
   const elemRef = useRef<HTMLCanvasElement>(null);
   const [ ctx, setCtx ] = useState<DrawingContext|null>(null);
 
@@ -56,6 +56,6 @@ export default function PostArtwork({ canvas }: PostArtworkProps) {
   }, [ ctx ]);
 
   return (
-    <canvas ref={elemRef}></canvas>
+    <canvas ref={elemRef} style={{ width: "100%", height: "100%" }}></canvas>
   );
 };

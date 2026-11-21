@@ -1,0 +1,23 @@
+.post {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.post .artwork > * {
+  width: 100%;
+  height: 100%;
+}
+
+.artwork {
+  display: inline-block;
+  width: 100%;
+  aspect-ratio: 1/1;
+}
+
+.post.debug .artwork {
+  background-color: red;
+  border-color: yellow;
+  border-width: 5px;
+  border-style: dashed;
+}

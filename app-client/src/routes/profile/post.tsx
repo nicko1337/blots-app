@@ -1,0 +1,30 @@
+import Post from "~/components/profile/Post";
+import { useClientContext } from "~/contexts/client";
+import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import styles from "../feed.module.css";
+
+export default function PostPage() {
+  const [ postView, setPostView ] = useState<listGlobalGallery.PostView|undefined>();
+  const authClient = useClientContext();
+  const { id, rkey } = useParams();
+
+  useEffect(() => {
+    // TODO use an actual endpoint for getting the post. This must be replaced for prod.
+    authClient.app?.call(listGlobalGallery, { })
+      .then(res => {
+        const post = res.gallery.find(p => (p.author.id === id || p.author.handle === id) && p.content.at.uri.endsWith(`/${rkey}`));
+        setPostView(post);
+      })
+      .catch(console.error);
+  }, [ authClient.app ]);
+
+  return (
+    <main className={styles.scrollable}>
+      {/* Always show a post for now because we use a debug placeholder,
+        * but this will eventually be a "not found" error component. */}
+      <Post view={postView}></Post>
+    </main>
+  );
+};

@@ -5,7 +5,7 @@ import styles from "./feed.module.css";
 import { useEffect, useState } from "react";
 
 export default function Feed() {
-  const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|null>(null);
+  const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|undefined>();
   const authClient = useClientContext();
 
   useEffect(() => {
@@ -15,12 +15,12 @@ export default function Feed() {
         setGalleryView(res);
       })
       .catch(console.error);
-  }, [ authClient.session ]);
+  }, [ authClient.app ]);
 
   return (
     <main className={styles.scrollable}>
       {/* Actual posts */}
-      { galleryView && galleryView.gallery.map(v => <Post view={v}></Post>) }
+      { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
       {/* Test posts */}
       <Post></Post>
       <Post></Post>
