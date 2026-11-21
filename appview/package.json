@@ -12,7 +12,7 @@
     "lex:install": "lex install && cpx ../lexicons/** ./lexicons",
     "lex:update": "lex install --update && cpx ../lexicons/** ./lexicons",
     "lex:build": "lex build --clear --index-file",
-    "deps:run-local": "docker compose --file ./docker-compose.local.yaml --project-name appview up -d",
+    "deps:run-local": "docker compose --file ./docker-compose.development.yaml --project-name appview up -d",
     "deps:rm-local": "docker compose --project-name appview down"
   },
   "dependencies": {
