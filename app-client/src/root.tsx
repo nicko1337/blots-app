@@ -9,7 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import AuthProvider from "./contexts/client/authContext";
+import ClientProvider from "./contexts/client";
 
 export const links: Route.LinksFunction = () => [ ];
 
@@ -31,11 +31,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function HydrateFallback() {
+  return (
+    <p>Loadin'!...</p>
+  );
+}
+
 export default function App() {
   return (
-    <AuthProvider>
+    <ClientProvider>
       <Outlet />
-    </AuthProvider>
+    </ClientProvider>
   );
 }
 

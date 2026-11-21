@@ -1,12 +1,12 @@
-import React, { useEffect } from "react";
-import { useAuthContext, type AuthClient } from "~/contexts/client/authContext";
+import React from "react";
+import { useClientContext, type Client } from "~/contexts/client";
 import * as com from "../lexicons/com";
 import "./home.css";
 
 export default function Home() {
-  const authClient = useAuthContext();
+  const authClient = useClientContext();
 
-  function onFormSubmitEvent(event: React.SubmitEvent, authClient: AuthClient) {
+  function onFormSubmitEvent(event: React.SubmitEvent, authClient: Client) {
     event.preventDefault();
 
     const fd = new FormData(event.target);
@@ -20,22 +20,17 @@ export default function Home() {
       .catch(err => alert(err + "\nfrom authClient.signIn"));
   }
 
-  function alertCommit(authClient: AuthClient): void {
+  function alertCommit(authClient: Client): void {
     authClient.pds?.call(com.atproto.sync.getLatestCommit, {
       did: authClient.session.did,
     })
       .then(({ rev }) => alert(`Last revision: ${rev}`))
   }
 
-  function signOut(authClient: AuthClient): void {
-    authClient.session?.signOut()
-      .catch(err => alert(err + "\nfrom authClient.session.signOut"));
+  function signOut(authClient: Client): void {
+    authClient.signOut?.()
+      .catch(err => alert(err + "\nfrom authClient.signOut"));
   }
-
-  useEffect(() => {
-    authClient.init?.()
-      .catch(err => alert(err + "\nfrom authClient.init"))
-  }, [ authClient.init ]);
 
   return (
     <main>
