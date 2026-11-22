@@ -5,7 +5,7 @@ import type { PostView } from "~/lexicons/app/blots/gallery/listGlobalGallery.de
 import type { post } from "~/lexicons/app/blots/work";
 import ArtworkCanvas from "../shared/art/ArtworkCanvas";
 import AvatarButton from "./buttons/AvatarButton";
-import ReactionsButton from "./buttons/ReactionsButton";
+import ReimagineButton from "./buttons/ReimagineButton";
 import ThirdButton from "./buttons/ThirdButton";
 import styles from "./Post.module.css";
 
@@ -33,7 +33,7 @@ export default function Post({ view }: PostProps) {
       </div>
       <div className={styles.menu}>
         <AvatarButton></AvatarButton>
-        <ReactionsButton></ReactionsButton>
+        <ReimagineButton></ReimagineButton>
         <ThirdButton style={{ marginTop: "auto", backgroundColor: "gray" }}></ThirdButton>
       </div>
     </div>

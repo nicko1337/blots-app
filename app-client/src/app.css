@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+.round-content {
+  border-radius: 0.5rem;
+}
+
+.bordered-content {
+  border: 2px solid #494949;
+}

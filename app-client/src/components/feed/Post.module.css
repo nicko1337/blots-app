@@ -1,7 +1,7 @@
 .post {
   display: flex;
   flex-direction: row;
-  width: 100%;
+  gap: 1rem;
 }
 
 .post .artwork > * {
@@ -17,11 +17,10 @@
 
 .menu {
   display: inline-flex;
-  width: 100px;
+  width: 18%;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  padding: 15px;
+  gap: 1rem;
 }
 
 .post.debug .artwork {

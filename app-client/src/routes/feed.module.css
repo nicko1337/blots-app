@@ -12,6 +12,10 @@
   height: 100dvh;
 }
 
+.scrollable > * {
+  margin: 1rem 1rem;
+}
+
 @media (width > 600px) {
   .scrollable {
     left: calc(round(nearest, (100dvw - 600px) * 0.5, 1px));
