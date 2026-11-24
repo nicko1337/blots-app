@@ -19,6 +19,7 @@ export default function Feed() {
 
   return (
     <main className={styles.scrollable}>
+      <h1>Blots</h1>
       {/* Actual posts */}
       { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
       {/* Test posts */}

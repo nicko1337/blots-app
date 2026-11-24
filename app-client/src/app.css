@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  --bg-color: black;
+  --accent-color: rgba(50%, 50%, 50%, 18%);
+  --text-color: white;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
 .round-content {
-  border-radius: 0.5rem;
+  border-radius: 1.25rem;
 }
 
 .bordered-content {
-  border: 2px solid #494949;
+  border: 4px solid var(--accent-color);
 }

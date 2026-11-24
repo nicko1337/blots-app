@@ -1,8 +1,12 @@
 /* TODO test for large displays; currently only tested up to 1200p */
 
 :root {
-  background-color: black;
   scrollbar-gutter: stable;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: bold;
 }
 
 .scrollable {
