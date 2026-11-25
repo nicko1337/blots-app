@@ -1,6 +1,5 @@
 import type SwatchData from "~/core/data/immutable/composer/palette/swatch";
 import { type SwatchColor as SwatchSolidColorData } from "~/core/data/immutable/composer/palette/swatch";
-import style from "./Swatch.module.css";
 import SwatchSolidColor from "./color/SwatchSolidColor";
 import type React from "react";
 import SwatchNoColor from "./color/SwatchNoColor";
@@ -21,7 +20,7 @@ export default function Swatch({ swatch, selSwatch, selColor, onSwatchClick, onC
   const paddedColors: (SwatchSolidColorData|null)[] = swatch.colors.concat(new Array(padBy).fill(null));
 
   return (
-    <div className={`round-content ${style.swatch} ${swatch === selSwatch ? style.sel : ""}`} onClick={onClickEvent}>
+    <div className={`flex flex-row gap-3 border-5 w-full round-content ${swatch === selSwatch ? "border-active" : "border-transparent"}`} onClick={onClickEvent}>
       {paddedColors.map((color, i) =>
         color ?
           <SwatchSolidColor

@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: black;
+  --color-inactive: rgba(50%, 50%, 50%, 18%);
+  --color-ready: rgba(50%, 50%, 50%, 50%);
+  --color-active: #007bed;
+  --color-text: white;
+}
+
 :root {
-  --bg-color: black;
-  --accent-color: rgba(50%, 50%, 50%, 18%);
-  --text-color: white;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  @apply bg-bg text-text;
 }
 
 h1 {
@@ -13,10 +17,14 @@ h1 {
   font-weight: bold;
 }
 
-.round-content {
+@utility round-content {
   border-radius: 1.25rem;
 }
 
-.bordered-content {
-  border: 4px solid var(--accent-color);
+@utility bordered-content {
+  @apply border-0 border-inactive;
+}
+
+@utility button {
+  @apply round-content p-4 text-bg bg-active disabled:text-text disabled:bg-inactive;
 }

@@ -7,7 +7,7 @@ type SwatchNoColorProps = {
 export default function SwatchNoColor({ onClick }: SwatchNoColorProps) {
   return (
     <div
-      className={`${style.noColor}`}
+      className={`outline-3 outline-solid outline-inactive ${style.noColor}`}
       onClick={onClick}/>
   );
 };

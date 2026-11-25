@@ -13,7 +13,7 @@ export default function SwatchSolidColor({ swatchColor, selColor, onClick }: Swa
   return (
     swatchColor.cssColor ?
       <div
-        className={`${style.swatchColor} ${swatchColor === selColor ? style.sel : ""}`}
+        className={`${style.swatchColor} ${swatchColor === selColor ? "outline-5 outline-active" : "hover:outline-5 hover:outline-ready"}`}
         style={{ backgroundColor: swatchColor.cssColor }}
         onClick={onClickEvent}/> :
       <div

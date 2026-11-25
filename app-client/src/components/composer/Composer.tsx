@@ -4,12 +4,16 @@ import State from "~/core/data/immutable/composer/state";
 import Swatch from "~/core/data/immutable/composer/palette/swatch";
 import { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
 import Srgb8 from "~/core/data/immutable/viz/color";
-import Palette from "./palette/Palette";
 import PostCanvas from "./post/PostCanvas";
 import { render } from "~/core/canvas/composer/render";
 import { addKeyEventListenerRecord, addPointerEventListenerRecord, createKeyEventListenerRecord, createPointerEventListenerRecord, removeKeyEventListenerRecord, removePointerEventListenerRecord } from "~/core/canvas/composer/reducer/io/utils";
 import { reduce } from "~/core/canvas/composer/reducer/io/reducer";
 import { getDrawingContext } from "~/core/canvas/composer/utils";
+import Controls from "./Controls";
+import { useClientContext } from "~/contexts/client";
+import ArtParser from "~/core/data/parse/viz/art";
+import { post } from "~/lexicons/app/blots/work";
+import type { DatetimeString } from "@atproto/lex";
 
 type ComposerProps = {
   canvasWidth: string,
@@ -27,19 +31,7 @@ export default function Composer({ canvasWidth }: ComposerProps) {
     requestId: 0,
     state,
   });
-
-  function initState(state: State<any>): State<any> {
-    const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
-    const swatch = new Swatch(TEMP_COLORS.map((c, i) =>
-        new SwatchColor(new Srgb8(parseInt(c.substring(1), 16)), c, i)
-      ), 0);
-
-    return reduce(state, {
-      type: "add-swatch",
-      swatch,
-      select: true,
-    });
-  }
+  const client = useClientContext();
 
   useEffect(() => {
     // Set up canvas
@@ -106,6 +98,19 @@ export default function Composer({ canvasWidth }: ComposerProps) {
     renderStatus.current.state = state;
   }, [ state ]);
 
+  function initState(state: State<any>): State<any> {
+    const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
+    const swatch = new Swatch(TEMP_COLORS.map((c, i) =>
+        new SwatchColor(new Srgb8(parseInt(c.substring(1), 16)), c, i)
+      ), 0);
+
+    return reduce(state, {
+      type: "add-swatch",
+      swatch,
+      select: true,
+    });
+  }
+
   function onSwatchClick(event: React.MouseEvent, swatch: Swatch): void {
     dispatch({
       type: "select-swatch",
@@ -119,6 +124,22 @@ export default function Composer({ canvasWidth }: ComposerProps) {
       type: "select-swatch-color",
       color,
     });
+  }
+
+  function onPostClick(event: React.MouseEvent<HTMLButtonElement>): void {
+    if(event.currentTarget.disabled) {
+      return;
+    }
+
+    const artParser = new ArtParser();
+    const record: post.Main = {
+      $type: "app.blots.work.post",
+      art: artParser.serialize(state.art),
+      createdAt: new Date().toISOString() as DatetimeString,
+    };
+
+    post.main.check(record);
+    client.pds!.create(post.main, record);
   }
 
   function isAwaitingRender(): boolean {
@@ -150,8 +171,12 @@ export default function Composer({ canvasWidth }: ComposerProps) {
 
   return (
     <div className="flex-row lg:flex-col" style={{ width: canvasWidth }}>
-      <PostCanvas cssSize={canvasWidth} ref={setCanvas}></PostCanvas>
-      <Palette palette={state.sel.palette} onSwatchClick={onSwatchClick} onColorClick={onColorClick}></Palette>
+      <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
+      <Controls
+        state={state}
+        onSwatchClick={onSwatchClick}
+        onColorClick={onColorClick}
+        onPostClick={onPostClick} />
     </div>
   );
 };
