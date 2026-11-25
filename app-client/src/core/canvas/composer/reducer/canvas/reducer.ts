@@ -19,7 +19,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
       let { selColor, selSwatch } = state.sel.palette;
 
       if(selColor) {
-        fill = selColor.fill!;
+        fill = selColor.fill;
       } else {
         let color: SwatchColor;
 
@@ -36,7 +36,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
                 .withSelColor(color)
             )
           );
-        fill = color.fill!;
+        fill = color.fill;
       }
 
 

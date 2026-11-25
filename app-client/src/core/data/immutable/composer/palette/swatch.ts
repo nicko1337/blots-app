@@ -25,14 +25,14 @@ export default class Swatch {
 
 export class SwatchColor {
   constructor(
-    public readonly fill: Fill|null,
-    public readonly cssColor: string|null,
+    public readonly fill: Fill,
+    public readonly cssColor: string,
     public readonly id: number,
   ) {
     // Empty
   }
 
-  withFill(fill: Fill|null): SwatchColor {
+  withFill(fill: Fill): SwatchColor {
     return new SwatchColor(
       fill,
       this.cssColor,
@@ -40,7 +40,7 @@ export class SwatchColor {
     );
   }
 
-  withCssColor(cssColor: string|null): SwatchColor {
+  withCssColor(cssColor: string): SwatchColor {
     return new SwatchColor(
       this.fill,
       cssColor,
