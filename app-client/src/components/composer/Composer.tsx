@@ -22,24 +22,24 @@ type RenderStatus<Unit> = {
 
 export default function Composer({ canvasWidth }: ComposerProps) {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
-  const [ state, dispatch ] = useReducer(reduce, new State());
+  const [ state, dispatch ] = useReducer(reduce, new State(), initState);
   const renderStatus = useRef<RenderStatus<any>>({
     requestId: 0,
     state,
   });
 
-  useEffect(() => {
+  function initState(state: State<any>): State<any> {
     const TEMP_COLORS = [ "#ff0080", "#ffff80", "#00ff80", "#8000ff" ];
     const swatch = new Swatch(TEMP_COLORS.map((c, i) =>
         new SwatchColor(new Srgb8(parseInt(c.substring(1), 16)), c, i)
       ), 0);
 
-    dispatch({
+    return reduce(state, {
       type: "add-swatch",
       swatch,
       select: true,
     });
-  }, [ ]);
+  }
 
   useEffect(() => {
     // Set up canvas
