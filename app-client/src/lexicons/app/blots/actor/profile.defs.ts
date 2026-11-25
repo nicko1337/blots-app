@@ -28,7 +28,7 @@ type Main = {
   /**
    * The time that the user last updated their profile. The initial value should match the creation time. This should not predate the creation time, though some drift may be allowed.
    */
-  updatedAt: l.DatetimeString
+  updatedAt?: l.DatetimeString
 
   /**
    * The art that represents the user. The number of shapes should not be greater than 4, but this limit may change.
@@ -47,7 +47,9 @@ const main = /*#__PURE__*/ l.record<'literal:self', Main>(
       /*#__PURE__*/ l.string({ format: 'did' }),
     ),
     createdAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
-    updatedAt: /*#__PURE__*/ l.string({ format: 'datetime' }),
+    updatedAt: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.string({ format: 'datetime' }),
+    ),
     head: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.ref<VizArt.Main>((() => VizArt.main) as any),
     ),
