@@ -55,4 +55,12 @@ export class SwatchColor {
       id,
     );
   }
+
+  clone(): SwatchColor {
+    return new SwatchColor(
+      this.fill,
+      this.cssColor,
+      this.id,
+    );
+  }
 };

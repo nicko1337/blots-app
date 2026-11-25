@@ -5,6 +5,8 @@ import { Circle } from "~/core/data/immutable/viz/shape";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import { getDistanceFromPoints } from "../../utils";
 import * as actions from "./actions";
+import type { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
+import type { Fill } from "~/core/data/immutable/viz/fill";
 
 export function reduce(state: State<any>, action: actions.Action): State<any> {
   switch(action.type) {
@@ -13,17 +15,68 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         return state;
       }
 
-      return state
-        .withSel(
-          state.sel.withPrimaryBlot(
-            state.sel.primaryBlot.withSeniority("fresh")
-          )
+      let fill: Fill;
+      let { selColor, selSwatch } = state.sel.palette;
+
+      if(selColor) {
+        fill = selColor.fill!;
+      } else {
+        let color: SwatchColor;
+
+        if(!selSwatch) {
+          selSwatch = state.sel.palette.swatches[0]!;
+        }
+
+        color = selSwatch.colors[0]!;
+        state = state
+          .withSel(
+            state.sel.withPalette(
+              state.sel.palette
+                .withSelSwatch(selSwatch)
+                .withSelColor(color)
+            )
+          );
+        fill = color.fill!;
+      }
+
+
+      state = state.withSel(
+        state.sel.withPrimaryBlot(
+          state.sel.primaryBlot!
+            .withSeniority("fresh")
+            .withBlot(
+              state.sel.primaryBlot!.blot.withFill(fill)
+            )
         )
-        .withArt(
-          state.art.withBlots(
-            withPushed(state.art.blots, state.sel.primaryBlot.blot)
+      );
+
+      return state.withArt(
+        state.art.withBlots(
+          withPushed(state.art.blots, state.sel.primaryBlot!.blot)
+        )
+      );
+
+    case "add-swatch": {
+      let swatch = action.swatch.withId(state.sel.nextSwatchId);
+
+      if(action.select) {
+        state = state.withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSelSwatch(swatch)
           )
         );
+      }
+
+      return state
+        .withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSwatches(
+              withPushed(state.sel.palette.swatches, swatch)
+            )
+          )
+          .withNextSwatchId(state.sel.nextSwatchId + 1)
+        );
+    }
 
     case "deselect-all":
       return state.withSel(
@@ -83,6 +136,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         .withSel(state.sel.withPrimaryBlot(null));
 
     case "select-shape":
+      // TODO select color in palette if possible
       return state.withSel(
         state.sel.withPrimaryBlot(
           new PrimaryBlotSelection(
@@ -93,6 +147,22 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
           )
         )
       );
+
+    case "select-swatch":
+      return state
+        .withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSelSwatch(action.swatch)
+          )
+        );
+
+    case "select-swatch-color":
+      return state
+        .withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSelColor(action.color)
+          )
+        );
 
     case "transform-current-shape": {
       if(!state.sel.primaryBlot) {

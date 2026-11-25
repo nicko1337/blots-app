@@ -1,25 +1,36 @@
 import type SwatchData from "~/core/data/immutable/composer/palette/swatch";
-import { type SwatchColor as SwatchColorData } from "~/core/data/immutable/composer/palette/swatch";
+import { type SwatchColor as SwatchSolidColorData } from "~/core/data/immutable/composer/palette/swatch";
 import style from "./Swatch.module.css";
-import SwatchColor from "./SwatchColor";
+import SwatchSolidColor from "./color/SwatchSolidColor";
+import type React from "react";
+import SwatchNoColor from "./color/SwatchNoColor";
+
+const COLORS_PER_ROW = 5;
 
 type SwatchProps = {
   swatch: SwatchData,
   selSwatch: SwatchData|null,
-  selColor: SwatchColorData|null,
+  selColor: SwatchSolidColorData|null,
   onSwatchClick?: (event: React.MouseEvent, swatch: SwatchData) => void,
-  onColorClick?: (event: React.MouseEvent, color: SwatchColorData) => void,
+  onColorClick?: (event: React.MouseEvent, color: SwatchSolidColorData) => void,
 };
 
 export default function Swatch({ swatch, selSwatch, selColor, onSwatchClick, onColorClick }: SwatchProps) {
+  const onClickEvent = onSwatchClick ? (event: React.MouseEvent) => onSwatchClick(event, swatch) : undefined;
+  const padBy = (COLORS_PER_ROW - (swatch.colors.length % COLORS_PER_ROW)) % COLORS_PER_ROW;
+  const paddedColors: (SwatchSolidColorData|null)[] = swatch.colors.concat(new Array(padBy).fill(null));
+
   return (
-    <div className={`round-content ${style.swatch} ${swatch === selSwatch ? style.sel : ""}`} onClick={onSwatchClick ? event => onSwatchClick(event, swatch) : undefined}>
-      {swatch.colors.map(color =>
-        <SwatchColor
-          key={color.id}
-          swatchColor={color}
-          selColor={selColor}
-          onClick={onColorClick}/>
+    <div className={`round-content ${style.swatch} ${swatch === selSwatch ? style.sel : ""}`} onClick={onClickEvent}>
+      {paddedColors.map((color, i) =>
+        color ?
+          <SwatchSolidColor
+            key={`solid-color-${color.id}`}
+            swatchColor={color}
+            selColor={selColor}
+            onClick={onColorClick}/> :
+          <SwatchNoColor
+            key={`no-color-${i}`}/>
       )}
     </div>
   );

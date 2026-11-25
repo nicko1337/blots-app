@@ -1,5 +1,6 @@
 // Key events
 
+import * as superActions from "../canvas/actions";
 import type { DrawingContext } from "../../types";
 
 type KeyEventActionBase = {
@@ -70,4 +71,7 @@ export type SetMutCtxAction = {
 
 export type Action =
   EventAction |
-  SetMutCtxAction;
+  SetMutCtxAction |
+  superActions.AddSwatchAction |
+  superActions.SelectSwatchAction |
+  superActions.SelectSwatchSolidColorAction;

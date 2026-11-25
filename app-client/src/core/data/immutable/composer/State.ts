@@ -1,12 +1,13 @@
 import Art from "../viz/art";
 import Metrics from "./metrics";
+import Palette from "./palette/palette";
 import type Pipeline from "./pipeline";
 import Selection from "./selection";
 
 export default class State<Unit> {
   constructor(
     public readonly art: Art = Art.from(),
-    public readonly sel: Selection = new Selection(),
+    public readonly sel: Selection = new Selection(new Palette()),
     public readonly pipeline: Pipeline|null = null,
     public readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
   ) {

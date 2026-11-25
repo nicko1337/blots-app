@@ -128,13 +128,12 @@ export function reduce(state: State<Unit>, action: actions.Action) {
         }
       }
 
-      const TEMP_COLORS = [ 0xff0080, 0xffff80, 0x00ff80, 0x8000ff ];
       let blot = Blot.from(
         pt.clone(),
         Circle.from(
           state.metrics.transformGlobalLengthToLocal(ACTIVATION_RADIUS), // Visual hint for activation
         ),
-        new Srgb8(TEMP_COLORS[state.art.blots.length % TEMP_COLORS.length]),
+        new Srgb8(0xff0000), // Will be replaced on activation
       );
 
       return superReduce(state, {
@@ -230,6 +229,12 @@ export function reduce(state: State<Unit>, action: actions.Action) {
           plTf,
         ))
         .withMetrics(Metrics.fromTransforms(mTfs));
+
+    // Pass directly to super-reducer
+    case "add-swatch":
+    case "select-swatch":
+    case "select-swatch-color":
+      return superReduce(state, action);
 
     // Unimplemented
     case "key-down":

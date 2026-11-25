@@ -1,3 +1,5 @@
+import type { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
+import type Swatch from "~/core/data/immutable/composer/palette/swatch";
 import type PrimaryBlotSelection from "~/core/data/immutable/composer/primaryBlotSelection";
 import type Point from "~/core/data/immutable/math/point";
 import type Blot from "~/core/data/immutable/viz/blot";
@@ -36,6 +38,22 @@ export type DeselectAllAction = {
   type: "deselect-all",
 };
 
+export type AddSwatchAction = {
+  type: "add-swatch",
+  swatch: Swatch,
+  select: boolean,
+};
+
+export type SelectSwatchAction = {
+  type: "select-swatch",
+  swatch: Swatch|null,
+};
+
+export type SelectSwatchSolidColorAction = {
+  type: "select-swatch-color",
+  color: SwatchColor|null,
+};
+
 export type Action =
   SelectShapeAction |
   DeselectCurrentShapeAction |
@@ -43,4 +61,7 @@ export type Action =
   TransformCurrentShapeAction |
   RecolorCurrentShapeAction |
   RemoveCurrentShapeAction |
-  DeselectAllAction;
+  DeselectAllAction |
+  AddSwatchAction |
+  SelectSwatchAction |
+  SelectSwatchSolidColorAction;

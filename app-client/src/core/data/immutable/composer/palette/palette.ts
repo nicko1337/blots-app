@@ -18,7 +18,7 @@ export default class Palette {
     );
   }
 
-  withSelSwatch(selSwatch: Swatch): Palette {
+  withSelSwatch(selSwatch: Swatch|null): Palette {
     return new Palette(
       this.swatches,
       selSwatch,
@@ -26,11 +26,19 @@ export default class Palette {
     );
   }
 
-  withSelColor(selColor: SwatchColor): Palette {
+  withSelColor(selColor: SwatchColor|null): Palette {
     return new Palette(
       this.swatches,
       this.selSwatch,
       selColor,
+    );
+  }
+
+  clone(): Palette {
+    return new Palette(
+      this.swatches,
+      this.selSwatch,
+      this.selColor,
     );
   }
 };
