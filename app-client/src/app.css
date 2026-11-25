@@ -8,6 +8,11 @@
   color: var(--text-color);
 }
 
+h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
 .round-content {
   border-radius: 1.25rem;
 }

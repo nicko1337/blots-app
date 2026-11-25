@@ -2,7 +2,7 @@ import styles from "./PostCanvas.module.css";
 
 type PostCanvasProps = {
   cssSize: string,
-  ref: any,
+  ref?: any,
 };
 
 export default function PostCanvas({
@@ -10,7 +10,7 @@ export default function PostCanvas({
   ref,
 }: PostCanvasProps) {
   const content = (
-    <canvas ref={ref} className={styles.canvas} style={{ width: cssSize }}></canvas>
+    <canvas ref={ref} className={`bordered-content round-content ${styles.canvas}`} style={{ width: cssSize }}></canvas>
   );
 
   return content;

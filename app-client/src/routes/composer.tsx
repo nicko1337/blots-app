@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
-import PostCanvas from "~/components/composer/post/PostCanvas";
+import ComposerElem from "~/components/composer/Composer";
 import { reduce } from "~/core/canvas/composer/reducer/io/reducer";
 import { addKeyEventListenerRecord, addPointerEventListenerRecord, createKeyEventListenerRecord, createPointerEventListenerRecord, removeKeyEventListenerRecord, removePointerEventListenerRecord } from "~/core/canvas/composer/reducer/io/utils";
 import { render } from "~/core/canvas/composer/render";
@@ -114,7 +114,7 @@ export default function Composer() {
   return (
     <>
       <h1>Composer test</h1>
-      <PostCanvas ref={setCanvas} cssSize="500px"></PostCanvas>
+      <ComposerElem cssSize="500px" canvasRef={setCanvas}></ComposerElem>
     </>
   );
 };

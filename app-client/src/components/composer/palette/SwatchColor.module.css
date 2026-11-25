@@ -1,0 +1,15 @@
+.swatchColor {
+  border-radius: 50%;
+  cursor: pointer;
+  width: 100%;
+  aspect-ratio: 1/1;
+  margin: 20px;
+}
+
+.blank {
+  outline: 3px solid var(--accent-color);
+}
+
+.sel {
+  outline: 5px solid #007bed;
+}
