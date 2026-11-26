@@ -6,11 +6,11 @@ import Selection from "./selection";
 
 export default class State<Unit> {
   constructor(
-    public readonly art: Art = Art.from(),
-    public readonly sel: Selection = new Selection(new Palette()),
-    public readonly pipeline: Pipeline|null = null,
-    public readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
-    public readonly isDirty: boolean = false,
+    readonly art: Art = Art.from(),
+    readonly sel: Selection = new Selection(new Palette()),
+    readonly pipeline: Pipeline|null = null,
+    readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
+    readonly isDirty: boolean = false,
   ) {
     // Empty
   }
