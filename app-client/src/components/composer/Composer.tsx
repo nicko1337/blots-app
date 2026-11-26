@@ -68,6 +68,7 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded }: C
     addKeyEventListenerRecord(window, keyRec);
     addPointerEventListenerRecord(canvas, pointerRec);
     document.addEventListener("pointerdown", updateIsArtFocusedByEvent);
+    window.addEventListener("beforeunload", onBeforeUnloadEvent);
 
     // Render initial state
     requestNextRender();
@@ -87,6 +88,7 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded }: C
       removeKeyEventListenerRecord(window, keyRec);
       removePointerEventListenerRecord(canvas, pointerRec);
       document.removeEventListener("pointerdown", updateIsArtFocusedByEvent);
+      window.removeEventListener("beforeunload", onBeforeUnloadEvent);
     };
 
     function setMutCtx(): void {
@@ -102,6 +104,13 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded }: C
 
     function updateIsArtFocusedByEvent(event: Event): void {
       renderStatus.current.isArtFocused = !!canvas && event.target === canvas;
+    }
+
+    function onBeforeUnloadEvent(event: Event): void {
+      // TODO should probably add a flag that the art has been worked on (e.g bg change, new swatch...)
+      if(renderStatus.current.isArtFocused || renderStatus.current.state.art.blots.length > 0) {
+        event.preventDefault();
+      }
     }
   }, [ canvas ]);
 

@@ -30,10 +30,29 @@ export default function Feed() {
     }
   }
 
+  function onComposerDialogClickEvent(event: React.MouseEvent): void {
+    if(event.currentTarget === event.target) {
+      composerDialog?.requestClose();
+    }
+  }
+
+  function onComposerDialogCancelEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
+    // TODO this should check if there's actually unfinished work, like the composer does on page exit
+    if(!confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")) {
+      event.preventDefault();
+    }
+  }
+
   return (
     <main>
-      <dialog ref={setComposerDialog} id="composer-dialog" className="m-auto fixed round-content themed" onClose={() => setComposerKey(composerKey + 1)}>
-        <Composer canvasWidth="500px" isParentRounded={true} key={composerKey}></Composer>
+      <dialog
+        ref={setComposerDialog}
+        id="composer-dialog"
+        className="m-auto fixed round-content themed"
+        onClick={onComposerDialogClickEvent}
+        onCancel={onComposerDialogCancelEvent}
+        onClose={() => setComposerKey(composerKey + 1)}>
+          <Composer canvasWidth="500px" isParentRounded={true} key={composerKey}></Composer>
       </dialog>
       <div className={styles.scrollable}>
         <h1>Blots</h1>
