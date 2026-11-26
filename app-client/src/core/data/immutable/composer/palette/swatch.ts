@@ -2,8 +2,8 @@ import type { Fill } from "../../viz/fill";
 
 export default class Swatch {
   constructor(
-    public readonly colors: SwatchColor[],
-    public readonly id: number,
+    readonly colors: SwatchColor[],
+    readonly id: number,
   ) {
     // Empty
   }
@@ -25,9 +25,9 @@ export default class Swatch {
 
 export class SwatchColor {
   constructor(
-    public readonly fill: Fill,
-    public readonly cssColor: string,
-    public readonly id: number,
+    readonly fill: Fill,
+    readonly cssColor: string,
+    readonly id: number,
   ) {
     // Empty
   }

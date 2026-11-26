@@ -1,7 +1,7 @@
 export default class Length<Unit> {
   constructor(
-    public readonly unit: Unit,
-    public readonly value: number,
+    readonly unit: Unit,
+    readonly value: number,
   ) {
     // Empty
   }

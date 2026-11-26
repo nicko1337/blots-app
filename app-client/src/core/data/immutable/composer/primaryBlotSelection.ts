@@ -7,10 +7,10 @@ type Seniority = "pending" | "fresh" | "historic";
 
 export default class PrimaryBlotSelection {
   constructor(
-    public readonly offset: Point,
-    public readonly mode: Mode,
-    public readonly blot: Blot,
-    public readonly seniority: Seniority,
+    readonly offset: Point,
+    readonly mode: Mode,
+    readonly blot: Blot,
+    readonly seniority: Seniority,
   ) {
     // Empty
   }

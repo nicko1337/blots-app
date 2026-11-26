@@ -4,12 +4,12 @@ import type PrimaryBlotSelection from "./primaryBlotSelection";
 
 export default class Selection {
   constructor(
-    public readonly palette: Palette,
-    public readonly touchStartPoint: Point|null = null,
-    public readonly touchEndPoint: Point|null = null,
-    public readonly primaryBlot: PrimaryBlotSelection|null = null,
-    public readonly nextSwatchId: number = 0,
-    public readonly nextSwatchSolidColorId: number = 0,
+    readonly palette: Palette,
+    readonly touchStartPoint: Point|null = null,
+    readonly touchEndPoint: Point|null = null,
+    readonly primaryBlot: PrimaryBlotSelection|null = null,
+    readonly nextSwatchId: number = 0,
+    readonly nextSwatchSolidColorId: number = 0,
   ) {
     // Empty
   }

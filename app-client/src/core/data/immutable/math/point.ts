@@ -3,8 +3,8 @@ import Field from "../Field";
 
 export default class Point {
   constructor(
-    public readonly xField: Field<number, float.Main>,
-    public readonly yField: Field<number, float.Main>,
+    readonly xField: Field<number, float.Main>,
+    readonly yField: Field<number, float.Main>,
   ) {
     // Empty
   }

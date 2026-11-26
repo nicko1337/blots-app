@@ -1,7 +1,7 @@
 export default class Field<Rep, Canon> {
   constructor(
-    public readonly rep: Rep,
-    public readonly canon: Canon|null,
+    readonly rep: Rep,
+    readonly canon: Canon|null,
   ) {
     // Empty
   }

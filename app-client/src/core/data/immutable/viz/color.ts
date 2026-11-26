@@ -1,6 +1,6 @@
 export default class Srgb8 {
   constructor(
-    public readonly rgb: number, // e.g. 0xff007f for #ff007f
+    readonly rgb: number, // e.g. 0xff007f for #ff007f
   ) {
     // Empty
   }

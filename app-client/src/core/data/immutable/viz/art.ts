@@ -6,8 +6,8 @@ import type { Fill } from "./fill";
 
 export default class Art {
   constructor(
-    public readonly bgFillField: Field<Fill, CanonFill>,
-    public readonly blots: Blot[],
+    readonly bgFillField: Field<Fill, CanonFill>,
+    readonly blots: Blot[],
   ) {
     // Empty
   }

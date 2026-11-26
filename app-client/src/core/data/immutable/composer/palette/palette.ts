@@ -3,9 +3,9 @@ import type Swatch from "./swatch";
 
 export default class Palette {
   constructor(
-    public readonly swatches: Swatch[] = [ ],
-    public readonly selSwatch: Swatch|null = null,
-    public readonly selColor: SwatchColor|null = null,
+    readonly swatches: Swatch[] = [ ],
+    readonly selSwatch: Swatch|null = null,
+    readonly selColor: SwatchColor|null = null,
   ) {
     // Empty
   }

@@ -6,9 +6,9 @@ import type { Shape } from "./shape";
 
 export default class Blot {
   constructor(
-    public readonly origin: Point,
-    public readonly shape: Shape,
-    public readonly fillField: Field<Fill, CanonFill>,
+    readonly origin: Point,
+    readonly shape: Shape,
+    readonly fillField: Field<Fill, CanonFill>,
   ) {
     // Empty
   }

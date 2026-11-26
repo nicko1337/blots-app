@@ -5,7 +5,7 @@ export type Shape = Circle | DummyShape;
 
 export class Circle {
   constructor(
-    public readonly radiusField: Field<number, float.Main>
+    readonly radiusField: Field<number, float.Main>
   ) {
     // Empty
   }
