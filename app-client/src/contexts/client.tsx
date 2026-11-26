@@ -65,8 +65,7 @@ export default function ClientProvider({ children }: ClientProviderProps) {
 
   useEffect(() => {
     const browserClient = getBrowserClient();
-    const appviewService: `${typeof env.appviewService}#${string}` = `${env.appviewService}#blots_appview`;
-    const unauthedAppClient = new LexClient({ service: appviewService });
+    const unauthedAppClient = new LexClient(env.publicAppviewOrigin);
     const readyClient: ReadyClient = {
       state: "ready",
       app: unauthedAppClient,
@@ -125,9 +124,9 @@ export default function ClientProvider({ children }: ClientProviderProps) {
       let appClient: LexClient;
 
       if(!env.dev) {
-        appClient = new LexClient(session, { service: appviewService });
+        appClient = new LexClient(session, { service: `${env.prod!.appviewService}#blots_appview` });
       } else {
-        appClient = new LexClient({ service: env.dev.localAppviewOrigin, headers: { "Blots-Did": session.did } });
+        appClient = new LexClient({ service: env.publicAppviewOrigin, headers: { "Blots-Did": session.did } });
       }
 
       return {
