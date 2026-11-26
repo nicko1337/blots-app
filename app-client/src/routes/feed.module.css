@@ -15,6 +15,14 @@
   margin: 1rem 1rem;
 }
 
+.composerDialog {
+  margin: auto;
+}
+
+.composerDialog::backdrop {
+  background-color: rgba(0%, 0%, 0%, 20%);
+}
+
 @media (width > 600px) {
   .scrollable {
     left: calc(round(nearest, (100dvw - 600px) * 0.5, 1px));

@@ -19,7 +19,7 @@ export default function Palette({ palette, onSwatchClick, onColorClick }: Palett
           selSwatch={palette.selSwatch}
           selColor={palette.selColor}
           onSwatchClick={onSwatchClick}
-          onColorClick={onColorClick}/>
+          onColorClick={onColorClick} />
       )}
     </div>
   );

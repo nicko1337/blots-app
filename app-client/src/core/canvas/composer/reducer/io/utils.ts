@@ -75,9 +75,14 @@ type EventListener = Parameters<typeof HTMLElement['prototype']['addEventListene
 
 export function createKeyEventListener(
   actionName: KeyEventAction['type'],
-  dispatch: (action: Action) => void
+  dispatch: (action: Action) => void,
+  cancelTester?: (event: KeyboardEvent) => boolean,
 ): EventListener {
   return (function(event: KeyboardEvent) {
+    if(cancelTester?.(event)) {
+      return;
+    }
+
     event.preventDefault();
     dispatch({ type: actionName, event });
   }) as ((event: Event) => void);
@@ -85,12 +90,13 @@ export function createKeyEventListener(
 
 export function createKeyEventListenerRecord(
   names: Record<string, KeyEventAction['type']>,
-  dispatch: (action: Action) => void
+  dispatch: (action: Action) => void,
+  cancelTester?: (event: KeyboardEvent) => boolean,
 ): Record<string, EventListener> {
   let result: Record<string, EventListener> = { };
 
   for(let n in names) {
-    result[n] = createKeyEventListener(names[n], dispatch);
+    result[n] = createKeyEventListener(names[n], dispatch, cancelTester);
   }
 
   return result;
@@ -116,9 +122,14 @@ export function removeKeyEventListenerRecord(
 
 export function createPointerEventListener(
   actionName: PointerEventAction['type'],
-  dispatch: (action: Action) => void
+  dispatch: (action: Action) => void,
+  cancelTester?: (event: PointerEvent) => boolean,
 ): EventListener {
   return (function(event: PointerEvent) {
+    if(cancelTester?.(event)) {
+      return;
+    }
+
     event.preventDefault();
     dispatch({ type: actionName, event });
   }) as ((event: Event) => void);
@@ -126,12 +137,13 @@ export function createPointerEventListener(
 
 export function createPointerEventListenerRecord(
   names: Record<string, PointerEventAction['type']>,
-  dispatch: (action: Action) => void
+  dispatch: (action: Action) => void,
+  cancelTester?: (event: PointerEvent) => boolean,
 ): Record<string, EventListener> {
   let result: Record<string, EventListener> = { };
 
   for(let n in names) {
-    result[n] = createPointerEventListener(names[n], dispatch);
+    result[n] = createPointerEventListener(names[n], dispatch, cancelTester);
   }
 
   return result;

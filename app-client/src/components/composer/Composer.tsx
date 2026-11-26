@@ -17,19 +17,24 @@ import type { DatetimeString } from "@atproto/lex";
 
 type ComposerProps = {
   canvasWidth: string,
+  onComplete?: (post: post.Main|null) => void,
+  isParentRounded: boolean,
 };
 
 type RenderStatus<Unit> = {
   requestId: number, // Is zero when no frame is upcoming
   state: State<Unit>,
+  isArtFocused: boolean,
 };
 
-export default function Composer({ canvasWidth }: ComposerProps) {
+export default function Composer({ canvasWidth, onComplete, isParentRounded }: ComposerProps) {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
+  const [ disabledControls, setDisabledControls ] = useState<boolean>(false);
   const [ state, dispatch ] = useReducer(reduce, new State(), initState);
   const renderStatus = useRef<RenderStatus<any>>({
     requestId: 0,
     state,
+    isArtFocused: false,
   });
   const client = useClientContext();
 
@@ -47,7 +52,8 @@ export default function Composer({ canvasWidth }: ComposerProps) {
         "keypress": "key-press",
         "keyup": "key-up",
       },
-      dispatch
+      dispatch,
+      () => !renderStatus.current.isArtFocused,
     );
     const pointerRec = createPointerEventListenerRecord(
       {
@@ -56,11 +62,12 @@ export default function Composer({ canvasWidth }: ComposerProps) {
         "pointercancel": "pointer-cancel",
         "pointerup": "pointer-up",
       },
-      dispatch
+      dispatch,
     );
 
     addKeyEventListenerRecord(window, keyRec);
     addPointerEventListenerRecord(canvas, pointerRec);
+    document.addEventListener("pointerdown", updateIsArtFocusedByEvent);
 
     // Render initial state
     requestNextRender();
@@ -79,6 +86,7 @@ export default function Composer({ canvasWidth }: ComposerProps) {
       resizeObserver.disconnect();
       removeKeyEventListenerRecord(window, keyRec);
       removePointerEventListenerRecord(canvas, pointerRec);
+      document.removeEventListener("pointerdown", updateIsArtFocusedByEvent);
     };
 
     function setMutCtx(): void {
@@ -90,6 +98,10 @@ export default function Composer({ canvasWidth }: ComposerProps) {
         type: "set-mut-ctx",
         mutCtx: getDrawingContext(canvas),
       });
+    }
+
+    function updateIsArtFocusedByEvent(event: Event): void {
+      renderStatus.current.isArtFocused = !!canvas && event.target === canvas;
     }
   }, [ canvas ]);
 
@@ -119,7 +131,6 @@ export default function Composer({ canvasWidth }: ComposerProps) {
   }
 
   function onColorClick(event: React.MouseEvent, color: SwatchColor): void {
-    
     dispatch({
       type: "select-swatch-color",
       color,
@@ -139,7 +150,18 @@ export default function Composer({ canvasWidth }: ComposerProps) {
     };
 
     post.main.check(record);
-    client.pds!.create(post.main, record);
+    setDisabledControls(true);
+    client.pds!.create(post.main, record)
+      .then(() => {
+        if(onComplete) {
+          // Note that the catch handler will execute if this callback throws an error
+          onComplete(record);
+        }
+      })
+      .catch(err => {
+        alert(err);
+        setDisabledControls(false);
+      });
   }
 
   function isAwaitingRender(): boolean {
@@ -171,12 +193,18 @@ export default function Composer({ canvasWidth }: ComposerProps) {
 
   return (
     <div className="flex-row lg:flex-col" style={{ width: canvasWidth }}>
-      <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
+      <div className={`relative round-content ${isParentRounded ? "rounded-tl-none rounded-tr-none" : ""}`}>
+        <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
+        {/* TODO center this vertically */}
+        <div className={`absolute text-white text-center top-0 w-full h-full align-middle pointer-events-none 
+          ${state.art.blots.length === 0 && !state.sel.primaryBlot ? "" : "invisible"}`}>Click and drag to draw!</div>
+      </div>
       <Controls
         state={state}
         onSwatchClick={onSwatchClick}
         onColorClick={onColorClick}
-        onPostClick={onPostClick} />
+        onPostClick={onPostClick}
+        disabled={disabledControls} />
     </div>
   );
 };

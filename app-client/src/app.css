@@ -2,14 +2,18 @@
 
 @theme {
   --color-bg: black;
-  --color-inactive: rgba(50%, 50%, 50%, 18%);
-  --color-ready: rgba(50%, 50%, 50%, 50%);
+  --color-inactive: rgb(18%, 18%, 18%);
+  --color-ready: rgb(25%, 25%, 25%);
   --color-active: #007bed;
   --color-text: white;
 }
 
-:root {
+@utility themed {
   @apply bg-bg text-text;
+}
+
+:root {
+  @apply themed;
 }
 
 h1 {
