@@ -1,15 +1,16 @@
+import React, { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router";
+import Composer from "~/components/composer/Composer";
 import Post from "~/components/feed/Post";
 import { useClientContext } from "~/contexts/client";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
 import styles from "./feed.module.css";
-import React, { useEffect, useState } from "react";
-import Composer from "~/components/composer/Composer";
-import { useNavigate } from "react-router";
 
 export default function Feed() {
   const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|undefined>();
   const [ composerDialog, setComposerDialog ] = useState<HTMLDialogElement|null>(null);
   const [ composerKey, setComposerKey ] = useState<number>(0); // To completely reset the composer every time the modal closes
+  const isDirty = useRef<boolean>(false);
   const authClient = useClientContext();
   const nav = useNavigate();
 
@@ -37,10 +38,14 @@ export default function Feed() {
   }
 
   function onComposerDialogCancelEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
-    // TODO this should check if there's actually unfinished work, like the composer does on page exit
-    if(!confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")) {
+    if(isDirty.current && !confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")) {
       event.preventDefault();
     }
+  }
+
+  function resetComposer(): void {
+    setComposerKey(composerKey + 1);
+    isDirty.current = false;
   }
 
   return (
@@ -51,8 +56,8 @@ export default function Feed() {
         className="m-auto round-content themed"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
-        onClose={() => setComposerKey(composerKey + 1)}>
-          <Composer canvasWidth="500px" isParentRounded={true} key={composerKey}></Composer>
+        onClose={() => void resetComposer()}>
+          <Composer canvasWidth="500px" isParentRounded={true} key={composerKey} isDirty={isDirty}></Composer>
       </dialog>
       <div className={styles.scrollable}>
         <h1>Blots</h1>

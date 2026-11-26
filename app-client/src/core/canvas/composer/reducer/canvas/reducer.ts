@@ -50,11 +50,13 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         )
       );
 
-      return state.withArt(
-        state.art.withBlots(
-          withPushed(state.art.blots, state.sel.primaryBlot!.blot)
+      return state
+        .withArt(
+          state.art.withBlots(
+            withPushed(state.art.blots, state.sel.primaryBlot!.blot)
+          )
         )
-      );
+        .withIsDirty(true);
 
     case "add-swatch": {
       let swatch = action.swatch.withId(state.sel.nextSwatchId);
@@ -67,6 +69,7 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         );
       }
 
+      // TODO don't call this reducer on init so we can set isDirty here
       return state
         .withSel(
           state.sel.withPalette(

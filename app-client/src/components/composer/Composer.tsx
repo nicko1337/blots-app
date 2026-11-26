@@ -19,6 +19,7 @@ type ComposerProps = {
   canvasWidth: string,
   onComplete?: (post: post.Main|null) => void,
   isParentRounded: boolean,
+  isDirty: React.RefObject<boolean>,
 };
 
 type RenderStatus<Unit> = {
@@ -27,7 +28,7 @@ type RenderStatus<Unit> = {
   isArtFocused: boolean,
 };
 
-export default function Composer({ canvasWidth, onComplete, isParentRounded }: ComposerProps) {
+export default function Composer({ canvasWidth, onComplete, isParentRounded, isDirty }: ComposerProps) {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
   const [ disabledControls, setDisabledControls ] = useState<boolean>(false);
   const [ state, dispatch ] = useReducer(reduce, new State(), initState);
@@ -107,8 +108,7 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded }: C
     }
 
     function onBeforeUnloadEvent(event: Event): void {
-      // TODO should probably add a flag that the art has been worked on (e.g bg change, new swatch...)
-      if(renderStatus.current.isArtFocused || renderStatus.current.state.art.blots.length > 0) {
+      if(isDirty.current) {
         event.preventDefault();
       }
     }
@@ -117,6 +117,7 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded }: C
   useEffect(() => {
     requestNextRender();
     renderStatus.current.state = state;
+    isDirty.current = state.isDirty;
   }, [ state ]);
 
   function initState(state: State<any>): State<any> {

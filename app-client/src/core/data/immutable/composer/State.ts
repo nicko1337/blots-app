@@ -10,16 +10,18 @@ export default class State<Unit> {
     public readonly sel: Selection = new Selection(new Palette()),
     public readonly pipeline: Pipeline|null = null,
     public readonly metrics: Metrics<Unit> = Metrics.fromEmpty<Unit>(),
+    public readonly isDirty: boolean = false,
   ) {
     // Empty
   }
 
-  withArt(canvas: Art): State<Unit> {
+  withArt(art: Art): State<Unit> {
     return new State(
-      canvas,
+      art,
       this.sel,
       this.pipeline,
       this.metrics,
+      this.isDirty,
     );
   }
 
@@ -29,6 +31,7 @@ export default class State<Unit> {
       sel,
       this.pipeline,
       this.metrics,
+      this.isDirty,
     );
   }
 
@@ -38,6 +41,7 @@ export default class State<Unit> {
       this.sel,
       pipeline,
       this.metrics,
+      this.isDirty,
     );
   }
 
@@ -47,6 +51,17 @@ export default class State<Unit> {
       this.sel,
       this.pipeline,
       metrics,
+      this.isDirty,
+    );
+  }
+
+  withIsDirty(isDirty: boolean): State<Unit> {
+    return new State(
+      this.art,
+      this.sel,
+      this.pipeline,
+      this.metrics,
+      isDirty,
     );
   }
 
@@ -56,6 +71,7 @@ export default class State<Unit> {
       this.sel,
       this.pipeline,
       this.metrics,
+      this.isDirty,
     );
   }
 };
