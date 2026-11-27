@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postinstall": "npm run lex:install",
+    "prebuild": "npm run lex:build",
     "build": "react-router build",
     "dev": "react-router dev",
     "start": "cross-env HOST=127.0.0.1 PORT=80 react-router-serve ./build/server/index.js",

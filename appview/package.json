@@ -6,6 +6,8 @@
   "type": "module",
   "main": "src/app.ts",
   "scripts": {
+    "postinstall": "npm run lex:install",
+    "prebuild": "npm run lex:build",
     "dev": "tsx watch --env-file ./.env.development src/app.ts",
     "start": "tsx src/app.ts",
     "typecheck": "tsc",
