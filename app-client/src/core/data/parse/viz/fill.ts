@@ -1,7 +1,7 @@
 import type { $Typed, Unknown$TypedObject } from "@atproto/lex";
 import { color } from "~/lexicons/app/blots/viz";
-import Srgb8 from "../../immutable/viz/color";
-import type { Fill } from "../../immutable/viz/fill";
+import Srgb8 from "../../immutable/viz/color/Srgb8";
+import type { Fill } from "../../immutable/viz/Fill";
 import FieldParser from "../FieldParser";
 import { Srgb8Parser } from "./color";
 

@@ -1,6 +1,6 @@
-import type Point from "../math/point";
-import type Palette from "./palette/palette";
-import type PrimaryBlotSelection from "./primaryBlotSelection";
+import type Point from "../math/Point";
+import type Palette from "./palette/Palette";
+import type PrimaryBlotSelection from "./PrimaryBlotSelection";
 
 export default class Selection {
   constructor(
@@ -9,7 +9,7 @@ export default class Selection {
     readonly touchEndPoint: Point|null = null,
     readonly primaryBlot: PrimaryBlotSelection|null = null,
     readonly nextSwatchId: number = 0,
-    readonly nextSwatchSolidColorId: number = 0,
+    readonly nextSwatchColorId: number = 0,
   ) {
     // Empty
   }
@@ -21,7 +21,7 @@ export default class Selection {
       this.touchEndPoint,
       this.primaryBlot,
       this.nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 
@@ -32,7 +32,7 @@ export default class Selection {
       this.touchEndPoint,
       this.primaryBlot,
       this.nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 
@@ -43,7 +43,7 @@ export default class Selection {
       touchEndPoint,
       this.primaryBlot,
       this.nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 
@@ -54,7 +54,7 @@ export default class Selection {
       this.touchEndPoint,
       primaryBlot,
       this.nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 
@@ -65,18 +65,18 @@ export default class Selection {
       this.touchEndPoint,
       this.primaryBlot,
       nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 
-  withNextSwatchSolidColorId(nextSwatchSolidColorId: number): Selection {
+  withNextSwatchColorId(nextSwatchColorId: number): Selection {
     return new Selection(
       this.palette,
       this.touchStartPoint,
       this.touchEndPoint,
       this.primaryBlot,
       this.nextSwatchId,
-      nextSwatchSolidColorId,
+      nextSwatchColorId,
     );
   }
 
@@ -87,7 +87,7 @@ export default class Selection {
       this.touchEndPoint,
       this.primaryBlot,
       this.nextSwatchId,
-      this.nextSwatchSolidColorId,
+      this.nextSwatchColorId,
     );
   }
 };

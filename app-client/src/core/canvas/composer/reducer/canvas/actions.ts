@@ -1,9 +1,9 @@
-import type { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
-import type Swatch from "~/core/data/immutable/composer/palette/swatch";
-import type PrimaryBlotSelection from "~/core/data/immutable/composer/primaryBlotSelection";
-import type Point from "~/core/data/immutable/math/point";
-import type Blot from "~/core/data/immutable/viz/blot";
-import type Color from "~/core/data/immutable/viz/color";
+import type Swatch from "~/core/data/immutable/composer/palette/Swatch";
+import type SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
+import type PrimaryBlotSelection from "~/core/data/immutable/composer/PrimaryBlotSelection";
+import type Point from "~/core/data/immutable/math/Point";
+import type Blot from "~/core/data/immutable/viz/Blot";
+import type Color from "~/core/data/immutable/viz/color/Srgb8";
 
 export type SelectShapeAction = {
   type: "select-shape",
@@ -49,7 +49,7 @@ export type SelectSwatchAction = {
   swatch: Swatch|null,
 };
 
-export type SelectSwatchSolidColorAction = {
+export type SelectSwatchColorAction = {
   type: "select-swatch-color",
   color: SwatchColor|null,
 };
@@ -64,4 +64,4 @@ export type Action =
   DeselectAllAction |
   AddSwatchAction |
   SelectSwatchAction |
-  SelectSwatchSolidColorAction;
+  SelectSwatchColorAction;

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { render } from "~/core/canvas/composer/render";
 import type { DrawingContext } from "~/core/canvas/composer/types";
-import Pipeline from "~/core/data/immutable/composer/pipeline";
-import State from "~/core/data/immutable/composer/state";
-import { ZoomTransform } from "~/core/data/immutable/math/transform";
-import type Canvas from "~/core/data/immutable/viz/art";
+import Pipeline from "~/core/data/immutable/composer/Pipeline";
+import State from "~/core/data/immutable/composer/State";
+import ZoomTransform from "~/core/data/immutable/math/transform/ZoomTransform";
+import type Canvas from "~/core/data/immutable/viz/Art";
 
 type ArtworkCanvasProps = {
   canvas?: Canvas;

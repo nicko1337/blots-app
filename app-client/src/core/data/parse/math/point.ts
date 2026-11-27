@@ -1,5 +1,5 @@
 import { point } from "~/lexicons/app/blots/math";
-import Point from "../../immutable/math/point";
+import Point from "../../immutable/math/Point";
 import Parser from "../Parser";
 import { FloatParser } from "./float";
 

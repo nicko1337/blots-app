@@ -1,9 +1,7 @@
 import type { float } from "~/lexicons/app/blots/math";
-import Field from "../Field";
+import Field from "../../Field";
 
-export type Shape = Circle | DummyShape;
-
-export class Circle {
+export default class Circle {
   constructor(
     readonly radiusField: Field<number, float.Main>
   ) {
@@ -33,9 +31,4 @@ export class Circle {
       Field.fromRep(radius),
     );
   }
-};
-
-// Exists solely to test the shape type
-export class DummyShape {
-  // Empty
 };

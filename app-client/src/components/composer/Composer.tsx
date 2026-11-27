@@ -1,9 +1,9 @@
 import type React from "react";
 import { useEffect, useReducer, useRef, useState } from "react";
-import State from "~/core/data/immutable/composer/state";
-import Swatch from "~/core/data/immutable/composer/palette/swatch";
-import { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
-import Srgb8 from "~/core/data/immutable/viz/color";
+import State from "~/core/data/immutable/composer/State";
+import Swatch from "~/core/data/immutable/composer/palette/Swatch";
+import SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
+import Srgb8 from "~/core/data/immutable/viz/color/Srgb8";
 import PostCanvas from "./post/PostCanvas";
 import { render } from "~/core/canvas/composer/render";
 import { addKeyEventListenerRecord, addPointerEventListenerRecord, createKeyEventListenerRecord, createPointerEventListenerRecord, removeKeyEventListenerRecord, removePointerEventListenerRecord } from "~/core/canvas/composer/reducer/io/utils";

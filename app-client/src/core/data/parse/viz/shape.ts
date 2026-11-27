@@ -1,6 +1,7 @@
 import type { $Typed, Unknown$TypedObject } from "@atproto/lex";
 import { shape } from "~/lexicons/app/blots/viz";
-import { Circle, DummyShape, type Shape } from "../../immutable/viz/shape";
+import { DummyShape, type Shape } from "../../immutable/viz/Shape";
+import Circle from "../../immutable/viz/shape/Circle";
 import Parser from "../Parser";
 import { FloatParser } from "../math/float";
 

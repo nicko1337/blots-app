@@ -1,16 +1,7 @@
-import Point from "./point";
+import Point from "../Point";
+import type Transform from "../Transform";
 
-export default interface Transform {
-  transformGlobalPointToLocal(pt: Point): Point;
-
-  transformLocalPointToGlobal(pt: Point): Point;
-
-  transformGlobalLengthToLocal(length: number): number;
-
-  transformLocalLengthToGlobal(length: number): number;
-};
-
-export class ZoomTransform implements Transform {
+export default class ZoomTransform implements Transform {
   constructor(
     readonly level: number,
   ) {

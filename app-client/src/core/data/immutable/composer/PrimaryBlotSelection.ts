@@ -1,5 +1,5 @@
-import type Point from "../math/point";
-import type Blot from "../viz/blot";
+import type Point from "../math/Point";
+import type Blot from "../viz/Blot";
 
 type Mode = "idle" | "size" | "translate";
 

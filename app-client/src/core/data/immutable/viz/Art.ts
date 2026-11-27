@@ -1,8 +1,8 @@
 import type { CanonFill } from "../../parse/viz/fill";
 import Field from "../Field";
-import type Blot from "./blot";
-import Srgb8 from "./color";
-import type { Fill } from "./fill";
+import type Blot from "./Blot";
+import Srgb8 from "./color/Srgb8";
+import type { Fill } from "./Fill";
 
 export default class Art {
   constructor(

@@ -1,13 +1,13 @@
-import type SwatchData from "~/core/data/immutable/composer/palette/swatch";
-import { type SwatchColor as SwatchSolidColorData } from "~/core/data/immutable/composer/palette/swatch";
+import type SwatchData from "~/core/data/immutable/composer/palette/Swatch";
+import type SwatchColorData from "~/core/data/immutable/composer/palette/SwatchColor";
 import Palette from "./palette/Palette";
 import { useClientContext } from "~/contexts/client";
-import type State from "~/core/data/immutable/composer/state";
+import type State from "~/core/data/immutable/composer/State";
 
 type ControlsProps = {
   state: State<any>,
   onSwatchClick?: (event: React.MouseEvent, swatch: SwatchData) => void,
-  onColorClick?: (event: React.MouseEvent, color: SwatchSolidColorData) => void,
+  onColorClick?: (event: React.MouseEvent, color: SwatchColorData) => void,
   onPostClick?: React.MouseEventHandler,
   disabled?: boolean,
 };

@@ -1,7 +1,7 @@
-import type Pipeline from "~/core/data/immutable/composer/pipeline";
-import type State from "~/core/data/immutable/composer/state";
-import type Blot from "~/core/data/immutable/viz/blot";
-import { Circle } from "~/core/data/immutable/viz/shape";
+import type Pipeline from "~/core/data/immutable/composer/Pipeline";
+import type State from "~/core/data/immutable/composer/State";
+import type Blot from "~/core/data/immutable/viz/Blot";
+import Circle from "~/core/data/immutable/viz/shape/Circle";
 import { OUTLINE_WIDTH } from "./reducer/io/lengths";
 
 function getCtx(state: State<any>): typeof Pipeline['prototype']['mutCtx'] {

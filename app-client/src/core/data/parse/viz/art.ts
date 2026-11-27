@@ -1,5 +1,5 @@
 import { art } from "~/lexicons/app/blots/viz";
-import Canvas from "../../immutable/viz/art";
+import Canvas from "../../immutable/viz/Art";
 import Parser from "../Parser";
 import BlotParser from "./blot";
 import FillParser from "./fill";

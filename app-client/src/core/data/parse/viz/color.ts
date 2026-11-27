@@ -1,5 +1,5 @@
 import { color } from "~/lexicons/app/blots/viz";
-import Srgb8 from "../../immutable/viz/color";
+import Srgb8 from "../../immutable/viz/color/Srgb8";
 import FieldParser from "../FieldParser";
 
 export class Srgb8Parser extends FieldParser<Srgb8, color.Srgb8> {

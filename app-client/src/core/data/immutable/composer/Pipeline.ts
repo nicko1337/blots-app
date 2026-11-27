@@ -1,5 +1,5 @@
 import type { DrawingContext } from "~/core/canvas/composer/types";
-import type Transform from "../math/transform";
+import type Transform from "../math/Transform";
 
 export default class Pipeline {
   constructor(

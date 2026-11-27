@@ -1,13 +1,13 @@
-import type { SwatchColor as SwatchSolidColorData } from "~/core/data/immutable/composer/palette/swatch";
+import type SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
 import style from "./SwatchSolidColor.module.css";
 
-type SwatchSolidColorProps = {
-  swatchColor: SwatchSolidColorData,
-  selColor: SwatchSolidColorData|null,
-  onClick?: (event: React.MouseEvent, color: SwatchSolidColorData) => void,
+type SwatchColorProps = {
+  swatchColor: SwatchColor,
+  selColor: SwatchColor|null,
+  onClick?: (event: React.MouseEvent, color: SwatchColor) => void,
 };
 
-export default function SwatchSolidColor({ swatchColor, selColor, onClick }: SwatchSolidColorProps) {
+export default function SwatchSolidColor({ swatchColor, selColor, onClick }: SwatchColorProps) {
   const onClickEvent = onClick ? (event: React.MouseEvent) => { event.stopPropagation(); onClick(event, swatchColor); } : undefined;
 
   return (

@@ -1,4 +1,4 @@
-import type Canvas from "~/core/data/immutable/viz/art";
+import type Canvas from "~/core/data/immutable/viz/Art";
 import ArtParser from "~/core/data/parse/viz/art";
 import type { PostView } from "~/lexicons/app/blots/gallery/listGlobalGallery.defs";
 import type { post } from "~/lexicons/app/blots/work";

@@ -1,5 +1,5 @@
-import type { SwatchColor } from "./swatch";
-import type Swatch from "./swatch";
+import type Swatch from "./Swatch";
+import type SwatchColor from "./SwatchColor";
 
 export default class Palette {
   constructor(

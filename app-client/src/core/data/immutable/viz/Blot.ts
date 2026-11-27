@@ -1,8 +1,8 @@
 import type { CanonFill } from "../../parse/viz/fill";
 import Field from "../Field";
-import type Point from "../math/point";
-import type { Fill } from "./fill";
-import type { Shape } from "./shape";
+import type Point from "../math/Point";
+import type { Fill } from "./Fill";
+import type { Shape } from "./Shape";
 
 export default class Blot {
   constructor(

@@ -1,5 +1,5 @@
 import { blot } from "~/lexicons/app/blots/viz";
-import Blot from "../../immutable/viz/blot";
+import Blot from "../../immutable/viz/Blot";
 import Parser from "../Parser";
 import PointParser from "../math/point";
 import FillParser from "./fill";

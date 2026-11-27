@@ -74,4 +74,4 @@ export type Action =
   SetMutCtxAction |
   superActions.AddSwatchAction |
   superActions.SelectSwatchAction |
-  superActions.SelectSwatchSolidColorAction;
+  superActions.SelectSwatchColorAction;

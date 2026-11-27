@@ -1,7 +1,7 @@
-import Point from "~/core/data/immutable/math/point";
-import type Transform from "~/core/data/immutable/math/transform";
-import type Blot from "~/core/data/immutable/viz/blot";
-import { Circle } from "~/core/data/immutable/viz/shape";
+import Point from "~/core/data/immutable/math/Point";
+import type Transform from "~/core/data/immutable/math/Transform";
+import type Blot from "~/core/data/immutable/viz/Blot";
+import Circle from "~/core/data/immutable/viz/shape/Circle";
 import { getDistanceFromPoints } from "../../utils";
 import type { Action, KeyEventAction, PointerEventAction } from "./actions";
 

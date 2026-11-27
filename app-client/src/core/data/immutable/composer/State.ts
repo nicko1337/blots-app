@@ -1,8 +1,8 @@
-import Art from "../viz/art";
-import Metrics from "./metrics";
-import Palette from "./palette/palette";
-import type Pipeline from "./pipeline";
-import Selection from "./selection";
+import Art from "../viz/Art";
+import Metrics from "./Metrics";
+import Palette from "./palette/Palette";
+import type Pipeline from "./Pipeline";
+import Selection from "./Selection";
 
 export default class State<Unit> {
   constructor(

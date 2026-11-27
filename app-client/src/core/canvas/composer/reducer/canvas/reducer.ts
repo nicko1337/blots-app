@@ -1,12 +1,12 @@
-import PrimaryBlotSelection from "~/core/data/immutable/composer/primaryBlotSelection";
-import State from "~/core/data/immutable/composer/state";
-import Point from "~/core/data/immutable/math/point";
-import { Circle } from "~/core/data/immutable/viz/shape";
+import PrimaryBlotSelection from "~/core/data/immutable/composer/PrimaryBlotSelection";
+import State from "~/core/data/immutable/composer/State";
+import type SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
+import Point from "~/core/data/immutable/math/Point";
+import type { Fill } from "~/core/data/immutable/viz/Fill";
+import Circle from "~/core/data/immutable/viz/shape/Circle";
 import { withPushed, withRemoved, withReplaced } from "~/core/data/utils/arrayUtils";
 import { getDistanceFromPoints } from "../../utils";
 import * as actions from "./actions";
-import type { SwatchColor } from "~/core/data/immutable/composer/palette/swatch";
-import type { Fill } from "~/core/data/immutable/viz/fill";
 
 export function reduce(state: State<any>, action: actions.Action): State<any> {
   switch(action.type) {
