@@ -1,8 +1,8 @@
 import { Server } from "@atproto/xrpc-server";
-import { XrpcQuery, XrpcQueryContext, XrpcQueryHandler } from "./types/xrpcQuery";
-import { LexiconDoc } from "@atproto/lexicon";
+import { type XrpcQuery, type XrpcQueryContext, type XrpcQueryHandler } from "./types/xrpcQuery";
+import { type LexiconDoc } from "@atproto/lexicon";
 import { Kysely } from "kysely";
-import { Database } from "../db/schema/Database";
+import { type Database } from "../db/schema/Database";
 
 export default class XrpcApi {
   constructor(
@@ -24,7 +24,7 @@ export default class XrpcApi {
         raw,
         db: this.db,
       };
-      const output = await handler(ctx);
+      const output = await handler(ctx).catch(console.error);
 
       // Check for errors for debugging purposes
       // This is redundant, but xrpc-server doesn't log the errors itself
