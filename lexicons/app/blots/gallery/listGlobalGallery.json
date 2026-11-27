@@ -11,7 +11,8 @@
         "properties": {
           "cursor": {
             "type": "string",
-            "description": "The cursor to fetch the next posts from."
+            "description": "The cursor to fetch the next posts from.",
+            "maxLength": 100
           },
           "limit": {
             "type": "integer",

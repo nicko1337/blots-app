@@ -12,7 +12,7 @@ type $nsid = typeof $nsid;
 
 export { $nsid };
 
-export const $params = /*#__PURE__*/ l.params({"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string()),"limit":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.withDefault(/*#__PURE__*/ l.integer({"minimum":1,"maximum":50}), 10))});
+export const $params = /*#__PURE__*/ l.params({"cursor":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({"maxLength":100})),"limit":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.withDefault(/*#__PURE__*/ l.integer({"minimum":1,"maximum":50}), 10))});
 
 export type $Params = l.InferOutput<typeof $params>;
 
