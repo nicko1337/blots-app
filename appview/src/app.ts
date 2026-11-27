@@ -3,7 +3,7 @@ import express from "express";
 import { Kysely, PostgresDialect } from "kysely";
 import { Pool } from "pg";
 import { cidForLex, RecordSchema } from "@atproto/lex";
-import { Infer, isDidString } from "@atproto/lex-schema";
+import { type Infer, isDidString } from "@atproto/lex-schema";
 import { Tap, LexIndexer } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
 import * as xrpc from "./api/xrpc";
@@ -13,7 +13,7 @@ import { getMigrator } from "./db/migrate";
 import * as lex from "./lexicons";
 import XrpcApi from "./api/XrpcApi";
 import { DirectIngester } from "./ingester/DirectIngester";
-import { Did } from "./api/types/did";
+import { type Did } from "./api/types/did";
 
 // Init env
 const DEPLOYMENT = process.env.DEPLOYMENT;
