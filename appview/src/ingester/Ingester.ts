@@ -1,4 +1,4 @@
-import { Did } from "../api/types/did";
+import { type Did } from "../api/types/did";
 import { profile } from "../lexicons/app/blots/actor";
 import { post } from "../lexicons/app/blots/work";
 

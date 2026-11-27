@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { LexiconDoc } from "@atproto/lexicon";
+import { type LexiconDoc } from "@atproto/lexicon";
 
 async function readLexiconDocsInDir(basePath: string, joinNsid: (child: string) => string): Promise<LexiconDoc[]> {
   const ents = await readdir(basePath, { withFileTypes: true });
