@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import ComposerElem from "~/components/composer/Composer";
 
-export default function Composer() {
+export default function ComposerTest() {
   const isDirty = useRef<boolean>(false);
 
   return (

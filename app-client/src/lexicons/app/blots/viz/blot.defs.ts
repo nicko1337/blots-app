@@ -4,8 +4,8 @@
 
 import { l } from '@atproto/lex'
 import * as MathPoint from './..\\math\\point.defs.js'
-import * as VizShape from './shape.defs.js'
 import * as VizColor from './color.defs.js'
+import * as VizShape from './shape.defs.js'
 
 const $nsid = 'app.blots.viz.blot'
 

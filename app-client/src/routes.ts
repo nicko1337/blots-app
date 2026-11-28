@@ -15,6 +15,6 @@ export default [
   route(SIGNIN_CALLBACK_PATHNAME, "routes/sign-in/callback.tsx"),
   route("/profile/:id/post/:rkey", "routes/profile/post.tsx"),
 
-  route("/login-test", "routes/home.tsx"),
-  route("/composer-test", "routes/composer.tsx"),
+  route("/login-test", "routes/login-test.tsx"),
+  route("/composer-test", "routes/composer-test.tsx"),
 ] satisfies RouteConfig;

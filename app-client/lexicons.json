@@ -1,17 +1,12 @@
 {
   "version": 1,
   "lexicons": [
-    "com.atproto.repo.strongRef",
-    "com.atproto.sync.getLatestCommit"
+    "com.atproto.repo.strongRef"
   ],
   "resolutions": {
     "com.atproto.repo.strongRef": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.repo.strongRef",
       "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
-    },
-    "com.atproto.sync.getLatestCommit": {
-      "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.sync.getLatestCommit",
-      "cid": "bafyreifewzvfus7z6rnmtv74lpulhldvikqmhzepwqdlaqmhllgyg4oejq"
     }
   }
 }

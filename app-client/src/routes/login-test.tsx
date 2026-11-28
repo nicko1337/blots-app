@@ -1,9 +1,10 @@
 import React from "react";
+import { XrpcResponseError } from "@atproto/lex";
 import { useClientContext, type Client } from "~/contexts/client";
-import * as com from "../lexicons/com";
-import "./home.css";
+import * as app from "../lexicons/app";
+import "./login-test.css";
 
-export default function Home() {
+export default function LoginTest() {
   const authClient = useClientContext();
 
   function onFormSubmitEvent(event: React.SubmitEvent, authClient: Client) {
@@ -20,11 +21,20 @@ export default function Home() {
       .catch(err => alert(err + "\nfrom authClient.signIn"));
   }
 
-  function alertCommit(authClient: Client): void {
-    authClient.pds?.call(com.atproto.sync.getLatestCommit, {
-      did: authClient.session.did,
-    })
-      .then(({ rev }) => alert(`Last revision: ${rev}`))
+  function checkProfile(authClient: Client): void {
+    authClient.pds?.get(app.blots.actor.profile)
+      .then(value => alert(`Profile revision: ${value.cid ?? "Unknown"}`))
+      .catch(err => {
+        if(err instanceof XrpcResponseError) {
+          if(err.error === "RecordNotFound") {
+            alert("No profile");
+          } else {
+            alert(typeof err.message === "string" ? `${err.error}: ${err.message}` : err.error);
+          }
+        } else {
+          alert(err);
+        }
+      })
   }
 
   function signOut(authClient: Client): void {
@@ -44,7 +54,7 @@ export default function Home() {
               <h2>Session</h2>
               <div>Logged in as: {authClient.session.did}</div>
               <div>
-                <button onClick={() => alertCommit(authClient)}>Alert commit</button>
+                <button onClick={() => checkProfile(authClient)}>Check profile</button>
               </div>
               <div>
                 <button onClick={() => signOut(authClient)}>Log out</button>
