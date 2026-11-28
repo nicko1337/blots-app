@@ -3,9 +3,10 @@ export default Object.freeze({
     // Empty
   },
   prod: !import.meta.env.PROD ? undefined : {
-    appviewService: getVar(assertDid, "APPVIEW_DID"),
+    appviewDid: getVar(assertDid, "APPVIEW_DID"),
   },
-  publicAppviewOrigin: getVar(assertString, "PUBLIC_APPVIEW_ORIGIN"),
+  appviewOrigin: getVar(assertString, "APPVIEW_ORIGIN"),
+  clientOrigin: getVar(assertString, "CLIENT_ORIGIN"),
 });
 
 function getVar<T>(assert: (value: unknown) => asserts value is T, name: string): T {

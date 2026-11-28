@@ -2,9 +2,10 @@ import { Client as LexClient } from "@atproto/lex";
 import { AtprotoDohHandleResolver, BrowserOAuthClient, OAuthSession } from "@atproto/oauth-client-browser";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
+import { getClientMetadata } from "~/clientMetadata";
+import { APPVIEW_SERVICE_ID, SIGNIN_CALLBACK_PATHNAME } from "~/consts";
 import env from "~/env";
 
-const callbackPathname = "/sign-in/callback";
 let browserClient: BrowserOAuthClient|undefined;
 // Use the same promise or else dev mode will try to init twice and not get a good result the second time
 let browserClientInitPromise: ReturnType<BrowserOAuthClient['init']>|undefined;
@@ -14,17 +15,7 @@ function getBrowserClient(): BrowserOAuthClient {
     /* The BrowserOAuthClient constructor uses indexedDB, so don't run it at the
      * module level or else it'll run on the server. */
     browserClient = new BrowserOAuthClient({
-      clientMetadata: {
-        "scope": "atproto transition:generic",
-        "redirect_uris": [ `http://127.0.0.1:3000${callbackPathname}` ],
-        "client_id": `http://localhost?redirect_uri=http://127.0.0.1:3000${callbackPathname}&scope=atproto%20transition:generic`,
-        "client_name": "Test app",
-        "response_types": [ "code" ],
-        "grant_types": [ "authorization_code", "refresh_token" ],
-        "token_endpoint_auth_method": "none",
-        "application_type": "native",
-        "dpop_bound_access_tokens": true
-      },
+      clientMetadata: getClientMetadata(env.clientOrigin) as any,
       handleResolver: new AtprotoDohHandleResolver({ dohEndpoint: "https://dns.google/resolve" }),
     });
   }
@@ -65,14 +56,14 @@ export default function ClientProvider({ children }: ClientProviderProps) {
 
   useEffect(() => {
     const browserClient = getBrowserClient();
-    const unauthedAppClient = new LexClient(env.publicAppviewOrigin);
+    const unauthedAppClient = new LexClient(env.appviewOrigin);
     const readyClient: ReadyClient = {
       state: "ready",
       app: unauthedAppClient,
       signIn,
     };
 
-    if(window.location.pathname === callbackPathname) { // Kinda jank, but only renders once
+    if(window.location.pathname === SIGNIN_CALLBACK_PATHNAME) { // Kinda jank, but only renders once
       let state: string|null = null;
 
       /* Don't use initCallback in case the user manually navigates here. The callback could
@@ -124,9 +115,9 @@ export default function ClientProvider({ children }: ClientProviderProps) {
       let appClient: LexClient;
 
       if(!env.dev) {
-        appClient = new LexClient(session, { service: `${env.prod!.appviewService}#blots_appview` });
+        appClient = new LexClient(session, { service: `${env.prod!.appviewDid}#${APPVIEW_SERVICE_ID}` });
       } else {
-        appClient = new LexClient({ service: env.publicAppviewOrigin, headers: { "Blots-Did": session.did } });
+        appClient = new LexClient({ service: env.appviewOrigin, headers: { "Blots-Did": session.did } });
       }
 
       return {

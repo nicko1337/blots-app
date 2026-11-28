@@ -7,6 +7,8 @@ import {
 export default [
   index("routes/index.tsx"),
 
+  route("client-metadata.json", "routes/client-metadata.tsx"),
+
   route("home", "routes/feed.tsx"),
   route("sign-in", "routes/sign-in/index.tsx"),
   route("sign-in/callback", "routes/sign-in/callback.tsx"),
