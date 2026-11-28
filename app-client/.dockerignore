@@ -2,6 +2,5 @@
 .env.*
 .react-router
 build
-lexicons
 node_modules
 README.md
