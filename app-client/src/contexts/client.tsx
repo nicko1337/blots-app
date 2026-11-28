@@ -2,7 +2,7 @@ import { Client as LexClient } from "@atproto/lex";
 import { AtprotoDohHandleResolver, BrowserOAuthClient, OAuthSession } from "@atproto/oauth-client-browser";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { getClientMetadata } from "~/clientMetadata";
+import { getOauthClientMetadata } from "~/oauthClientMetadata";
 import { APPVIEW_SERVICE_ID, SIGNIN_CALLBACK_PATHNAME } from "~/consts";
 import env from "~/env";
 
@@ -15,7 +15,7 @@ function getBrowserClient(): BrowserOAuthClient {
     /* The BrowserOAuthClient constructor uses indexedDB, so don't run it at the
      * module level or else it'll run on the server. */
     browserClient = new BrowserOAuthClient({
-      clientMetadata: getClientMetadata(env.clientOrigin) as any,
+      clientMetadata: getOauthClientMetadata(env.clientOrigin) as any,
       handleResolver: new AtprotoDohHandleResolver({ dohEndpoint: "https://dns.google/resolve" }),
     });
   }

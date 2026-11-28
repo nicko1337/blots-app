@@ -1,7 +1,7 @@
-import { SIGNIN_CALLBACK_PATHNAME } from "./consts";
+import { OAUTH_CLIENT_METADATA_PATHNAME, SIGNIN_CALLBACK_PATHNAME } from "./consts";
 import env from "./env";
 
-export function getClientMetadata(origin: string) {
+export function getOauthClientMetadata(origin: string) {
   const redirectUri = `${origin}${SIGNIN_CALLBACK_PATHNAME}`;
   const scope = "atproto transition:generic";
 
@@ -9,7 +9,7 @@ export function getClientMetadata(origin: string) {
     "client_id":
       env.dev ?
         `http://localhost?redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scope)}` :
-        `${origin}/client-metadata.json`,
+        `${origin}${OAUTH_CLIENT_METADATA_PATHNAME}`,
     "client_name": "Blots",
     "client_uri": origin,
     // "logo_uri": "https://my-app.com/logo.png",
