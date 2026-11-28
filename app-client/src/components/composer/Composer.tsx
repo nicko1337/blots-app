@@ -203,7 +203,7 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded, isD
 
   return (
     <div className="flex-row lg:flex-col" style={{ width: canvasWidth }}>
-      <div className={`round-content ${isParentRounded ? "rounded-tl-none rounded-tr-none" : ""}`}>
+      <div className={`relative round-content ${isParentRounded ? "rounded-tl-none rounded-tr-none" : ""}`}>
         <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
         {/* TODO center this vertically */}
         <div className={`absolute text-white text-center top-0 w-full h-full align-middle pointer-events-none 
