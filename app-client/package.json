@@ -7,7 +7,7 @@
     "prebuild": "npm run lex:build",
     "build": "react-router build",
     "dev": "react-router dev",
-    "start": "cross-env HOST=127.0.0.1 PORT=80 react-router-serve ./build/server/index.js",
+    "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
     "lex:install": "lex install && cpx ../lexicons/** ./lexicons",
     "lex:update": "lex install --update && cpx ../lexicons/** ./lexicons",
@@ -31,7 +31,6 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "cpx2": "^9.0.3",
-    "cross-env": "^10.1.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "vite": "^8.0.3"

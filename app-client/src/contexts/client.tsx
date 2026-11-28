@@ -16,8 +16,8 @@ function getBrowserClient(): BrowserOAuthClient {
     browserClient = new BrowserOAuthClient({
       clientMetadata: {
         "scope": "atproto transition:generic",
-        "redirect_uris": [ `http://127.0.0.1${callbackPathname}` ],
-        "client_id": `http://localhost?redirect_uri=http://127.0.0.1${callbackPathname}&scope=atproto%20transition:generic`,
+        "redirect_uris": [ `http://127.0.0.1:3000${callbackPathname}` ],
+        "client_id": `http://localhost?redirect_uri=http://127.0.0.1:3000${callbackPathname}&scope=atproto%20transition:generic`,
         "client_name": "Test app",
         "response_types": [ "code" ],
         "grant_types": [ "authorization_code", "refresh_token" ],
@@ -87,7 +87,7 @@ export default function ClientProvider({ children }: ClientProviderProps) {
       }))
         .finally(() => {
           if(!state || !state.startsWith("/") || state.startsWith("//")) {
-            console.warn(`Bad state: ${JSON.stringify(state)}`);
+            console.warn(`Invalid state: ${JSON.stringify(state)}`);
             state = "/";
           }
 
@@ -99,7 +99,7 @@ export default function ClientProvider({ children }: ClientProviderProps) {
     }
 
     async function signIn(id: string): Promise<void> {
-      transitionAuthValue(browserClient.signIn(id, { state: "/feed-test" }));
+      transitionAuthValue(browserClient.signIn(id));
     }
 
     async function transitionAuthValue(prom: Promise<OAuthSession|undefined>): Promise<Client> {
