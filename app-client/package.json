@@ -9,9 +9,10 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "lex:install": "lex install && cpx ../lexicons/** ./lexicons",
-    "lex:update": "lex install --update && cpx ../lexicons/** ./lexicons",
-    "lex:build": "lex build --clear"
+    "lex:install": "lex install && npm run lex:cp-local",
+    "lex:update": "lex install --update && npm run lex:cp-local",
+    "lex:build": "lex build --clear",
+    "lex:cp-local": "node -e \"require('fs').cpSync('../lexicons', './lexicons', { recursive: true })\""
   },
   "dependencies": {
     "@atproto/lex": "^0.3.11",
@@ -30,7 +31,6 @@
     "@types/node": "^22",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
-    "cpx2": "^9.0.3",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "vite": "^8.0.3"
