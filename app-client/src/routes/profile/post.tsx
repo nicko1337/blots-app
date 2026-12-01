@@ -21,7 +21,7 @@ export default function PostPage() {
   }, [ authClient.app ]);
 
   return (
-    <main className={styles.scrollable}>
+    <main className={`relative w-xl min-h-dvh my-4 [&>*]:m-4 max-w-full ${styles.scrollable}`}>
       {/* Always show a post for now because we use a debug placeholder,
         * but this will eventually be a "not found" error component. */}
       <Post view={postView}></Post>

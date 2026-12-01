@@ -13,7 +13,7 @@ export default [
   route("/home", "routes/feed.tsx"),
   route("/sign-in", "routes/sign-in/index.tsx"),
   route(SIGNIN_CALLBACK_PATHNAME, "routes/sign-in/callback.tsx"),
-  route("/profile/:id/post/:rkey", "routes/profile/post.tsx"),
+  // route("/profile/:id/post/:rkey", "routes/profile/post.tsx"),
 
   route("/login-test", "routes/login-test.tsx"),
   route("/composer-test", "routes/composer-test.tsx"),
