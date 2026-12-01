@@ -71,7 +71,7 @@ export default function Feed() {
       <dialog
         ref={setComposerDialog}
         id="composer-dialog"
-        className="m-auto themed round-content bordered-content overflow-hidden"
+        className="m-auto themed round-content bordered-content overflow-hidden [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={() => void resetComposer()}>
@@ -81,7 +81,7 @@ export default function Feed() {
         <h1>Blots</h1>
         { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
       </div>
-      <button className="button fixed right-4 bottom-4" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
+      <button className="fixed right-4 bottom-4" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
     </main>
   );
 };

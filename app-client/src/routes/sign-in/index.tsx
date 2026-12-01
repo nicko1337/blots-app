@@ -40,18 +40,23 @@ export default function SignIn() {
     <main>
       <BasicScreen>
         <h1>Sign in</h1>
-        <form onSubmit={onFormSubmitEvent}>
+        <form
+          onSubmit={onFormSubmitEvent}
+          className={
+            "flex flex-col w-full p-4 gap-4 items-center " +
+            "items-center [&>*]:w-sm [&>*]:max-w-full [&>input]:block"
+          }
+        >
           <input
-            className="!rounded-tr-none !rounded-br-none !border-r-0"
             name={USER_ID_NAME}
             autoComplete="username"
             type="text"
             placeholder="example.bsky.social"
             required></input>
           <input
-            className="!rounded-tl-none !rounded-bl-none"
             type="submit"
-            disabled={client.state === "unavailable" || client.state === "loading"}></input>
+            disabled={client.state === "unavailable" || client.state === "loading"}
+            value="Sign in"></input>
         </form>
       </BasicScreen>
     </main>

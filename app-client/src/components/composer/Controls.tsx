@@ -18,7 +18,7 @@ export default function Controls({ state, onSwatchClick, onColorClick, onPostCli
   return (
     <div className="flex flex-col gap-4 m-4">
       <Palette palette={state.sel.palette} onSwatchClick={onSwatchClick} onColorClick={onColorClick} />
-      <button className="button" onClick={onPostClick} disabled={disabled || !client.session || state.art.blots.length === 0}>Post!</button>
+      <button onClick={onPostClick} disabled={disabled || !client.session || state.art.blots.length === 0}>Post!</button>
     </div>
   );
 };

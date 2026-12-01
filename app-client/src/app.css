@@ -25,10 +25,9 @@ a {
   @apply text-active;
 }
 
-input {
-  @apply themed round-content bordered-content;
+input:not([type="submit"]) {
+  @apply round-content bordered-content p-3 themed;
   font-size: 1em;
-  padding: 0.75em;
 }
 
 input::placeholder {
@@ -39,14 +38,22 @@ input:autofill {
   @apply themed;
 }
 
+input[type="submit"],
+button {
+  @apply cursor-pointer disabled:cursor-not-allowed;
+  font-size: 1em;
+}
+
+input[type="submit"],
+button:not(.initial-display) {
+  @apply round-content p-3 text-bg bg-active disabled:text-text disabled:bg-inactive;
+  font-size: 1em;
+}
+
 @utility round-content {
   border-radius: 1.25rem;
 }
 
 @utility bordered-content {
   @apply border-2 border-inactive;
-}
-
-@utility button {
-  @apply round-content p-4 text-bg bg-active disabled:text-text disabled:bg-inactive;
 }
