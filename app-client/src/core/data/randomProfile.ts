@@ -2,35 +2,22 @@ import Art from "./immutable/viz/Art";
 import Srgb8 from "./immutable/viz/color/Srgb8";
 
 export async function getDefaultProfileHead(did: string): Promise<Art> {
-  const DEGREE_PRECISION = 256; // Per degree
-  const HashArray = Uint32Array; // Must be unsigned
-
   const message = `profile ${0 /* Message num. */} ${did.length} ${did}`;
   const messageBytes = new TextEncoder().encode(message);
   const hash = await crypto.subtle.digest("SHA-256", messageBytes);
-  const hashArr = new HashArray(hash);
-  let hashNum = 0n;
+  const random = new DataView(hash);
+  let i = 0;
 
-  for(let i = 0; i < hashArr.length; i++) {
-    hashNum = hashNum * BigInt(2**HashArray.BYTES_PER_ELEMENT) + BigInt(hashArr[i]);
-  }
+  let hue = random.getUint16(i, true) / 2**16 * 360;
+  i += 2;
 
-  let hueInt: bigint;
-  [ hashNum, hueInt ] = divMod(hashNum, BigInt(360 * DEGREE_PRECISION));
+  hue = Math.max(Math.min(hue, 360), 0);
 
-  const hue = Number(hueInt) / DEGREE_PRECISION;
   const saturation = 100;
   const lightness = 50;
 
   return Art.from(convertRawRgbToSrgb8(...convertRawHslToRawRgb(hue, saturation, lightness)));
 };
-
-function divMod(n: bigint, by: bigint): [ bigint, bigint ] {
-  return [
-    n / by,
-    n % by,
-  ];
-}
 
 // From CSS Color Module Level 4 spec, section 7.1
 /**
