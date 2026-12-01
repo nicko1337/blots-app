@@ -27,9 +27,9 @@ export default function Post({ view }: PostProps) {
     <div className="flex flex-row gap-4">
       <div className="inline-block w-full aspect-square bordered-content round-content overflow-hidden">
         {view && (
-          <Link to={appUri!} className="block">
+          // <Link to={appUri!} className="block">
             <ArtworkCanvas art={canvas}></ArtworkCanvas>
-          </Link>
+          // </Link>
         )}
       </div>
       <div className="flex flex-col gap-4" style={{ width: "18%" }}>
