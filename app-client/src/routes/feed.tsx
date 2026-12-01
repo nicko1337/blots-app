@@ -53,7 +53,7 @@ export default function Feed() {
       <dialog
         ref={setComposerDialog}
         id="composer-dialog"
-        className="m-auto round-content themed"
+        className="m-auto themed"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={() => void resetComposer()}>

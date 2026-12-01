@@ -10,7 +10,8 @@ export default function PostCanvas({
   ref,
 }: PostCanvasProps) {
   const content = (
-    <canvas ref={ref} className={styles.canvas} style={{ width: cssSize }}></canvas>
+    // TODO move roundness out of here, or at least fix black on edges
+    <canvas ref={ref} className={`round-content round-tl-none round-tr-none ${styles.canvas}`} style={{ width: cssSize }}></canvas>
   );
 
   return content;

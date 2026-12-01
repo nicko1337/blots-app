@@ -202,12 +202,14 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded, isD
   }
 
   return (
-    <div className="flex-row lg:flex-col" style={{ width: canvasWidth }}>
-      <div className={`relative round-content ${isParentRounded ? "rounded-tl-none rounded-tr-none" : ""}`}>
+    <div className="flex-row round-content bordered-content" style={{ width: canvasWidth }}>
+      <div className="relative overflow-hidden">
         <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
-        {/* TODO center this vertically */}
-        <div className={`absolute text-white text-center top-0 w-full h-full align-middle pointer-events-none 
-          ${state.art.blots.length === 0 && !state.sel.primaryBlot ? "" : "invisible"}`}>Click and drag to draw!</div>
+        <div className={
+          "absolute w-full h-full top-0 flex flex-row items-center justify-center " +
+          "text-white text-center pointer-events-none " +
+          (state.art.blots.length === 0 && !state.sel.primaryBlot ? "" : "invisible")
+        }>Click and drag to draw!</div>
       </div>
       <Controls
         state={state}
