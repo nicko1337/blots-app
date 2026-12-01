@@ -48,9 +48,10 @@ const ClientContext = createContext<Client>({ state: "unavailable" });
 
 type ClientProviderProps = {
   children: ReactNode,
+  onSignIn?: (client: SuccessClient) => Promise<any>,
 };
 
-export default function ClientProvider({ children }: ClientProviderProps) {
+export default function ClientProvider({ children, onSignIn }: ClientProviderProps) {
   const [ client, setClient ] = useState<Client>({ state: "unavailable" });
   const nav = useNavigate();
 
@@ -76,6 +77,7 @@ export default function ClientProvider({ children }: ClientProviderProps) {
 
         return r?.session;
       }))
+        .then(client => client.state === "success" && onSignIn ? onSignIn(client) : undefined)
         .finally(() => {
           if(!state || !state.startsWith("/") || state.startsWith("//")) {
             console.warn(`Invalid state: ${JSON.stringify(state)}`);
