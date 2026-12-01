@@ -2,7 +2,7 @@
 
 @theme {
   --color-bg: black;
-  --color-inactive: rgb(18%, 18%, 18%);
+  --color-inactive: rgb(18%, 18%, 25%);
   --color-ready: rgb(25%, 25%, 25%);
   --color-active: #007bed;
   --color-text: white;
@@ -21,12 +21,30 @@ h1 {
   font-weight: bold;
 }
 
+a {
+  @apply text-active;
+}
+
+input {
+  @apply themed round-content bordered-content;
+  font-size: 1em;
+  padding: 0.75em;
+}
+
+input::placeholder {
+  @apply text-ready;
+}
+
+input:autofill {
+  @apply themed;
+}
+
 @utility round-content {
   border-radius: 1.25rem;
 }
 
 @utility bordered-content {
-  @apply border-0 border-inactive;
+  @apply border-2 border-inactive;
 }
 
 @utility button {
