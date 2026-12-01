@@ -6,18 +6,18 @@ import { cidForLex, RecordSchema } from "@atproto/lex";
 import { type Infer, isDidString } from "@atproto/lex-schema";
 import { Tap, LexIndexer } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
-import * as xrpc from "./api/xrpc";
-import { type Database } from "./db/schema/Database";
-import { readLexiconDocsInRootDir } from "./lexDocUtils";
-import { getMigrator } from "./db/migrate";
-import * as lex from "./lexicons";
-import XrpcApi from "./api/XrpcApi";
-import { DirectIngester } from "./ingester/DirectIngester";
 import { type Did } from "./api/types/did";
+import * as xrpc from "./api/xrpc";
+import XrpcApi from "./api/XrpcApi";
+import { type Database } from "./db/schema/Database";
+import { getMigrator } from "./db/migrate";
+import { DirectIngester } from "./ingester/DirectIngester";
+import { readLexiconDocsInRootDir } from "./lexDocUtils";
+import * as lex from "./lexicons";
 
 // Init env
-const DEPLOYMENT = process.env.DEPLOYMENT;
-const DEV_CLIENT_ORIGIN = process.env.DEV_CLIENT_ORIGIN ?? "http://127.0.0.1";
+const DEPLOYMENT = process.env.NODE_ENV;
+const CORS_ALLOW_ORIGIN = process.env.CORS_ALLOW_ORIGIN ?? "http://127.0.0.1";
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
 const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
 
@@ -91,8 +91,12 @@ xrpcApi.addQuery(lex.app.blots.gallery.listGlobalGallery, xrpc.app.blots.gallery
 
 // Init Express server
 const expressApp = express();
+expressApp.use((req, resp, next) => {
+  resp.setHeader("Access-Control-Allow-Origin", CORS_ALLOW_ORIGIN);
+  next();
+});
 
-if(DEPLOYMENT === "dev") {
+if(DEPLOYMENT === "development") {
   expressApp.get("/", (req, resp) => {
     resp.setHeader("Content-Security-Policy", "connect-src 'self'");
     resp.end();
@@ -123,8 +127,6 @@ if(DEPLOYMENT === "dev") {
 
   expressApp.use("/dev/record", devRecordRouter);
   expressApp.use((req, resp, next) => {
-    resp.setHeader("Access-Control-Allow-Origin", DEV_CLIENT_ORIGIN);
-
     if(req.method === "OPTIONS") {
       resp.setHeader("Access-Control-Allow-Headers", "Blots-Did"); // For unsafe authentication
     }
