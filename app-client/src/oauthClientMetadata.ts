@@ -1,9 +1,11 @@
-import { OAUTH_CLIENT_METADATA_PATHNAME, SIGNIN_CALLBACK_PATHNAME } from "./consts";
+import { APPVIEW_SERVICE_ID, OAUTH_CLIENT_METADATA_PATHNAME, SIGNIN_CALLBACK_PATHNAME } from "./consts";
 import env from "./env";
 
 export function getOauthClientMetadata(origin: string) {
   const redirectUri = `${origin}${SIGNIN_CALLBACK_PATHNAME}`;
-  const scope = "atproto transition:generic";
+  const scope =
+    "atproto repo:app.blots.actor.profile repo:app.blots.work.post " +
+    `rpc:app.blots.gallery.listGlobalGallery?aud=${env.prod ? `${env.prod.appviewDid}#${APPVIEW_SERVICE_ID}` : "*"}`;
 
   return {
     "client_id":
