@@ -9,7 +9,11 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import ClientProvider from "./contexts/client";
+import ClientProvider, { type Client } from "./contexts/client";
+import { profile } from "./lexicons/app/blots/actor";
+import { XrpcResponseError, type DatetimeString } from "@atproto/lex";
+import { getDefaultProfileHead } from "./core/data/randomProfile";
+import ArtParser from "./core/data/parse/viz/art";
 
 export const links: Route.LinksFunction = () => [ ];
 
@@ -38,8 +42,40 @@ export function HydrateFallback() {
 }
 
 export default function App() {
+  async function onSignIn(client: Client & { pds: Exclude<Client['pds'], undefined> }): Promise<void> {
+    try {
+      await client.pds.get(profile);
+      return;
+    } catch(err) {
+      if(!(err instanceof XrpcResponseError) || err.error !== "RecordNotFound") {
+        throw err;
+      }
+    }
+
+    const art = await getDefaultProfileHead(client.session.did);
+    const head = new ArtParser().serialize(art);
+
+    // Record does not exist
+    const record: profile.Main = {
+      $type: "app.blots.actor.profile",
+      head,
+      createdAt: new Date().toISOString() as DatetimeString,
+      // No updatedAt because we haven't yet updated the profile
+      // TODO provider?
+    };
+    console.log("Creating profile:", record);
+    profile.main.check(record);
+
+    return client.pds.create(profile, record)
+      .then(() => undefined)
+      .catch(err => {
+        console.error(err);
+        return undefined; // Don't reject the promise even if an error occurred
+      });
+  }
+
   return (
-    <ClientProvider>
+    <ClientProvider onSignIn={onSignIn}>
       <Outlet />
     </ClientProvider>
   );

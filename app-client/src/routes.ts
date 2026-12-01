@@ -17,4 +17,5 @@ export default [
 
   route("/login-test", "routes/login-test.tsx"),
   route("/composer-test", "routes/composer-test.tsx"),
+  route("/default-head-test", "routes/default-head-test.tsx"),
 ] satisfies RouteConfig;
