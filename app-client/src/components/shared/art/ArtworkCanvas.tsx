@@ -56,6 +56,6 @@ export default function ArtworkCanvas({ art }: ArtworkCanvasProps) {
   }, [ ctx, art ]);
 
   return (
-    <canvas ref={elemRef} style={{ width: "100%", height: "100%" }} className="round-content bordered-content"></canvas>
+    <canvas ref={elemRef} className="w-full h-full"></canvas>
   );
 };

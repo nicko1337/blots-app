@@ -7,7 +7,6 @@ import ArtworkCanvas from "../shared/art/ArtworkCanvas";
 import AvatarButton from "./buttons/AvatarButton";
 import ReimagineButton from "./buttons/ReimagineButton";
 import ThirdButton from "./buttons/ThirdButton";
-import styles from "./Post.module.css";
 
 type PostProps = {
   view?: PostView;
@@ -15,26 +14,28 @@ type PostProps = {
 
 export default function Post({ view }: PostProps) {
   let canvas: Canvas|undefined;
+  let appUri: string|undefined;
 
   if(view) {
     const record = view.content.record as post.Main;
     const parser = new ArtParser();
     canvas = parser.deserialize(record.art);
+    appUri = `/profile/${view.author.handle ?? view.author.id}/post/${view.content.at.uri.substring(view.content.at.uri.lastIndexOf("/") + 1)}`;
   }
 
   return (
-    <div className={`${styles.post} ${!view ? styles.debug : ""}`}>
-      <div className={styles.artwork}>
+    <div className="flex flex-row gap-4">
+      <div className="inline-block w-full aspect-square bordered-content round-content overflow-hidden">
         {view && (
-          <Link to={`/profile/${view.author.handle ?? view.author.id}/post/${view.content.at.uri.substring(view.content.at.uri.lastIndexOf("/"))}`} style={{ display: "block" }}>
+          <Link to={appUri!} className="block">
             <ArtworkCanvas art={canvas}></ArtworkCanvas>
           </Link>
         )}
       </div>
-      <div className={styles.menu}>
-        <AvatarButton></AvatarButton>
+      <div className="flex flex-col gap-4" style={{ width: "18%" }}>
+        <AvatarButton view={view?.author}></AvatarButton>
         <ReimagineButton></ReimagineButton>
-        <ThirdButton style={{ marginTop: "auto", backgroundColor: "gray" }}></ThirdButton>
+        <ThirdButton></ThirdButton>
       </div>
     </div>
   );

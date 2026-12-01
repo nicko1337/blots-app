@@ -5,6 +5,8 @@ import Post from "~/components/feed/Post";
 import { useClientContext } from "~/contexts/client";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
 import styles from "./feed.module.css";
+import ArtParser from "~/core/data/parse/viz/art";
+import { getDefaultProfileHead } from "~/core/data/randomProfile";
 
 export default function Feed() {
   const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|undefined>();
@@ -18,8 +20,24 @@ export default function Feed() {
     authClient.app?.call(listGlobalGallery, { })
       .then(res => {
         listGlobalGallery.galleryView.check(res);
-        setGalleryView(res);
+        return res;
       })
+      .then(async gv => {
+        // Generate default profile pictures
+        // TODO use cache? And maybe dedupe heads by author
+
+        const artParser = new ArtParser();
+
+        for(const pv of gv.gallery) {
+          if(!pv.author.head) {
+            const art = await getDefaultProfileHead(pv.author.id);
+            pv.author.head = artParser.serialize(art);
+          }
+        }
+
+        return gv;
+      })
+      .then(setGalleryView)
       .catch(console.error);
   }, [ authClient.app ]);
 
@@ -59,7 +77,7 @@ export default function Feed() {
         onClose={() => void resetComposer()}>
           <Composer canvasWidth="500px" isParentRounded={true} key={composerKey} isDirty={isDirty}></Composer>
       </dialog>
-      <div className={styles.scrollable}>
+      <div className={`relative w-dvw min-h-dvh my-4 [&>*]:m-4 max-w-xl ${styles.scrollable}`}>
         <h1>Blots</h1>
         { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
       </div>

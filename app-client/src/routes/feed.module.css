@@ -1,26 +1,5 @@
-/* TODO test for large displays; currently only tested up to 1200p */
-
 :root {
   scrollbar-gutter: stable;
-}
-
-.scrollable {
-  position: relative;
-  width: 100dvw;
-  max-width: 600px;
-  height: 100dvh;
-}
-
-.scrollable > * {
-  margin: 1rem 1rem;
-}
-
-.composerDialog {
-  margin: auto;
-}
-
-.composerDialog::backdrop {
-  background-color: rgba(0%, 0%, 0%, 20%);
 }
 
 @media (width > 600px) {

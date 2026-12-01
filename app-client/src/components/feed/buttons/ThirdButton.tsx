@@ -1,13 +1,8 @@
-import type React from "react";
 import Button from "./Button";
 
-type ThirdButtonProps = {
-  style: React.CSSProperties;
-};
-
-export default function ThirdButton({ style }: ThirdButtonProps) {
+export default function ThirdButton() {
   return (
-    <Button style={style}>
+    <Button className="mt-auto bg-ready">
       {"..."}
     </Button>
   );

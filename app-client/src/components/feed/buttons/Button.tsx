@@ -1,14 +1,13 @@
-import styles from "./Button.module.css";
 import type React from "react";
 
 type ButtonProps = {
   children?: React.ReactNode;
-  style?: React.CSSProperties;
+  className?: string;
 };
 
-export default function Button({ children, style }: ButtonProps) {
+export default function Button({ children, className = "" }: ButtonProps) {
   return (
-    <button className={styles.button} style={style}>
+    <button className={`w-full aspect-square cursor-pointer ${className}`}>
       {children}
     </button>
   );
