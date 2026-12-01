@@ -4,13 +4,13 @@ import type { DrawingContext } from "~/core/canvas/composer/types";
 import Pipeline from "~/core/data/immutable/composer/Pipeline";
 import State from "~/core/data/immutable/composer/State";
 import ZoomTransform from "~/core/data/immutable/math/transform/ZoomTransform";
-import type Canvas from "~/core/data/immutable/viz/Art";
+import type Art from "~/core/data/immutable/viz/Art";
 
 type ArtworkCanvasProps = {
-  canvas?: Canvas;
+  art?: Art;
 };
 
-export default function ArtworkCanvas({ canvas }: ArtworkCanvasProps) {
+export default function ArtworkCanvas({ art }: ArtworkCanvasProps) {
   const elemRef = useRef<HTMLCanvasElement>(null);
   const [ ctx, setCtx ] = useState<DrawingContext|null>(null);
 
@@ -35,7 +35,7 @@ export default function ArtworkCanvas({ canvas }: ArtworkCanvasProps) {
   }, [ elemRef ]);
 
   useEffect(() => {
-    if(!ctx || !canvas) {
+    if(!ctx || !art) {
       return;
     }
 
@@ -47,7 +47,7 @@ export default function ArtworkCanvas({ canvas }: ArtworkCanvasProps) {
     ctx.canvas.width = drawSize;
     ctx.canvas.height = drawSize;
 
-    const state = new State(canvas, undefined, new Pipeline(ctx, plTf));
+    const state = new State(art, undefined, new Pipeline(ctx, plTf));
     render(state);
 
     return () => {

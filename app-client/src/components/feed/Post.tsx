@@ -27,7 +27,7 @@ export default function Post({ view }: PostProps) {
       <div className={styles.artwork}>
         {view && (
           <Link to={`/profile/${view.author.handle ?? view.author.id}/post/${view.content.at.uri.substring(view.content.at.uri.lastIndexOf("/"))}`} style={{ display: "block" }}>
-            <ArtworkCanvas canvas={canvas}></ArtworkCanvas>
+            <ArtworkCanvas art={canvas}></ArtworkCanvas>
           </Link>
         )}
       </div>

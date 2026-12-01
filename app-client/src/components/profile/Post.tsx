@@ -21,7 +21,7 @@ export default function Post({ view }: PostProps) {
   return (
     <div className={`${styles.post} ${!view ? styles.debug : ""}`}>
       <div className={styles.artwork}>
-        {view && <ArtworkCanvas canvas={canvas}></ArtworkCanvas>}
+        {view && <ArtworkCanvas art={canvas}></ArtworkCanvas>}
       </div>
     </div>
   );
