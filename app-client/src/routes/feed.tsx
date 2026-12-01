@@ -10,8 +10,8 @@ import { getDefaultProfileHead } from "~/core/data/randomProfile";
 
 export default function Feed() {
   const [ galleryView, setGalleryView ] = useState<listGlobalGallery.GalleryView|undefined>();
-  const [ composerDialog, setComposerDialog ] = useState<HTMLDialogElement|null>(null);
   const [ composerKey, setComposerKey ] = useState<number>(0); // To completely reset the composer every time the modal closes
+  const composerDialog = useRef<HTMLDialogElement>(null);
   const isDirty = useRef<boolean>(false);
   const authClient = useClientContext();
   const nav = useNavigate();
@@ -43,7 +43,7 @@ export default function Feed() {
 
   function onDrawButtonClickEvent(event: React.MouseEvent): void {
     if(authClient.session) {
-      composerDialog?.showModal();
+      composerDialog.current?.showModal();
     } else {
       nav("/sign-in"); // TODO pass state to return to composer?
     }
@@ -51,7 +51,7 @@ export default function Feed() {
 
   function onComposerDialogClickEvent(event: React.MouseEvent): void {
     if(event.currentTarget === event.target) {
-      composerDialog?.requestClose();
+      composerDialog.current?.requestClose();
     }
   }
 
@@ -59,6 +59,10 @@ export default function Feed() {
     if(isDirty.current && !confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")) {
       event.preventDefault();
     }
+  }
+
+  function onComposerComplete(post: any): void {
+    composerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
   }
 
   function resetComposer(): void {
@@ -69,13 +73,13 @@ export default function Feed() {
   return (
     <main>
       <dialog
-        ref={setComposerDialog}
+        ref={composerDialog}
         id="composer-dialog"
         className="m-auto themed round-content bordered-content overflow-hidden [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={() => void resetComposer()}>
-          <Composer key={composerKey} isDirty={isDirty}></Composer>
+          <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
       </dialog>
       <div className={`relative w-dvw min-h-dvh my-4 [&>*]:m-4 max-w-xl ${styles.scrollable}`}>
         <h1>Blots</h1>
