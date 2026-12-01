@@ -2,6 +2,7 @@ import { atUri } from "@atproto/lex-schema";
 import { listGlobalGallery as schema } from "../../../../../lexicons/app/blots/gallery";
 import { $type as postType } from "../../../../../lexicons/app/blots/work/post";
 import { deserializeTimestampedRecordCursor, serializeTimestampedRecordCursor } from "../../../../cursor";
+import { type Did } from "../../../../types/did";
 import { type XrpcQueryContext, XrpcRequestError } from "../../../../types/xrpcQuery";
 
 export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): Promise<schema.GalleryView> {
@@ -37,6 +38,29 @@ export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): P
   }
 
   const posts = await query.execute();
+
+  // Hydrate profiles
+  const dids = new Set(posts.map(p => p.did)); // Dedupe
+  const profileRecords = await Promise.allSettled([ ...dids ].map(did => ctx.db
+    .selectFrom("profileTable")
+    .where("did", "=", did)
+    .select([ "did", "record" ])
+    .executeTakeFirst()
+  ));
+  const authorViews = new Map<Did, schema.PostViewAuthor>();
+
+  for(const pr of profileRecords) {
+    if(pr.status === "fulfilled") {
+      const { did, record: { head } } = pr.value!;
+      authorViews.set(did, {
+        id: did,
+        // TODO hydrate handle
+        head,
+      });
+    }
+  }
+
+  // Generate cursor
   let nextCursor: string|undefined = undefined;
 
   if(posts.length > 0) {
@@ -44,12 +68,11 @@ export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): P
     nextCursor = serializeTimestampedRecordCursor(seenAt, rkey);
   }
 
+  // Respond
   return {
     cursor: nextCursor,
     gallery: posts.map(p => ({
-      author: {
-        id: p.did,
-      },
+      author: authorViews.get(p.did) ?? { id: p.did },
       content: {
         at: {
           uri: atUri(p.did, postType, p.rkey),
