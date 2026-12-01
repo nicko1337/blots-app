@@ -16,9 +16,7 @@ import { post } from "~/lexicons/app/blots/work";
 import type { DatetimeString } from "@atproto/lex";
 
 type ComposerProps = {
-  canvasWidth: string,
   onComplete?: (post: post.Main|null) => void,
-  isParentRounded: boolean,
   isDirty: React.RefObject<boolean>,
 };
 
@@ -28,7 +26,7 @@ type RenderStatus<Unit> = {
   isArtFocused: boolean,
 };
 
-export default function Composer({ canvasWidth, onComplete, isParentRounded, isDirty }: ComposerProps) {
+export default function Composer({ onComplete, isDirty }: ComposerProps) {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
   const [ disabledControls, setDisabledControls ] = useState<boolean>(false);
   const [ state, dispatch ] = useReducer(reduce, new State(), initState);
@@ -202,9 +200,9 @@ export default function Composer({ canvasWidth, onComplete, isParentRounded, isD
   }
 
   return (
-    <div className="flex-row round-content bordered-content" style={{ width: canvasWidth }}>
-      <div className="relative overflow-hidden">
-        <PostCanvas cssSize={canvasWidth} ref={setCanvas} />
+    <div className="flex-row w-lg">
+      <div className="relative">
+        <PostCanvas className="round-content rounded-tl-none rounded-tr-none" ref={setCanvas} />
         <div className={
           "absolute w-full h-full top-0 flex flex-row items-center justify-center " +
           "text-white text-center pointer-events-none " +

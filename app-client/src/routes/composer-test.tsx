@@ -5,9 +5,9 @@ export default function ComposerTest() {
   const isDirty = useRef<boolean>(false);
 
   return (
-    <>
+    <main>
       <h1>Composer test</h1>
-      <ComposerElem canvasWidth="500px" isParentRounded={false} isDirty={isDirty}></ComposerElem>
-    </>
+      <ComposerElem isDirty={isDirty}></ComposerElem>
+    </main>
   );
 };

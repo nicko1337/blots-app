@@ -71,11 +71,11 @@ export default function Feed() {
       <dialog
         ref={setComposerDialog}
         id="composer-dialog"
-        className="m-auto themed"
+        className="m-auto themed round-content bordered-content overflow-hidden"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={() => void resetComposer()}>
-          <Composer canvasWidth="500px" isParentRounded={true} key={composerKey} isDirty={isDirty}></Composer>
+          <Composer key={composerKey} isDirty={isDirty}></Composer>
       </dialog>
       <div className={`relative w-dvw min-h-dvh my-4 [&>*]:m-4 max-w-xl ${styles.scrollable}`}>
         <h1>Blots</h1>
