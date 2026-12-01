@@ -28,8 +28,8 @@ type BaseClient = {
   session?: OAuthSession,
   app?: LexClient, // Authed when signed in, unauthed otherwise
   pds?: LexClient,
-  signIn?: (id: string) => Promise<void>,
-  signOut?: () => Promise<void>,
+  signIn?: (id: string) => Promise<Client>,
+  signOut?: () => Promise<Client>,
 };
 type BaseClientKeys = Exclude<keyof BaseClient, "state">; // Keys that vary between client types
 
@@ -82,15 +82,17 @@ export default function ClientProvider({ children }: ClientProviderProps) {
             state = "/";
           }
 
-          nav(state, { replace: true });
+          if(!(new URLSearchParams(window.location.search).has("debug"))) {
+            nav(state, { replace: true });
+          }
         });
     } else {
       browserClientInitPromise ??= browserClient.initRestore();
       transitionAuthValue(browserClientInitPromise.then(r => r?.session));
     }
 
-    async function signIn(id: string): Promise<void> {
-      transitionAuthValue(browserClient.signIn(id));
+    async function signIn(id: string): Promise<Client> {
+      return transitionAuthValue(browserClient.signIn(id));
     }
 
     async function transitionAuthValue(prom: Promise<OAuthSession|undefined>): Promise<Client> {
@@ -131,7 +133,9 @@ export default function ClientProvider({ children }: ClientProviderProps) {
           } catch(err) {
             console.error("Could not sign out:", err);
           } finally {
-            setClient(readyClient);
+            const newClient = readyClient;
+            setClient(newClient);
+            return newClient;
           }
         },
       };
