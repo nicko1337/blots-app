@@ -4,7 +4,6 @@ import Composer from "~/components/composer/Composer";
 import Post from "~/components/feed/Post";
 import { useClientContext } from "~/contexts/client";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
-import styles from "./feed.module.css";
 import ArtParser from "~/core/data/parse/viz/art";
 import { getDefaultProfileHead } from "~/core/data/randomProfile";
 
@@ -83,11 +82,13 @@ export default function Feed() {
             <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
           </div>
       </dialog>
-      <div className={`relative w-dvw min-h-dvh my-4 [&>*]:m-4 max-w-xl ${styles.scrollable}`}>
+      <div className="w-full lg:w-lg min-h-dvh mx-auto [&>*]:m-4 max-w-xl">
         <h1>Blots</h1>
         { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
       </div>
-      <button className="fixed right-4 bottom-4" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
+      <div className="sticky flex flex-col items-end right-4 bottom-4 m-4">
+        <button className="right-0" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
+      </div>
     </main>
   );
 };

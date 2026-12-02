@@ -3,7 +3,6 @@ import ArtParser from "~/core/data/parse/viz/art";
 import type { PostView } from "~/lexicons/app/blots/gallery/listGlobalGallery.defs";
 import type { post } from "~/lexicons/app/blots/work";
 import ArtworkCanvas from "../shared/art/ArtworkCanvas";
-import styles from "./Post.module.css";
 
 type PostProps = {
   view?: PostView;
@@ -19,8 +18,8 @@ export default function Post({ view }: PostProps) {
   }
 
   return (
-    <div className={`${styles.post} ${!view ? styles.debug : ""}`}>
-      <div className={styles.artwork}>
+    <div className="flex flex-row w-full">
+      <div className="inline-block w-full aspect-square">
         {view && <ArtworkCanvas art={canvas}></ArtworkCanvas>}
       </div>
     </div>

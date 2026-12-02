@@ -1,9 +1,0 @@
-:root {
-  scrollbar-gutter: stable;
-}
-
-@media (width > 600px) {
-  .scrollable {
-    left: calc(round(nearest, (100dvw - 600px) * 0.5, 1px));
-  }
-}

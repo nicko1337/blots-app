@@ -2,7 +2,6 @@ import React from "react";
 import { XrpcResponseError } from "@atproto/lex";
 import { useClientContext, type Client } from "~/contexts/client";
 import * as app from "../lexicons/app";
-import "./login-test.css";
 
 export default function LoginTest() {
   const client = useClientContext();
