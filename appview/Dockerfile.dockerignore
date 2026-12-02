@@ -1,5 +1,3 @@
-appview/.env
-appview/.env.*
-appview/docker-compose.*
+appview/deploy
 appview/node_modules
 appview/README.md

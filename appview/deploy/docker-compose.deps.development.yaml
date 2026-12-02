@@ -1,11 +1,13 @@
+name: blots
+
 services:
   postgres:
     image: postgres:18
     ports: [ 127.0.0.1:5432:5432 ]
-    env_file: [ ./.env.db.production ]
+    env_file: [ ./.env.db.development ]
     volumes:
       - db:/var/lib/postgresql
-      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 1s
@@ -18,12 +20,12 @@ services:
       postgres:
         condition: service_healthy
     ports: [ 127.0.0.1:2480:2480 ]
-    env_file: [ ./.env.tap.production ]
+    env_file: [ ./.env.tap.development ]
     healthcheck:
       test: [ "CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2480/health" ]
       interval: 5s
       timeout: 5s
-      retries: 30
+      retries: 10
 
 volumes:
   db:

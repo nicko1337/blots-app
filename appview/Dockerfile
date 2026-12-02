@@ -20,7 +20,7 @@ RUN npm run postinstall
 RUN npm run build
 
 FROM node:24-alpine
-COPY ./appview/package.json ./appview/package-lock.json /app/
+COPY ./appview/package.json ./appview/package-lock.json ./appview/tsconfig.json /app/
 COPY --from=production-dependencies-env /app/node_modules /app/node_modules
 COPY --from=build-env /app/lexicons /app/lexicons/
 COPY --from=build-env /app/src /app/src/

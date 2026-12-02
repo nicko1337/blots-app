@@ -3,4 +3,4 @@
 !.env.*.example
 /node_modules/
 /lexicons/
-/docker-compose.appview.production.yaml
+/docker/docker-compose.appview.production.yaml
