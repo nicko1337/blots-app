@@ -1,5 +1,3 @@
-import style from "./SwatchNoColor.module.css";
-
 type SwatchNoColorProps = {
   onClick?: (event: React.MouseEvent) => void,
 };
@@ -7,7 +5,7 @@ type SwatchNoColorProps = {
 export default function SwatchNoColor({ onClick }: SwatchNoColorProps) {
   return (
     <div
-      className={`outline-3 outline-solid outline-inactive ${style.noColor}`}
+      className="rounded-full cursor-pointer w-full aspect-square m-3 md:m-4 outline-3 outline-solid outline-inactive"
       onClick={onClick}/>
   );
 };

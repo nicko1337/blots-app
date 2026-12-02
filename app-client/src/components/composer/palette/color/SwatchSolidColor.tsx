@@ -1,5 +1,4 @@
 import type SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
-import style from "./SwatchSolidColor.module.css";
 
 type SwatchColorProps = {
   swatchColor: SwatchColor,
@@ -11,13 +10,9 @@ export default function SwatchSolidColor({ swatchColor, selColor, onClick }: Swa
   const onClickEvent = onClick ? (event: React.MouseEvent) => { event.stopPropagation(); onClick(event, swatchColor); } : undefined;
 
   return (
-    swatchColor.cssColor ?
-      <div
-        className={`${style.swatchColor} ${swatchColor === selColor ? "outline-5 outline-active" : "hover:outline-5 hover:outline-ready"}`}
-        style={{ backgroundColor: swatchColor.cssColor }}
-        onClick={onClickEvent}/> :
-      <div
-        className={`${style.swatchColor} ${style.blank}`}
-        onClick={onClickEvent}/>
+    <div
+      className={`rounded-full cursor-pointer w-full aspect-square m-3 md:m-4 ${swatchColor === selColor ? "outline-5 outline-active" : "hover:outline-5 hover:outline-ready"}`}
+      style={{ backgroundColor: swatchColor.cssColor }}
+      onClick={onClickEvent}/>
   );
 };

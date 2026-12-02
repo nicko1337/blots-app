@@ -75,11 +75,13 @@ export default function Feed() {
       <dialog
         ref={composerDialog}
         id="composer-dialog"
-        className="m-auto themed round-content bordered-content overflow-hidden [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
+        className="w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={() => void resetComposer()}>
-          <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
+          <div className="themed round-content bordered-content overflow-hidden m-4">
+            <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
+          </div>
       </dialog>
       <div className={`relative w-dvw min-h-dvh my-4 [&>*]:m-4 max-w-xl ${styles.scrollable}`}>
         <h1>Blots</h1>

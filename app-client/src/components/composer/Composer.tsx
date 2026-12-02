@@ -200,7 +200,7 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
   }
 
   return (
-    <div className="flex-row w-lg">
+    <div className="flex-row">
       <div className="relative">
         <PostCanvas className="round-content rounded-tl-none rounded-tr-none" ref={setCanvas} />
         <div className={
