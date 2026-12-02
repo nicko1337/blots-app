@@ -5,20 +5,22 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import styles from "../feed.module.css";
 
+// This component is not yet used.
+
 export default function PostPage() {
   const [ postView, setPostView ] = useState<listGlobalGallery.PostView|undefined>();
-  const authClient = useClientContext();
+  const client = useClientContext();
   const { id, rkey } = useParams();
 
   useEffect(() => {
     // TODO use an actual endpoint for getting the post. This must be replaced for prod.
-    authClient.app?.call(listGlobalGallery, { })
+    client.app?.call(listGlobalGallery, { })
       .then(res => {
         const post = res.gallery.find(p => (p.author.id === id || p.author.handle === id) && p.content.at.uri.endsWith(`/${rkey}`));
         setPostView(post);
       })
       .catch(console.error);
-  }, [ authClient.app ]);
+  }, [ client.app ]);
 
   return (
     <main className={`relative w-xl min-h-dvh my-4 [&>*]:m-4 max-w-full ${styles.scrollable}`}>

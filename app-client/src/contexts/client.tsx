@@ -40,7 +40,7 @@ type ClientType<State extends String, With extends keyof BaseClient> =
 
 type UnavailableClient = ClientType<"unavailable", never>;
 type ReadyClient = ClientType<"ready", "signIn" | "app">;
-type LoadingClient = ClientType<"loading", "app">;
+type LoadingClient = ClientType<"loading", never>;
 type SuccessClient = ClientType<"success", "session" | "app" | "pds" | "signOut">;
 export type Client = UnavailableClient | ReadyClient | LoadingClient | SuccessClient;
 
@@ -98,7 +98,7 @@ export default function ClientProvider({ children, onSignIn }: ClientProviderPro
     }
 
     async function transitionAuthValue(prom: Promise<OAuthSession|undefined>): Promise<Client> {
-      setClient({ state: "loading", app: unauthedAppClient });
+      setClient({ state: "loading" });
       let value: Client = readyClient;
 
       try {

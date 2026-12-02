@@ -13,11 +13,11 @@ export default function Feed() {
   const [ composerKey, setComposerKey ] = useState<number>(0); // To completely reset the composer every time the modal closes
   const composerDialog = useRef<HTMLDialogElement>(null);
   const isDirty = useRef<boolean>(false);
-  const authClient = useClientContext();
+  const client = useClientContext();
   const nav = useNavigate();
 
   useEffect(() => {
-    authClient.app?.call(listGlobalGallery, { })
+    client.app?.call(listGlobalGallery, { })
       .then(res => {
         listGlobalGallery.galleryView.check(res);
         return res;
@@ -39,10 +39,10 @@ export default function Feed() {
       })
       .then(setGalleryView)
       .catch(console.error);
-  }, [ authClient.app ]);
+  }, [ client.app ]);
 
   function onDrawButtonClickEvent(event: React.MouseEvent): void {
-    if(authClient.session) {
+    if(client.session) {
       composerDialog.current?.showModal();
     } else {
       nav("/sign-in"); // TODO pass state to return to composer?

@@ -5,7 +5,7 @@ import * as app from "../lexicons/app";
 import "./login-test.css";
 
 export default function LoginTest() {
-  const authClient = useClientContext();
+  const client = useClientContext();
 
   function onFormSubmitEvent(event: React.SubmitEvent, authClient: Client) {
     event.preventDefault();
@@ -37,33 +37,33 @@ export default function LoginTest() {
       })
   }
 
-  function signOut(authClient: Client): void {
-    authClient.signOut?.()
+  function signOut(client: Client): void {
+    client.signOut?.()
       .catch(err => alert(err + "\nfrom authClient.signOut"));
   }
 
   return (
     <main>
-      { authClient.state === "loading" ? (
+      { client.state === "loading" ? (
         <>Loading...</>
       ) : (
         <>
           <h1>Test app</h1>
-          { authClient.session && (
+          { client.session && (
             <>
               <h2>Session</h2>
-              <div>Logged in as: {authClient.session.did}</div>
+              <div>Logged in as: {client.session.did}</div>
               <div>
-                <button onClick={() => checkProfile(authClient)}>Check profile</button>
+                <button onClick={() => checkProfile(client)}>Check profile</button>
               </div>
               <div>
-                <button onClick={() => signOut(authClient)}>Log out</button>
+                <button onClick={() => signOut(client)}>Log out</button>
               </div>
             </>
           )}
           <>
             <h2>Log in</h2>
-            <form onSubmit={evt => onFormSubmitEvent(evt, authClient)}>
+            <form onSubmit={evt => onFormSubmitEvent(evt, client)}>
               <input type="text" name="username" placeholder="example.selfhosted.social" required></input>
               <input type="submit"></input>
             </form>
