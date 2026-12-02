@@ -82,12 +82,14 @@ export default function Feed() {
             <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
           </div>
       </dialog>
-      <div className="w-full lg:w-lg min-h-dvh mx-auto [&>*]:m-4 max-w-xl">
-        <h1>Blots</h1>
-        { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
-      </div>
-      <div className="sticky flex flex-col items-end right-4 bottom-4 m-4">
-        <button className="right-0" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
+      <div className="w-full max-w-xl mx-auto">
+        <div className="min-h-dvh mx-4 [&>*]:my-4">
+          <h1>Blots</h1>
+          { galleryView && galleryView.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
+        </div>
+        <div className="sticky flex flex-col items-end bottom-2 m-2">
+          <button className="w-full text-lg font-semibold" onClick={onDrawButtonClickEvent} disabled={!composerDialog}>Draw!</button>
+        </div>
       </div>
     </main>
   );
