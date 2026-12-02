@@ -1,0 +1,29 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.authFull",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "Blots",
+      "detail": "Complete app functionality.",
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "repo",
+          "collection": [
+            "app.blots.actor.profile",
+            "app.blots.work.post"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "rpc",
+          "inheritAud": true,
+          "lxm": [
+            "app.blots.gallery.listGlobalGallery"
+          ]
+        }
+      ]
+    }
+  }
+}
