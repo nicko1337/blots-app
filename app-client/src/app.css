@@ -4,12 +4,12 @@
   --color-bg: black;
   --color-inactive: rgb(18%, 18%, 25%);
   --color-ready: rgb(25%, 25%, 25%);
-  --color-active: #007bed;
+  --color-active: #a53fff;
   --color-text: white;
 }
 
 @utility themed {
-  @apply bg-bg text-text;
+  @apply bg-bg text-text font-semibold;
 }
 
 :root {
