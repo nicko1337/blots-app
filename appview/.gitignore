@@ -1,6 +1,6 @@
-.env
-.env.*
-!.env.*.example
-/node_modules/
+/deploy/docker-compose.appview.production.yaml
+/deploy/.env
+/deploy/.env.*
+!/deploy/.env.*.example
 /lexicons/
-/docker/docker-compose.appview.production.yaml
+/node_modules/
