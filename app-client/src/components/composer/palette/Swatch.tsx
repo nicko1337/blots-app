@@ -20,7 +20,7 @@ export default function Swatch({ swatch, selSwatch, selColor, onSwatchClick, onC
   const paddedColors: (SwatchColorData|null)[] = swatch.colors.concat(new Array(padBy).fill(null));
 
   return (
-    <div className={`flex flex-row gap-3 border-5 w-full round-content ${swatch === selSwatch ? "border-active" : "border-transparent"}`} onClick={onClickEvent}>
+    <div className={`flex flex-row gap-3 border-4 w-full round-content ${swatch === selSwatch ? "border-active" : "border-transparent"}`} onClick={onClickEvent}>
       {paddedColors.map((color, i) =>
         color ?
           <SwatchSolidColor
