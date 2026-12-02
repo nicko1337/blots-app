@@ -50,8 +50,8 @@ export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): P
   const authorViews = new Map<Did, schema.PostViewAuthor>();
 
   for(const pr of profileRecords) {
-    if(pr.status === "fulfilled") {
-      const { did, record: { head } } = pr.value!;
+    if(pr.status === "fulfilled" && pr.value) {
+      const { did, record: { head } } = pr.value;
       authorViews.set(did, {
         id: did,
         // TODO hydrate handle
