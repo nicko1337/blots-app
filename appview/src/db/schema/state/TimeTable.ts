@@ -1,4 +1,4 @@
-import { type Did } from "../../../api/types/did";
+import type { Did } from "../../../api/types/did";
 
 // Primary key: did, collection, rkey, cid
 export interface TimeTable {

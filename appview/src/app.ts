@@ -6,27 +6,32 @@ import { cidForLex, RecordSchema } from "@atproto/lex";
 import { type Infer, isDidString } from "@atproto/lex-schema";
 import { Tap, LexIndexer } from "@atproto/tap";
 import { createServer } from "@atproto/xrpc-server";
-import { type Did } from "./api/types/did";
+import type { Did } from "./api/types/did";
 import * as xrpc from "./api/xrpc";
 import XrpcApi from "./api/XrpcApi";
-import { type Database } from "./db/schema/Database";
+import type { Database } from "./db/schema/Database";
 import { getMigrator } from "./db/migrate";
 import { DirectIngester } from "./ingester/DirectIngester";
 import { readLexiconDocsInRootDir } from "./lexDocUtils";
-import * as lex from "./lexicons";
+import * as lex from "./lexicons/index";
 
 // Init env
 const DEPLOYMENT = process.env.NODE_ENV;
-const CORS_ALLOW_ORIGIN = process.env.CORS_ALLOW_ORIGIN ?? "http://127.0.0.1";
+const IS_DEV = DEPLOYMENT === "development";
+const POSTGRES_DB = process.env.POSTGRES_DB ?? "appview";
+const POSTGRES_USER = process.env.POSTGRES_USER ?? "postgres";
+const POSTGRES_PASSWORD = process.env.POSTGRES_PASSWORD;
+const CORS_ALLOW_ORIGIN = process.env.CORS_ALLOW_ORIGIN ?? "*";
 const PORT = parseInt(process.env.APPVIEW_PORT ?? "3000", 10);
-const TAP_URL = process.env.APPVIEW_TAP_URL ?? "http://localhost:2480";
+const TAP_URL = process.env.APPVIEW_TAP_URL ?? `http://${IS_DEV ? "localhost" : "tap"}:2480`;
 
 // Init db
 const dialect = new PostgresDialect({
   pool: new Pool({
-    database: "appview",
-    host: "localhost",
-    user: "postgres",
+    database: POSTGRES_DB,
+    host: IS_DEV ? "localhost" : "postgres",
+    user: POSTGRES_USER,
+    password: POSTGRES_PASSWORD,
     port: 5432,
     max: 10,
   })
@@ -96,7 +101,7 @@ expressApp.use((req, resp, next) => {
   next();
 });
 
-if(DEPLOYMENT === "development") {
+if(IS_DEV) {
   expressApp.get("/", (req, resp) => {
     resp.setHeader("Content-Security-Policy", "connect-src 'self'");
     resp.end();

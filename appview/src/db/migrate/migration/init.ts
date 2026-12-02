@@ -1,5 +1,5 @@
 import { Kysely } from "kysely";
-import { type Database } from "../../schema/Database";
+import type { Database } from "../../schema/Database";
 
 export async function up(db: Kysely<Database>): Promise<void> {
   await db.schema

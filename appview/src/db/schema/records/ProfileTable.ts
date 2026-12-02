@@ -1,4 +1,4 @@
-import { type Did } from "../../../api/types/did";
+import type { Did } from "../../../api/types/did";
 import { profile } from "../../../lexicons/app/blots/actor";
 
 // Primary key: did, rkey

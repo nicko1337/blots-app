@@ -1,8 +1,8 @@
 import { Server } from "@atproto/xrpc-server";
-import { type XrpcQuery, type XrpcQueryContext, type XrpcQueryHandler } from "./types/xrpcQuery";
-import { type LexiconDoc } from "@atproto/lexicon";
+import type { XrpcQuery, XrpcQueryContext, XrpcQueryHandler } from "./types/xrpcQuery";
+import type { LexiconDoc } from "@atproto/lexicon";
 import { Kysely } from "kysely";
-import { type Database } from "../db/schema/Database";
+import type { Database } from "../db/schema/Database";
 
 export default class XrpcApi {
   constructor(

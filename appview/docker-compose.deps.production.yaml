@@ -1,8 +1,8 @@
 services:
   postgres:
     image: postgres:18
-    ports: [ 5432:5432 ]
-    env_file: [ ./.env.db.development ]
+    ports: [ 127.0.0.1:5432:5432 ]
+    env_file: [ ./.env.db.production ]
     volumes:
       - db:/var/lib/postgresql
       - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
@@ -17,8 +17,13 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    ports: [ 2480:2480 ]
-    env_file: [ ./.env.tap.development ]
+    ports: [ 127.0.0.1:2480:2480 ]
+    env_file: [ ./.env.tap.production ]
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:2480/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
 volumes:
   db:

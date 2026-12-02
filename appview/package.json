@@ -8,15 +8,16 @@
   "scripts": {
     "postinstall": "npm run lex:install",
     "prebuild": "npm run lex:build",
-    "dev": "tsx watch --env-file ./.env.development src/app.ts",
-    "start": "tsx src/app.ts",
+    "build": "echo 'Built!'",
+    "dev": "tsx watch --env-file ./.env.development ./src/app.ts",
+    "start": "tsx ./src/app.ts",
     "typecheck": "tsc",
     "lex:install": "lex install && npm run lex:cp-local",
     "lex:update": "lex install --update && npm run lex:cp-local",
     "lex:build": "lex build --clear --index-file",
     "lex:cp-local": "node -e \"require('fs').cpSync('../lexicons', './lexicons', { recursive: true })\"",
-    "deps:run-local": "docker compose --file ./docker-compose.development.yaml --project-name appview up -d",
-    "deps:rm-local": "docker compose --project-name appview down"
+    "deps:run-local": "docker compose --file ./docker-compose.deps.development.yaml --project-name blots up -d",
+    "deps:rm-local": "docker compose --project-name blots down"
   },
   "dependencies": {
     "@atproto/lex": "^0.4.4",

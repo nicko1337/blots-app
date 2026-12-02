@@ -1,0 +1,17 @@
+name: blots
+
+include: [ ./docker-compose.deps.production.yaml ]
+
+services:
+  appview:
+    build:
+      context: ..
+      dockerfile: ./appview/Dockerfile
+    image: blots-appview:latest # Replace this!
+    ports: [ 127.0.0.1:3000:3000 ]
+    env_file: [ ./.env.production ]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      tap:
+        condition: service_healthy

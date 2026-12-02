@@ -2,7 +2,7 @@ import { atUri } from "@atproto/lex-schema";
 import { listGlobalGallery as schema } from "../../../../../lexicons/app/blots/gallery";
 import { $type as postType } from "../../../../../lexicons/app/blots/work/post";
 import { deserializeTimestampedRecordCursor, serializeTimestampedRecordCursor } from "../../../../cursor";
-import { type Did } from "../../../../types/did";
+import type { Did } from "../../../../types/did";
 import { type XrpcQueryContext, XrpcRequestError } from "../../../../types/xrpcQuery";
 
 export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): Promise<schema.GalleryView> {

@@ -2,9 +2,9 @@ import { Kysely, QueryCreator } from "kysely";
 import { AtUri } from "@atproto/syntax";
 import { profile } from "../lexicons/app/blots/actor";
 import { post } from "../lexicons/app/blots/work";
-import { type Ingester } from "./Ingester";
-import { type Database } from "../db/schema/Database";
-import { type Did } from "../api/types/did";
+import type { Ingester } from "./Ingester";
+import type { Database } from "../db/schema/Database";
+import type { Did } from "../api/types/did";
 
 // TODO resolve update conflicts based on commit time?
 // TODO check CID before delete?
