@@ -207,12 +207,6 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
     renderStatus.current.requestId = 0;
   }
 
-  function onFillPickerDialogClickEvent(event: React.MouseEvent): void {
-    if(event.currentTarget === event.target) {
-      fillPickerDialog.current?.requestClose();
-    }
-  }
-
   function onFillPickerComplete(fill: Fill): void {
     dispatch({
       type: "add-color-to-swatch",
@@ -221,6 +215,12 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
       select: true,
     })
     fillPickerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
+  }
+
+  function onFillPickerDialogClickEvent(event: React.MouseEvent): void {
+    if(event.currentTarget === event.target) {
+      fillPickerDialog.current?.requestClose();
+    }
   }
   
   function onFillPickerDialogCloseEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {

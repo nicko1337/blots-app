@@ -48,6 +48,10 @@ export default function Feed() {
     }
   }
 
+  function onComposerComplete(post: any): void {
+    composerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
+  }
+
   function onComposerDialogClickEvent(event: React.MouseEvent): void {
     if(event.currentTarget === event.target) {
       composerDialog.current?.requestClose();
@@ -55,13 +59,12 @@ export default function Feed() {
   }
 
   function onComposerDialogCancelEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
-    if(isDirty.current && !confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")) {
+    if(
+      event.currentTarget === event.target && isDirty.current &&
+      !confirm("Are you sure you'd like to quit drawing? Your work will not be saved.")
+    ) {
       event.preventDefault();
     }
-  }
-
-  function onComposerComplete(post: any): void {
-    composerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
   }
 
   function onComposerDialogCloseEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
