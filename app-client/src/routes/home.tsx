@@ -13,6 +13,7 @@ const FEED_RETRY_MS =  1_000;
 type FeedState = {
   state: "ready" | "loading",
   gallery?: listGlobalGallery.PostView[],
+  galleryKeys: Set<string>,
   cursor?: string, // Undefined on initial load or once completely done,
   nextTryAt?: number, // via performance.now(); unset on init or after success
 };
@@ -20,7 +21,10 @@ type FeedState = {
 export default function Home() {
   const [ composerKey, setComposerKey ] = useState<number>(0); // To completely reset the composer every time the modal closes
   const [ loaderElem, setLoaderElem ] = useState<HTMLDivElement|null>(null);
-  const [ feedState, setFeedStateUnsafe ] = useState<FeedState>({ state: "loading" });
+  const [ feedState, setFeedStateUnsafe ] = useState<FeedState>({
+    state: "loading",
+    galleryKeys: new Set(),
+  });
   const feedStateController = useRef<AbortController|null>(null);
   const composerDialog = useRef<HTMLDialogElement>(null);
   const isDirty = useRef<boolean>(false);
@@ -89,6 +93,7 @@ export default function Home() {
         // Clear copy of state for future actions
         feedState = {
           state: "loading",
+          galleryKeys: new Set(),
         };
         // Continue on
       } else {
@@ -127,7 +132,16 @@ export default function Home() {
 
         const artParser = new ArtParser();
 
-        for(const pv of gv.gallery) {
+        for(let i = 0; i < gv.gallery.length; i++) {
+          const pv = gv.gallery[i];
+
+          if(feedState.galleryKeys.has(getKeyForPost(pv))) {
+            console.warn("Ignoring duplicate gallery key:", getKeyForPost(pv));
+            gv.gallery.splice(i, 1);
+            i--;
+            continue;
+          }
+
           if(!pv.author.head) {
             const art = await getDefaultProfileHead(pv.author.id);
             pv.author.head = artParser.serialize(art);
@@ -140,6 +154,7 @@ export default function Home() {
         setFeedState({
           state: "ready",
           gallery: (feedState.gallery ?? []).concat(gv.gallery),
+          galleryKeys: new Set([ ...feedState.galleryKeys, ...gv.gallery.map(p => getKeyForPost(p)) ]),
           cursor: gv.cursor,
         }, ac);
       })
@@ -197,6 +212,10 @@ export default function Home() {
     isDirty.current = false;
   }
 
+  function getKeyForPost(pv: listGlobalGallery.PostView): string {
+    return pv.content.at.uri;
+  }
+
   return (
     <main>
       <dialog
@@ -215,7 +234,7 @@ export default function Home() {
         {
           feedState.gallery ?
             <>
-              { feedState.gallery.map(v => <Post view={v} key={v.content.at.uri}></Post>) }
+              { feedState.gallery.map(v => <Post view={v} key={getKeyForPost(v)}></Post>) }
               {
                 feedState.cursor !== undefined ?
                   <TextItem ref={setLoaderElem}>Loading...</TextItem> :
