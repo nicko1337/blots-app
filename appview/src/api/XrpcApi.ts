@@ -3,6 +3,7 @@ import type { XrpcQuery, XrpcQueryContext, XrpcQueryHandler } from "./types/xrpc
 import type { LexiconDoc } from "@atproto/lexicon";
 import { Kysely } from "kysely";
 import type { Database } from "../db/schema/Database";
+import type { InferPayloadBody } from "@atproto/lex-schema";
 
 export default class XrpcApi {
   constructor(
@@ -24,7 +25,14 @@ export default class XrpcApi {
         raw,
         db: this.db,
       };
-      const output = await handler(ctx).catch(console.error);
+      let output: InferPayloadBody<Q['$output'], any>;
+
+      try {
+        output = await handler(ctx);
+      } catch(err) {
+        console.error(err);
+        throw err;
+      }
 
       // Check for errors for debugging purposes
       // This is redundant, but xrpc-server doesn't log the errors itself
