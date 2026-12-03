@@ -7,7 +7,7 @@ export default function SwatchAddColor({ onClick }: SwatchAddColorProps) {
 
   return (
     <div
-      className="rounded-full cursor-pointer aspect-square m-2 sm:m-3 md:m-4 outline-3 outline-solid outline-inactive"
+      className="rounded-full cursor-pointer aspect-square m-2 sm:m-3 md:m-4 outline-3 outline-dashed outline-inactive"
       onClick={onClickEvent}/>
   );
 };
