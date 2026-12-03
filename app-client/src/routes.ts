@@ -10,7 +10,7 @@ export default [
 
   route(OAUTH_CLIENT_METADATA_PATHNAME, "routes/oauth-client-metadata.tsx"),
 
-  route("/home", "routes/feed.tsx"),
+  route("/home", "routes/home.tsx"),
   route("/sign-in", "routes/sign-in/index.tsx"),
   route(SIGNIN_CALLBACK_PATHNAME, "routes/sign-in/callback.tsx"),
   // route("/profile/:id/post/:rkey", "routes/profile/post.tsx"),
