@@ -14,7 +14,7 @@ export default function SwatchSolidColor({ swatchColor, selColor, onClick }: Swa
 
   return (
     <div
-      className={`rounded-full cursor-pointer aspect-square m-3 md:m-4 ${isSel ? "outline-5" : "hover:outline-5"}`}
+      className={`rounded-full cursor-pointer aspect-square m-2 sm:m-3 md:m-4 ${isSel ? "outline-5" : "hover:outline-5"}`}
       style={{ backgroundColor: swatchColor.cssColor, outlineColor: isSel ? outlineSel : outlineHover }}
       onClick={onClickEvent}/>
   );
