@@ -73,5 +73,6 @@ export type Action =
   EventAction |
   SetMutCtxAction |
   superActions.AddSwatchAction |
+  superActions.AddColorToSwatchAction |
   superActions.SelectSwatchAction |
   superActions.SelectSwatchColorAction;

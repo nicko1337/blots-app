@@ -232,6 +232,7 @@ export function reduce(state: State<Unit>, action: actions.Action) {
 
     // Pass directly to super-reducer
     case "add-swatch":
+    case "add-color-to-swatch":
     case "select-swatch":
     case "select-swatch-color":
       return superReduce(state, action);

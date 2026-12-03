@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useReducer, useRef, useState } from "react";
+import type { DatetimeString } from "@atproto/lex";
 import State from "~/core/data/immutable/composer/State";
 import Swatch from "~/core/data/immutable/composer/palette/Swatch";
 import SwatchColor from "~/core/data/immutable/composer/palette/SwatchColor";
@@ -13,7 +14,8 @@ import Controls from "./Controls";
 import { useClientContext } from "~/contexts/client";
 import ArtParser from "~/core/data/parse/viz/art";
 import { post } from "~/lexicons/app/blots/work";
-import type { DatetimeString } from "@atproto/lex";
+import FillPicker from "./FillPicker";
+import type { Fill } from "~/core/data/immutable/viz/Fill";
 
 type ComposerProps = {
   onComplete?: (post: post.Main|null) => void,
@@ -28,6 +30,8 @@ type RenderStatus<Unit> = {
 
 export default function Composer({ onComplete, isDirty }: ComposerProps) {
   const [ canvas, setCanvas ] = useState<HTMLCanvasElement|null>(null);
+  const [ fillPickerKey, setFillPickerKey ] = useState<number>(0);
+  const fillPickerDialog = useRef<HTMLDialogElement>(null);
   const [ disabledControls, setDisabledControls ] = useState<boolean>(false);
   const [ state, dispatch ] = useReducer(reduce, new State(), initState);
   const renderStatus = useRef<RenderStatus<any>>({
@@ -145,6 +149,10 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
     });
   }
 
+  function onAddColorClick(event: React.MouseEvent): void {
+    fillPickerDialog.current?.showModal();
+  }
+
   function onPostClick(event: React.MouseEvent<HTMLButtonElement>): void {
     if(event.currentTarget.disabled) {
       return;
@@ -199,22 +207,62 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
     renderStatus.current.requestId = 0;
   }
 
+  function onFillPickerDialogClickEvent(event: React.MouseEvent): void {
+    if(event.currentTarget === event.target) {
+      fillPickerDialog.current?.requestClose();
+    }
+  }
+
+  function onFillPickerComplete(fill: Fill): void {
+    dispatch({
+      type: "add-color-to-swatch",
+      swatch: state.sel.palette.selSwatch!,
+      color: new SwatchColor(fill, "#" + fill.rgb.toString(16).padStart(6, "0"), -1),
+      select: true,
+    })
+    fillPickerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
+  }
+  
+  function onFillPickerDialogCloseEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
+    // The event may be dispatched by the closing of a descendant dialog
+    if(event.currentTarget === event.target) {
+      resetFillPicker();
+    }
+  }
+
+  function resetFillPicker(): void {
+    setFillPickerKey(fillPickerKey + 1);
+  }
+
   return (
-    <div className="flex-row">
-      <div className="relative">
-        <PostCanvas className="round-content rounded-tl-none rounded-tr-none" ref={setCanvas} />
-        <div className={
-          "absolute w-full h-full top-0 flex flex-row items-center justify-center " +
-          "text-white text-center pointer-events-none " +
-          (state.art.blots.length === 0 && !state.sel.primaryBlot ? "" : "invisible")
-        }>Click and drag to draw!</div>
+    <>
+      <dialog
+        ref={fillPickerDialog}
+        id="fill-picker-dialog"
+        className="w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
+        onClick={onFillPickerDialogClickEvent}
+        onClose={onFillPickerDialogCloseEvent}>
+          <div className="themed round-content bordered-content overflow-hidden m-4">
+            <FillPicker key={fillPickerKey} onComplete={onFillPickerComplete} />
+          </div>
+      </dialog>
+      <div className="flex-row">
+        <div className="relative">
+          <PostCanvas className="round-content rounded-tl-none rounded-tr-none" ref={setCanvas} />
+          <div className={
+            "absolute w-full h-full top-0 flex flex-row items-center justify-center " +
+            "text-white text-center pointer-events-none " +
+            (state.art.blots.length === 0 && !state.sel.primaryBlot ? "" : "invisible")
+          }>Click and drag to draw!</div>
+        </div>
+        <Controls
+          state={state}
+          onSwatchClick={onSwatchClick}
+          onColorClick={onColorClick}
+          onAddColorClick={onAddColorClick}
+          onPostClick={onPostClick}
+          disabled={disabledControls} />
       </div>
-      <Controls
-        state={state}
-        onSwatchClick={onSwatchClick}
-        onColorClick={onColorClick}
-        onPostClick={onPostClick}
-        disabled={disabledControls} />
-    </div>
+    </>
   );
 };

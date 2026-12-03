@@ -44,6 +44,13 @@ export type AddSwatchAction = {
   select: boolean,
 };
 
+export type AddColorToSwatchAction = {
+  type: "add-color-to-swatch",
+  swatch: Swatch,
+  color: SwatchColor,
+  select: boolean,
+};
+
 export type SelectSwatchAction = {
   type: "select-swatch",
   swatch: Swatch|null,
@@ -63,5 +70,6 @@ export type Action =
   RemoveCurrentShapeAction |
   DeselectAllAction |
   AddSwatchAction |
+  AddColorToSwatchAction |
   SelectSwatchAction |
   SelectSwatchColorAction;

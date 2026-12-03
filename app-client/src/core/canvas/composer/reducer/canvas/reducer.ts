@@ -59,7 +59,9 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
         .withIsDirty(true);
 
     case "add-swatch": {
-      let swatch = action.swatch.withId(state.sel.nextSwatchId);
+      let swatch = action.swatch
+        .withId(state.sel.nextSwatchId)
+        .withColors(action.swatch.colors.map((c, i) => c.withId(state.sel.nextSwatchColorId + i)));
 
       if(action.select) {
         state = state.withSel(
@@ -78,7 +80,52 @@ export function reduce(state: State<any>, action: actions.Action): State<any> {
             )
           )
           .withNextSwatchId(state.sel.nextSwatchId + 1)
+          .withNextSwatchColorId(state.sel.nextSwatchColorId + swatch.colors.length)
         );
+    }
+
+    case "add-color-to-swatch": {
+      if(!state.sel.palette.swatches.includes(action.swatch)) {
+        console.warn("Swatch not in palette: %o", action.swatch);
+        return state;
+      }
+
+      let color = action.color.withId(state.sel.nextSwatchColorId);
+      let swatch = action.swatch
+        .withColors(
+          withPushed(action.swatch.colors, color)
+        );
+
+      if(action.select) {
+        state = state.withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSelColor(color)
+          )
+        );
+      }
+
+      if(state.sel.palette.selSwatch === action.swatch) {
+        state = state.withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSelSwatch(swatch)
+          )
+        )
+      }
+
+      return state
+        .withSel(
+          state.sel.withPalette(
+            state.sel.palette.withSwatches(
+              withReplaced(
+                state.sel.palette.swatches,
+                action.swatch,
+                swatch
+              )
+            )
+          )
+          .withNextSwatchColorId(color.id + 1)
+        )
+        .withIsDirty(true);
     }
 
     case "deselect-all":

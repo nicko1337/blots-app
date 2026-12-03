@@ -3,9 +3,11 @@ type SwatchNoColorProps = {
 };
 
 export default function SwatchNoColor({ onClick }: SwatchNoColorProps) {
+  const onClickEvent = onClick ? (event: React.MouseEvent) => { event.stopPropagation(); onClick(event); } : undefined;
+
   return (
     <div
-      className="rounded-full cursor-pointer w-full aspect-square m-3 md:m-4 outline-3 outline-solid outline-inactive"
-      onClick={onClick}/>
+      className="aspect-square"
+      onClick={onClickEvent}/>
   );
 };

@@ -64,6 +64,13 @@ export default function Feed() {
     composerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
   }
 
+  function onComposerDialogCloseEvent(event: React.SyntheticEvent<HTMLDialogElement, Event>): void {
+    // The event may be dispatched by the closing of a descendant dialog
+    if(event.currentTarget === event.target) {
+      resetComposer();
+    }
+  }
+
   function resetComposer(): void {
     setComposerKey(composerKey + 1);
     isDirty.current = false;
@@ -77,7 +84,7 @@ export default function Feed() {
         className="w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
-        onClose={() => void resetComposer()}>
+        onClose={onComposerDialogCloseEvent}>
           <div className="themed round-content bordered-content overflow-hidden m-4">
             <Composer key={composerKey} isDirty={isDirty} onComplete={onComposerComplete}></Composer>
           </div>
