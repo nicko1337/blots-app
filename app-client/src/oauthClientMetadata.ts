@@ -7,7 +7,7 @@ export function getOauthClientMetadata(origin: string) {
     /* The PDS doesn't recognize the `include` scope when the client is running locally (I don't know why).
      * Give the permission set contents directly in the scope, for that case. */
     env.dev ?
-      "atproto repo:app.blots.actor.profile repo:app.blots.work rpc:app.blots.gallery.listGlobalGallery?aud=*" :
+      "atproto repo:app.blots.actor.profile repo:app.blots.work.post rpc:app.blots.gallery.listGlobalGallery?aud=*" :
       `atproto include:app.blots.authFull?aud=${env.prod!.appviewDid}#${APPVIEW_SERVICE_ID}`;
 
   return {
