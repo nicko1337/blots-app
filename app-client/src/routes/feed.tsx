@@ -84,7 +84,7 @@ export default function Feed() {
       <dialog
         ref={composerDialog}
         id="composer-dialog"
-        className="w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
+        className="touch-none w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onComposerDialogClickEvent}
         onCancel={onComposerDialogCancelEvent}
         onClose={onComposerDialogCloseEvent}>

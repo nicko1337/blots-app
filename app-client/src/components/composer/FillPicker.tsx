@@ -95,7 +95,7 @@ export default function FillPicker({ onComplete }: FillPickerProps) {
   return (
     <div className="flex flex-col m-4 gap-4">
       <div
-        className="aspect-square w-full rounded-full"
+        className="touch-none aspect-square w-full rounded-full"
         style={{
           /* Ideally this would be a single gradient for a HSV color wheel, but we can't actually put a
           * conic gradient inside a radial gradient or vice versa, so two layered gradients will have to do.
@@ -112,7 +112,7 @@ export default function FillPicker({ onComplete }: FillPickerProps) {
         onPointerDown={onColorWheelPointerEvent}
         onPointerMove={onColorWheelPointerEvent} />
       <div
-        className="w-full h-7"
+        className="touch-none round-content w-full h-7"
         style={{ background: "linear-gradient(90deg, black, white)" }}
           onPointerDown={onValueBarPointerEvent}
           onPointerMove={onValueBarPointerEvent} />

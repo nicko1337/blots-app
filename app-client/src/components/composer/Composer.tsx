@@ -239,7 +239,7 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
       <dialog
         ref={fillPickerDialog}
         id="fill-picker-dialog"
-        className="w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
+        className="touch-none w-full max-w-lg m-auto bg-transparent [&::backdrop]:bg-bg [&::backdrop]:opacity-25"
         onClick={onFillPickerDialogClickEvent}
         onClose={onFillPickerDialogCloseEvent}>
           <div className="themed round-content bordered-content overflow-hidden m-4">
