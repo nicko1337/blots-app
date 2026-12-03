@@ -1,0 +1,27 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.actor.defs",
+  "defs": {
+    "actorView": {
+      "type": "object",
+      "required": [ "id" ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "did",
+          "description": "The permanent ID of the author."
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle",
+          "description": "The handle of the author."
+        },
+        "head": {
+          "type": "ref",
+          "description": "The author's avatar icon from their profile record.",
+          "ref": "app.blots.viz.art"
+        }
+      }
+    }
+  }
+}

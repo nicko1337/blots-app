@@ -3,8 +3,8 @@
  */
 
 import { l } from "@atproto/lex";
+import * as ActorDefs from "./..\\actor\\defs.defs.js";
 import * as RepoStrongRef from "./..\\..\\..\\com\\atproto\\repo\\strongRef.defs.js";
-import * as VizArt from "./..\\viz\\art.defs.js";
 
 const $nsid = "app.blots.gallery.listGlobalGallery";
 
@@ -48,12 +48,12 @@ const galleryView = /*#__PURE__*/ l.typedObject<GalleryView>($nsid, "galleryView
 export { galleryView };
 
 /** A post to display in a gallery. */
-type PostView = { $type?: "app.blots.gallery.listGlobalGallery#postView";"content":PostViewContent;"author":PostViewAuthor };
+type PostView = { $type?: "app.blots.gallery.listGlobalGallery#postView";"content":PostViewContent;"author":ActorDefs.ActorView };
 
 export type { PostView };
 
 /** A post to display in a gallery. */
-const postView = /*#__PURE__*/ l.typedObject<PostView>($nsid, "postView", /*#__PURE__*/ l.object({"content":/*#__PURE__*/ l.ref<PostViewContent>((() => postViewContent) as any),"author":/*#__PURE__*/ l.ref<PostViewAuthor>((() => postViewAuthor) as any)}));
+const postView = /*#__PURE__*/ l.typedObject<PostView>($nsid, "postView", /*#__PURE__*/ l.object({"content":/*#__PURE__*/ l.ref<PostViewContent>((() => postViewContent) as any),"author":/*#__PURE__*/ l.ref<ActorDefs.ActorView>((() => ActorDefs.actorView) as any)}));
 
 export { postView };
 
@@ -74,26 +74,3 @@ export type { PostViewContent };
 const postViewContent = /*#__PURE__*/ l.typedObject<PostViewContent>($nsid, "postViewContent", /*#__PURE__*/ l.object({"at":/*#__PURE__*/ l.ref<RepoStrongRef.Main>((() => RepoStrongRef.main) as any),"record":/*#__PURE__*/ l.lexMap()}));
 
 export { postViewContent };
-
-type PostViewAuthor = { $type?: "app.blots.gallery.listGlobalGallery#postViewAuthor";
-
-  /**
-   * The permanent ID of the author.
-   */
-  "id":l.DidString;
-
-  /**
-   * The handle of the author.
-   */
-  "handle"?:l.HandleString;
-
-  /**
-   * The author's avatar icon from their profile record.
-   */
-  "head"?:VizArt.Main };
-
-export type { PostViewAuthor };
-
-const postViewAuthor = /*#__PURE__*/ l.typedObject<PostViewAuthor>($nsid, "postViewAuthor", /*#__PURE__*/ l.object({"id":/*#__PURE__*/ l.string({"format":"did"}),"handle":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({"format":"handle"})),"head":/*#__PURE__*/ l.optional(/*#__PURE__*/ l.ref<VizArt.Main>((() => VizArt.main) as any))}));
-
-export { postViewAuthor };

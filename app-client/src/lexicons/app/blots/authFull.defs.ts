@@ -18,7 +18,7 @@ const main = /*#__PURE__*/ l.permissionSet(
     }),
     /*#__PURE__*/ l.permission('rpc', {
       inheritAud: true,
-      lxm: ['app.blots.gallery.listGlobalGallery'],
+      lxm: ['app.blots.actor.getActor', 'app.blots.gallery.listGlobalGallery'],
     }),
   ],
   { title: 'Blots', detail: 'Complete app functionality.' },

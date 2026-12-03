@@ -10,6 +10,6 @@ type $nsid = typeof $nsid;
 
 export { $nsid };
 
-const main = /*#__PURE__*/ l.permissionSet($nsid, [/*#__PURE__*/ l.permission("repo", {"collection":["app.blots.actor.profile","app.blots.work.post"]}),/*#__PURE__*/ l.permission("rpc", {"inheritAud":true,"lxm":["app.blots.gallery.listGlobalGallery"]})], {"title":"Blots","detail":"Complete app functionality."});
+const main = /*#__PURE__*/ l.permissionSet($nsid, [/*#__PURE__*/ l.permission("repo", {"collection":["app.blots.actor.profile","app.blots.work.post"]}),/*#__PURE__*/ l.permission("rpc", {"inheritAud":true,"lxm":["app.blots.actor.getActor","app.blots.gallery.listGlobalGallery"]})], {"title":"Blots","detail":"Complete app functionality."});
 
 export { main };

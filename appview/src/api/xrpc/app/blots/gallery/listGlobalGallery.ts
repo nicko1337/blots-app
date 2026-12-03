@@ -4,6 +4,7 @@ import { $type as postType } from "../../../../../lexicons/app/blots/work/post";
 import { deserializeTimestampedRecordCursor, serializeTimestampedRecordCursor } from "../../../../cursor";
 import type { Did } from "../../../../types/did";
 import { type XrpcQueryContext, XrpcRequestError } from "../../../../types/xrpcQuery";
+import type { ActorView } from "../../../../../lexicons/app/blots/actor/defs.defs";
 
 export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): Promise<schema.GalleryView> {
   const { cursor } = ctx.params;
@@ -47,7 +48,7 @@ export async function listGlobalGallery(ctx: XrpcQueryContext<typeof schema>): P
     .select([ "did", "record" ])
     .executeTakeFirst()
   ));
-  const authorViews = new Map<Did, schema.PostViewAuthor>();
+  const authorViews = new Map<Did, ActorView>();
 
   for(const pr of profileRecords) {
     if(pr.status === "fulfilled" && pr.value) {

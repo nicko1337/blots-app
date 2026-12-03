@@ -17,8 +17,14 @@ import { post } from "~/lexicons/app/blots/work";
 import FillPicker from "./FillPicker";
 import type { Fill } from "~/core/data/immutable/viz/Fill";
 
+export type LivePost = {
+  uri: string,
+  cid: string,
+  record: post.Main,
+};
+
 type ComposerProps = {
-  onComplete?: (post: post.Main|null) => void,
+  onComplete?: (post: LivePost|null) => void,
   isDirty: React.RefObject<boolean>,
 };
 
@@ -168,10 +174,14 @@ export default function Composer({ onComplete, isDirty }: ComposerProps) {
     post.main.check(record);
     setDisabledControls(true);
     client.pds!.create(post.main, record)
-      .then(() => {
+      .then(res => {
         if(onComplete) {
           // Note that the catch handler will execute if this callback throws an error
-          onComplete(record);
+          onComplete({
+            uri: res.uri,
+            cid: res.cid,
+            record,
+          });
         }
       })
       .catch(err => {

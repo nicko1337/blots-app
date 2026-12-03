@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import ArtworkCanvas from "~/components/shared/art/ArtworkCanvas";
 import Art from "~/core/data/immutable/viz/Art";
 import ArtParser from "~/core/data/parse/viz/art";
-import type { PostViewAuthor } from "~/lexicons/app/blots/gallery/listGlobalGallery.defs";
+import type { ActorView } from "~/lexicons/app/blots/actor/defs.defs";
 import Button from "./Button";
 
 type AvatarButtonProps = {
-  view?: PostViewAuthor,
+  view?: ActorView,
 };
 
 export default function AvatarButton({ view }: AvatarButtonProps) {

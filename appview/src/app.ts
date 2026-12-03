@@ -92,6 +92,7 @@ channel.start().catch(console.error); // Resolves on termination
 // Init XRPC server
 const lexDocs = await readLexiconDocsInRootDir(join(import.meta.dirname, "..", "lexicons"));
 const xrpcApi = new XrpcApi(createServer(lexDocs), db);
+xrpcApi.addQuery(lex.app.blots.actor.getActor, xrpc.app.blots.actor.getActor);
 xrpcApi.addQuery(lex.app.blots.gallery.listGlobalGallery, xrpc.app.blots.gallery.listGlobalGallery);
 
 // Init Express server

@@ -1,17 +1,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import Composer from "~/components/composer/Composer";
+import Composer, { type LivePost } from "~/components/composer/Composer";
 import Post from "~/components/feed/Post";
 import { useClientContext } from "~/contexts/client";
 import { listGlobalGallery } from "~/lexicons/app/blots/gallery";
 import ArtParser from "~/core/data/parse/viz/art";
 import { getDefaultProfileHead } from "~/core/data/randomProfile";
 import TextItem from "~/components/feed/TextItem";
+import { getActor } from "~/lexicons/app/blots/actor";
+import type { PostView } from "~/lexicons/app/blots/gallery/listGlobalGallery.defs";
+import type { AtUriString } from "@atproto/lex";
 
 const FEED_RETRY_MS =  1_000;
 
 type FeedState = {
-  state: "ready" | "loading",
+  state: "ready" | "loading" | "done",
   gallery?: listGlobalGallery.PostView[],
   galleryKeys: Set<string>,
   cursor?: string, // Undefined on initial load or once completely done,
@@ -152,7 +155,7 @@ export default function Home() {
       })
       .then(gv => {
         setFeedState({
-          state: "ready",
+          state: gv.cursor !== undefined ? "ready" : "done",
           gallery: (feedState.gallery ?? []).concat(gv.gallery),
           galleryKeys: new Set([ ...feedState.galleryKeys, ...gv.gallery.map(p => getKeyForPost(p)) ]),
           cursor: gv.cursor,
@@ -181,8 +184,31 @@ export default function Home() {
     }
   }
 
-  function onComposerComplete(post: any): void {
+  function onComposerComplete(post: LivePost|null): void {
     composerDialog.current?.close(); // Don't request a close -- we don't want a confirm screen
+
+    if(post && client.session) {
+      client.app.call(getActor, { actor: client.session.did })
+        .then(av => {
+          const pv: PostView = {
+            author: av,
+            content: {
+              at: {
+                uri: post.uri as AtUriString,
+                cid: post.cid,
+              },
+              record: post.record,
+            }
+          };
+
+          removeFeedStateController();
+          refreshFeed({
+            state: "ready",
+            gallery: [ pv ],
+            galleryKeys: new Set([ getKeyForPost(pv) ]),
+          }, true);
+        });
+    }
   }
 
   function onComposerDialogClickEvent(event: React.MouseEvent): void {
@@ -236,7 +262,7 @@ export default function Home() {
             <>
               { feedState.gallery.map(v => <Post view={v} key={getKeyForPost(v)}></Post>) }
               {
-                feedState.cursor !== undefined ?
+                feedState.state !== "done" ?
                   <TextItem ref={setLoaderElem}>Loading...</TextItem> :
                   <TextItem>That's all of 'em!</TextItem>
               }

@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "app.blots.actor.getActor",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "TODO",
+      "parameters": {
+        "type": "params",
+        "required": [ "actor" ],
+        "properties": {
+          "actor": {
+            "type": "string",
+            "format": "at-identifier",
+            "description": "The DID or handle of the actor."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "ref",
+          "ref": "app.blots.actor.defs#actorView"
+        }
+      }
+    }
+  }
+}
