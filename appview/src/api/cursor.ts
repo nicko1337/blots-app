@@ -37,9 +37,9 @@ export function deserializeTimestampedRecordCursor(cursor: string): [ Date, stri
    * length limit enforced by the schema. */
   if(
     version !== "1" ||
-    seenAt.match(/^[1-9]\d{12}$/) &&
-    !Number.isInteger(seenAtNum) || seenAtNum < 0 || seenAtNum > Number.MAX_SAFE_INTEGER &&
-    rkey.length === 3
+    !/^[1-9]\d{12}$/.test(seenAt) ||
+    !Number.isInteger(seenAtNum) || seenAtNum < 0 || seenAtNum > Number.MAX_SAFE_INTEGER ||
+    rkey.length !== 13
   ) {
     return null;
   }
